@@ -1,0 +1,44 @@
+\chapter{Phân cụm từ phân hoạch đến mật độ}\label{phuxe2n-cux1ee5m-tux1eeb-phuxe2n-houx1ea1ch-ux111ux1ebfn-mux1eadt-ux111ux1ed9}
+
+\section{Mục tiêu không giám sát và độ tương đồng}\label{mux1ee5c-tiuxeau-khuxf4ng-giuxe1m-suxe1t-vuxe0-ux111ux1ed9-tux1b0ux1a1ng-ux111ux1ed3ng}
+
+Clustering nhóm đối tượng theo tiêu chuẩn similarity/mục tiêu đã chọn. Không có một phân hoạch ``thật'' duy nhất cho mọi nhiệm vụ. Khách giống theo tần suất mua có thể khác theo loại hàng hoặc giá trị. Thiết kế đặc trưng, thang đo và độ đo là một phần định nghĩa cụm. Không dùng nhãn thật để chọn k rồi báo external độ đo như một kiểm chứng hoàn toàn độc lập.
+
+k-means tối thiểu \(J=\sum_i\|x_i-\mu_{z_i}\|^2\). Với nhãn cố định, trung bình là tâm tối ưu; với tâm cố định, gán về tâm gần nhất tối ưu. Hai bước không làm J tăng nên hội tụ về điểm dừng trong điều kiện hữu hạn thích hợp, nhưng không bảo đảm nghiệm tối ưu toàn cục. Một vòng Lloyd brute force tốn O(nkd), T vòng khoảng O(Tnkd), ngoài chi phí khởi tạo và lưu trung gian.
+
+Ví dụ sáu điểm (0,0),(0,2),(2,0),(8,8),(8,10),(10,8), tâm đầu (0,0),(8,8). Bước gán chia đúng hai nhóm ba điểm; tâm mới (2/3,2/3) và (26/3,26/3). Trong nhóm đầu, bình phương khoảng cách là 8/9,20/9,20/9, tổng 16/3; nhóm thứ hai như vậy nên SSE=32/3. Lần gán tiếp giữ nguyên và dừng. LAB-KMEANS kiểm tra SSE và adjusted Rand so thư viện.
+
+k-means++ chọn tâm theo xác suất tỷ lệ khoảng cách bình phương tới tâm gần nhất đã chọn; không phải luôn chọn điểm xa nhất. Multiple starts giảm rủi ro nghiệm xấu; MiniBatchKMeans dùng minibatch để giảm chi phí trên n lớn nhưng nghiệm có thể khác. Cụm rỗng cần quy tắc tái khởi tạo/giữ tâm, và quy tắc có thể khác giữa cài đặt.
+
+\section{k-medoids, PAM, CLARA và CLARANS}\label{k-medoids-pam-clara-vuxe0-clarans}
+
+Medoid là một quan sát thật tối ưu tổng dissimilarity tới các điểm cùng cụm; có thể dùng độ đo khác Euclidean. PAM xây/gán các medoid và xét swaps medoid/non-medoid cải thiện objective. Không so trực tiếp giá trị objective tổng khoảng cách của PAM với SSE của k-means như cùng đơn vị. LAB-MEDOID liệt kê mọi swap trên tiny data, dừng khi không có cải thiện.
+
+CLARA chạy k-medoids trên nhiều mẫu rồi đánh giá medoids trên toàn dữ liệu để mở rộng theo n; có thể bỏ nhóm nhỏ không lọt mẫu. CLARANS tìm ngẫu nhiên trên đồ thị các bộ medoid và các lân cận swap để giảm việc xét toàn bộ; số lần khởi động và số láng giềng điều khiển đánh đổi. Đây là thuật toán tìm kiếm khác nhau, không phải chỉ đổi random\_state của k-means.
+
+\section{Phân cấp, BIRCH và CHAMELEON}\label{phuxe2n-cux1ea5p-birch-vuxe0-chameleon}
+
+Agglomerative bắt đầu mỗi điểm một cụm và gộp dần; divisive bắt đầu một cụm rồi tách. Single linkage dùng khoảng cách cặp gần nhất, dễ chaining; complete dùng xa nhất, thiên cụm gọn; average dùng trung bình các cặp; Ward tối thiểu tăng SSE và cần khoảng cách Euclidean thích hợp. Dendrogram height là độ bất tương đồng/tiêu chí gộp, không phải xác suất hai nhóm khác nhau.
+
+Khoảng cách toàn cặp và linkage tổng quát có thể tốn O(n²) bộ nhớ, một số chiến lược thời gian cao hơn tùy implementation. BIRCH nén các nhóm con bằng clustering đặc trưng CF=(N,LS,SS), trong đó LS tổng vector, SS tổng bình phương chuẩn theo quy ước. CF cộng được nên tính centroid và radius mà không lưu từng điểm; ngưỡng và thứ tự nạp ảnh hưởng CF-tree. Có thể dùng global clustering trên microclusters.
+
+CHAMELEON xây graph kNN, phân hoạch thành subclusters rồi gộp theo relative interconnectivity và relative closeness, nhằm thích ứng hình dạng/mật độ. Cần graph construction, partitioner và các tiêu chí chuẩn hóa, không thể gọi linkage Euclidean thông thường là CHAMELEON. Tài liệu dùng nó để so chiến lược, chưa có bộ dữ liệu đối chiếu triển khai đầy đủ trên bản dữ liệu cố định vì mục tiêu thí nghiệm chính là phân cụm bảng quy mô nhỏ và mật độ; việc thiếu triển khai được ghi trong ma trận.
+
+\section{DBSCAN và OPTICS}\label{dbscan-vuxe0-optics}
+
+Với eps, \(N_\epsilon(p)\) là lân cận đóng gồm p.~Điểm lõi có ít nhất min\_samples điểm; điểm biên không điểm lõi nhưng nằm trong lân cận của điểm lõi; nhiễu chưa được nối vào cụm. Density-reachability có hướng khi đi từ điểm lõi qua chuỗi điểm lõi; density-connected thông qua một điểm lõi gốc chung. Hai điểm biên gần nhau không tự nối hai cụm nếu không có đường điểm lõi phù hợp.
+
+Thuật toán duyệt điểm chưa thăm; nếu không điểm lõi đánh dấu nhiễu tạm, nếu điểm lõi mở queue láng giềng và mở rộng qua các điểm lõi. Điểm biên từng nhiễu có thể được gán sau. LAB-DBSCAN dùng distance matrix O(n²) và đối chiếu ARI=1 trên moons. Cài có index lân cận có thể tốt hơn trong điều kiện thuận lợi; scikit-learn DBSCAN vẫn có trường hợp bộ nhớ O(n²), không tuyên bố luôn O(n log n).
+
+OPTICS tính điểm lõi distance và reachability ordering để biểu diễn cấu trúc nhiều mức mật độ. Ordering không tự là một phân hoạch cuối; cần xi extraction hoặc eps extraction. Mật độ rất khác nhau, chiều cao và chọn độ đo vẫn là thách thức. Silhouette chỉ trên non-noise cần báo k và tỷ lệ nhiễu; không được loại phần khó rồi chỉ báo độ đo đẹp của phần còn lại.
+
+\section{Đánh giá và độ ổn định}\label{ux111uxe1nh-giuxe1-vuxe0-ux111ux1ed9-ux1ed5n-ux111ux1ecbnh}
+
+Silhouette của i dùng a(i) là khoảng cách trung bình trong cụm, b(i) là trung bình nhỏ nhất tới cụm khác: \(s(i)=[b(i)-a(i)]/\max(a(i),b(i))\). Cần ít nhất hai cụm và không phải mỗi điểm một cụm. Giá trị cao phù hợp mục tiêu compact/separated của độ đo đang dùng; có thể đánh giá không tốt cụm phi lồi dù cấu trúc nghiệp vụ có ích. Davies-Bouldin càng thấp thường càng tốt theo tiêu chí scatter/separation; Calinski-Harabasz càng cao theo tỷ lệ giữa/trong cụm, không so tùy tiện giữa representation khác nhau.
+
+ARI so hai partitions có điều chỉnh cơ hội ngẫu nhiên, bất biến hoán vị nhãn. Nếu không nhãn chuẩn đối chiếu, so các seed cho thấy độ ổn định thuật toán, không là độ chính xác phân loại. Bootstrap stability kiểm tra độ bền với lấy mẫu, khác seed stability. Elbow chỉ là heuristic; khi không có khuỷu rõ, không được ép hình để tuyên bố k tối ưu. Đánh giá cuối cần profile, actionability và kiểm nghiệm tác động ngoài độ đo hình học.
+
+\section{Bài tập và lời giải}\label{buxe0i-tux1eadp-vuxe0-lux1eddi-giux1ea3i-5}
+
+Bài tính: với a=2,b=5, silhouette=0.6; với a=5,b=2 là -0.6. Bài lỗi: DBSCAN ra toàn nhiễu, tính silhouette sẽ không hợp lệ; phải báo không xác định và xem lại eps/độ đo, không đổi nhãn nhiễu thành nhiều cụm giả. Vận dụng: LAB-MEDOID giữ k=3 để profile khách; hãy thử k khác và giải thích thay đổi hành vi, không chỉ in một điểm đánh giá.
+

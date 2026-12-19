@@ -1,0 +1,34 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.metrics\ import\ brier\_score\_loss\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.calibration\ import\ CalibratedClassifierCV,calibration\_curve\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.model\_selection\ import\ learning\_curve,GroupShuffleSplit\hfil}\par
+\noindent\hbox to \linewidth{\strut a,b=train\_test\_split(np.arange(len(text\_train)),test\_size=.25,stratify=ys.iloc[is\_],rand\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ om\_state=7)\hfil}\par
+\noindent\hbox to \linewidth{\strut threshold\_model=make\_pipeline(TfidfVectorizer(min\_df=2),LogisticRegression(max\_iter=1500\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ))\hfil}\par
+\noindent\hbox to \linewidth{\strut threshold\_model.fit(text\_train.iloc[a],ys.iloc[is\_].iloc[a])\hfil}\par
+\noindent\hbox to \linewidth{\strut pval=threshold\_model.predict\_proba(text\_train.iloc[b])[:,1];truth=ys.iloc[is\_].iloc[b].t\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ o\_numpy()\hfil}\par
+\noindent\hbox to \linewidth{\strut cost=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ threshold\ in\ np.linspace(.05,.95,19):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pr=pval>=threshold\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ cost.append([threshold,5*np.sum((truth==1)\&(\textasciitilde{}pr))+np.sum((truth==0)\&pr)])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(cost,columns=['threshold','validation\_cost']),'threshold\_cost')\hfil}\par
+\noindent\hbox to \linewidth{\strut inner=GridSearchCV(make\_pipeline(StandardScaler(),LogisticRegression(max\_iter=1500)),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \{'logisticregression\_\_C':[.1,1,10]\},cv=3,scoring='f1\_macro')\hfil}\par
+\noindent\hbox to \linewidth{\strut outer=cross\_val\_score(inner,Xw.iloc[iw],yw.iloc[iw],cv=cv,scoring='f1\_macro')\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Nested\ CV',outer)\hfil}\par
+\noindent\hbox to \linewidth{\strut binary=(yw==0).astype(int)\hfil}\par
+\noindent\hbox to \linewidth{\strut cal=CalibratedClassifierCV(make\_pipeline(StandardScaler(),LinearSVC()),method='sigmoid',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ cv=3)\hfil}\par
+\noindent\hbox to \linewidth{\strut cal.fit(Xw.iloc[iw],binary.iloc[iw]);pcal=cal.predict\_proba(Xw.iloc[jw])[:,1]\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Calibration\ Brier\ (wine\ holdout)',brier\_score\_loss(binary.iloc[jw],pcal))\hfil}\par
+\noindent\hbox to \linewidth{\strut sizes,tr,va=learning\_curve(make\_pipeline(StandardScaler(),LogisticRegression(max\_iter=20\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ 00)),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ Xw.iloc[iw],yw.iloc[iw],cv=cv,scoring='f1\_macro',train\_sizes=[.5,.75,1.0],shuffle=True,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(\{'n\_train':sizes,'train\_f1':tr.mean(axis=1),'validation\_f1':va.mean(a\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ xis=1)\}),'learning\_curve')\hfil}\par
+\noindent\hbox to \linewidth{\strut groups=np.repeat(np.arange(20),3)\hfil}\par
+\noindent\hbox to \linewidth{\strut ga,gb=next(GroupShuffleSplit(test\_size=.2,random\_state=SEED).split(np.zeros((60,1)),grou\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ps=groups))\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ set(groups[ga]).isdisjoint(groups[gb])\hfil}\par

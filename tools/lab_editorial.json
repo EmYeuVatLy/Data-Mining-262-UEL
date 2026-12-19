@@ -1,0 +1,51 @@
+{
+  "LAB-SETUP": {
+    "explanation": "Chạy các cell từ trên xuống trong runtime CPU. Mặc định notebook tải dữ liệu công khai tại một commit cố định, không cần khóa API. Đổi DATA_MODE thành zip hoặc drive nếu muốn dùng dữ liệu của bạn; giữ nguyên cấu trúc thư mục của repository trong ZIP. Khi chạy local trên Windows, có thể chọn local và đặt biến môi trường DM_DATA_ROOT. Colab không đọc trực tiếp ổ D: của máy bạn. Chế độ standard chạy toàn bộ bài; extended tăng số phần chia của đánh giá chéo phân tầng từ 3 lên 5. Các ví dụ thu thập mạng cũ sử dụng bản dữ liệu đã lưu để luồng mặc định không phụ thuộc một dịch vụ đang hoạt động."
+  },
+  "LAB-PYTHON": {
+    "explanation": "Theo dõi kích thước mảng (shape), trục và cách chọn phần tử trước khi tính toán. Broadcasting cho phép trừ vector trung bình khỏi từng hàng; copy tạo một bản độc lập khi cần sửa dữ liệu. pandas căn chỉnh theo nhãn chỉ mục, khác phép tính thuần theo vị trí của NumPy. Dùng dữ liệu lương để thực hành groupby; salary_in_usd dùng USD, còn salary đi cùng đơn vị tiền gốc nên không được cộng hoặc so trực tiếp như cùng đơn vị."
+  },
+  "LAB-PREP": {
+    "explanation": "Dữ liệu thuê nhà có biến số, biến phân loại và một số thông tin bán cấu trúc. Đặt imputer, scaler và encoder trong pipeline để các tham số điền, thang đo và tập mức phân loại chỉ được học trên phần huấn luyện của từng lượt CV. Bài này minh họa quy trình xử lý bảng hỗn hợp; nghiên cứu tình huống hồi quy theo thời gian đầy đủ dùng dữ liệu giao dịch nhà ở ở bài sau."
+  },
+  "LAB-FP": {
+    "reading": "Khai phá lần lượt các mặt hàng theo support tăng dần. Trong cơ sở mẫu có điều kiện của một mặt hàng, trọng số của đường tiền tố phải là số đếm ở node của chính mặt hàng đang xét, không phải số đếm của node tổ tiên. Nếu dùng nhầm trọng số, các support có thể sai dù cấu trúc cây nhìn hợp lý."
+  },
+  "LAB-BASKET": {
+    "explanation": "Bản dữ liệu bakery có TransactionId và danh sách mặt hàng lưu trong cột Transaction. pandas đọc cấu trúc CSV bên ngoài trước, sau đó code mới tách danh sách trong từng ô. Đối chiếu Apriori và FP-growth trên cùng toàn bộ giỏ hàng. Thời gian đo ở đây chỉ minh họa cho một bộ dữ liệu nhỏ, chưa phải một đánh giá hiệu năng có thể khái quát sang mọi quy mô."
+  },
+  "LAB-MLP": {
+    "explanation": "Mạng 2-3-1 có hai đầu vào, ba nút ẩn và một đầu ra. Lớp ẩn dùng tanh, đầu ra dùng sigmoid, hàm mất mát là binary cross-entropy. Khi kết hợp sigmoid với BCE trung bình, đạo hàm theo logit đầu ra rút gọn thành (p-y)/n. Dùng sai phân trung tâm kiểm tra từng tham số ở điểm khởi tạo trước khi học XOR. Bốn điểm XOR là dữ liệu tạo để hiểu cơ chế, không phải một phép kiểm tra tổng quát hóa."
+  },
+  "LAB-CLASS": {
+    "reading": "Độ lệch chuẩn giữa các phần chia CV mô tả biến động của các điểm đánh giá, nhưng các phần huấn luyện có giao nhau nên không thể xem chúng như các phép đo độc lập để tự suy một khoảng tin cậy 95%. Dữ liệu wine nhỏ; chênh lệch vài điểm phần trăm không xác lập ưu thế chung của mô hình trong tài chính hoặc marketing. Bài tập: bỏ bước chuẩn hóa ở kNN/SVM, giữ nguyên phép chia và giải thích thay đổi."
+  },
+  "LAB-SPAM": {
+    "explanation": "Mục tiêu là phân loại tin nhắn mới thành spam hoặc ham trong cùng loại dữ liệu với bản cố định đang dùng. Chuẩn hóa khoảng trắng và chữ hoa/thường để tạo khóa nhận diện trùng; loại các khóa có nhãn mâu thuẫn và chỉ giữ một đại diện mỗi khóa. Sau đó chia train/test có phân tầng theo nhãn. TF-IDF được học trong từng lượt CV trên train; chọn mô hình trước khi đánh giá test cuối. Bảng phân tích lỗi dùng nội dung công khai của bộ dữ liệu, không yêu cầu tải tin nhắn riêng lên dịch vụ khác.",
+    "reading": "Macro-F1 và F1 của lớp spam là hai phép tổng hợp khác nhau; f1 trong bảng này dành riêng cho lớp spam. Average precision (AP) tổng hợp đường precision-recall theo công thức của thư viện, không nhất thiết bằng diện tích tính bằng quy tắc hình thang. Dữ liệu thiếu thời điểm và người gửi nên chưa kiểm tra được drift theo thời gian hoặc khả năng dự đoán cho người gửi hoàn toàn mới."
+  },
+  "LAB-PCA": {
+    "explanation": "Sau khi trừ trung bình từng cột, ma trận hiệp phương sai là đối xứng và có thể chọn một cơ sở vector riêng trực giao. PCA giữ các hướng có trị riêng lớn nhất; các hướng này tương ứng với những vector kỳ dị phải trong SVD của dữ liệu đã định tâm. Dấu của vector không duy nhất. Vì vậy kiểm tra bằng trị riêng, không gian chiếu hoặc khả năng tái tạo, không yêu cầu từng phần tử của hai vector luôn cùng dấu."
+  },
+  "LAB-DBSCAN": {
+    "explanation": "min_samples đếm cả chính điểm đang xét. Một điểm ban đầu được đánh dấu noise có thể trở thành điểm biên khi được một cụm mở rộng tới. Hai điểm thuộc cùng cụm không nhất thiết cách nhau nhỏ hơn eps; điều quyết định là quan hệ nối qua các điểm lõi. Bản giáo dục dùng ma trận khoảng cách O(n²), phù hợp kiểm tra trên mẫu nhỏ, chưa phải một triển khai tiết kiệm bộ nhớ cho dữ liệu lớn.",
+    "reading": "Khi tính silhouette sau khi bỏ noise, phải báo cả tỷ lệ bị loại. Một mô hình chỉ giữ những điểm dễ phân cụm có thể đạt silhouette cao nhưng bỏ qua phần lớn dữ liệu. DBSCAN nhạy với eps và mật độ không đồng nhất. OPTICS biểu diễn cấu trúc qua thứ tự reachability, sau đó vẫn cần một quy tắc trích xuất phân hoạch."
+  },
+  "LAB-CLUSTER": {
+    "reading": "Ward chọn phép gộp có mức tăng SSE nhỏ nhất và gắn với hình học Euclidean; không dùng Ward như một phương pháp chấp nhận mọi khoảng cách tùy ý. ARI ở đây so hai cách phân cụm trên cùng dữ liệu để xét ổn định, không phải accuracy theo nhãn chuẩn. Độ ổn định khi lấy mẫu lại (bootstrap) và khi đổi seed là hai thí nghiệm khác nhau."
+  },
+  "LAB-OUTLIER": {
+    "explanation": "Nov2Temp chỉ có high/low, không có thời điểm quan sát hoặc nhãn xác nhận lỗi; bài học vì vậy chỉ mô tả các điểm khác thường. So sánh IQR, LOF, Isolation Forest, One-Class SVM và DBSCAN sau khi xử lý thang đo thống nhất. contamination là một giả định dùng chọn ngưỡng, không phải tỷ lệ gian lận được dữ liệu xác nhận.",
+    "reading": "Khi CSV không xác nhận đơn vị nhiệt độ, nhãn đồ thị giữ source units thay vì tự gọi là °C. Nu không đồng nhất chính xác với tỷ lệ điểm được mô hình dự đoán là ngoại lệ. LOF mặc định tìm ngoại lệ trong mẫu; cấu hình novelty=True được dùng theo quy tắc riêng khi chấm điểm mới."
+  },
+  "LAB-GRAPH": {
+    "explanation": "Đồ thị đồng xuất hiện biểu diễn mặt hàng bằng đỉnh và số giỏ chứa cặp mặt hàng bằng trọng số cạnh. Nó khác đồ thị quan hệ xã hội và không thể hiện ảnh hưởng nhân quả. Bài học tìm cộng đồng trên đồ thị này, rồi bổ sung ví dụ phân cụm vị trí nhà theo khoảng cách trên mặt cầu, tái tạo ảnh digits bằng PCA và gợi ý mặt hàng theo đồng xuất hiện."
+  },
+  "LAB-ADVANCED": {
+    "explanation": "Các ví dụ nhỏ giúp đối chiếu phương trình với phép tính: đếm iceberg cube bằng đệ quy kiểu BUC có cả nhánh ALL; Eclat dựa trên giao tập mã giao dịch; một bước EM một chiều; fuzzy c-means; và self-training. Đây là các triển khai giáo dục theo phạm vi đã nêu, chưa bao gồm mọi tối ưu của thuật toán nghiên cứu gốc. Một phần nhãn wine được ẩn đi để mô phỏng học bán giám sát; đây không phải dữ liệu kinh doanh thật chưa được gán nhãn.",
+    "reading": "Membership của fuzzy c-means là mức thuộc theo hàm mục tiêu fuzzy, không mặc định là xác suất hậu nghiệm của GMM. Self-training có thể củng cố nhãn giả sai; đặt ngưỡng độ tin cậy cao không bảo đảm mọi nhãn giả đều đúng. Các ví dụ dùng cùng holdout để học cơ chế không tạo ra nhiều đánh giá độc lập và không được tiếp tục lựa chọn tham số bằng chính các kết quả đó."
+  },
+  "LAB-COPULA": {
+    "reading": "Gaussian copula với |rho|<1 có hệ số phụ thuộc đuôi tiệm cận bằng 0, nhưng vẫn có thể đồng biến và cùng vượt các ngưỡng lớn hữu hạn. Công thức Spearman 1-6Σd²/[n(n²-1)] dùng trực tiếp khi không có hạng trùng; có hạng trùng cần tính tương quan của các hạng theo đúng quy tắc. KL không đối xứng và không phải một khoảng cách metric; nếu có phần tử P>0 trong khi Q=0 thì KL vô hạn."
+  }
+}

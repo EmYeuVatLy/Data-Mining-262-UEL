@@ -1,0 +1,2 @@
+model,n_train,n_test,precision,recall,f1,roc_auc,average_precision
+LinearSVM,4124,1032,0.9642857142857143,0.84375,0.9,0.9907701880530974,0.9644853855536192

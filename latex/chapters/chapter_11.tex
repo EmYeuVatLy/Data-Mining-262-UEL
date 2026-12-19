@@ -1,0 +1,32 @@
+\chapter{Đánh giá, chọn mô hình và giới hạn thống kê}\label{ux111uxe1nh-giuxe1-chux1ecdn-muxf4-huxecnh-vuxe0-giux1edbi-hux1ea1n-thux1ed1ng-kuxea}
+
+\section{Thiết kế split trước khi chọn độ đo}\label{thiux1ebft-kux1ebf-split-trux1b0ux1edbc-khi-chux1ecdn-ux111ux1ed9-ux111o}
+
+IID holdout giả định tập kiểm tra đại diện các điểm mới độc lập cùng phân phối. Stratification giữ tỷ lệ lớp gần nhau, không giải quyết trùng văn bản, khách lặp hoặc phụ thuộc thời gian. Chia theo nhóm tách thực thể; chia theo thời gian tách tương lai. Một bài có thể cần cả hai, ví dụ dự báo tương lai trên khách mới: phải thiết kế riêng thay vì chọn ngẫu nhiên một splitter tiện có.
+
+Cross-validation chia tập huấn luyện thành các phần chia; từng vòng fit toàn pipeline trên phần chia tập huấn luyện rồi đánh giá phần chia tập thẩm định. Lựa chọn siêu tham số trên các điểm đánh giá CV chọn hyperparameter. Outer CV đánh giá cả quy trình inner lựa chọn siêu tham số; nếu chỉ báo điểm đánh giá tốt nhất của inner search, selection làm lạc quan. Sau khi thiết kế xong, fit quy trình trên toàn tập huấn luyện và chỉ một lần đánh giá tập kiểm tra cuối. Nếu đã dùng tập kiểm tra để sửa nhiều lần, cần công bố hoặc lập holdout mới.
+
+\section{Confusion matrix và độ đo phân loại}\label{confusion-matrix-vuxe0-ux111ux1ed9-ux111o-phuxe2n-loux1ea1i}
+
+Đặt lớp quan tâm là positive. TP dự đoán dương đúng; FP dương nhầm; FN bỏ sót; TN âm đúng. Độ chuẩn xác=TP/(TP+FP), độ bao phủ=TP/(TP+FN), specificity=TN/(TN+FP), F1=2PR/(P+R). Nếu mẫu số 0, thư viện cần quy tắc và người đọc cần biết lớp nào không được dự đoán. Độ chính xác phân loại=(TP+TN)/n, balanced độ chính xác phân loại là trung bình độ bao phủ các lớp. Macro bình quân mỗi lớp ngang nhau, weighted theo số mẫu, micro gộp các đếm; không dùng lẫn tên.
+
+Ví dụ TP=8,FP=2,FN=4,TN=86. Độ chính xác phân loại=94\%, độ chuẩn xác=0.8, độ bao phủ=2/3, F1=8/11≈0.7273. Độ chính xác phân loại cao che một phần ba dương thật bị bỏ sót. Khi positive rate đổi, độ chuẩn xác có thể đổi ngay cả giữ TPR/FPR. ROC vẽ TPR theo FPR khi đổi ngưỡng; PR vẽ độ chuẩn xác theo độ bao phủ và thể hiện tỷ lệ nền rõ hơn trong bài hiếm.
+
+ROC-AUC đo khả năng xếp hạng dương trên âm với cách xử lý tie, không trực tiếp cho chất lượng tại ngưỡng triển khai. Average độ chuẩn xác của scikit-learn tổng hợp độ chuẩn xác theo bước độ bao phủ, khác nhất thiết với trapezoidal PR-AUC. Multiclass AUC cần chỉ định one-vs-rest/one-vs-one và averaging. Model điểm đánh giá chỉ cần giữ thứ tự cho AUC, nhưng calibration cần độ lớn xác suất đúng nghĩa.
+
+\section{Ngưỡng, calibration và chi phí}\label{ngux1b0ux1ee1ng-calibration-vuxe0-chi-phuxed}
+
+Nếu xác suất hậu nghiệm được hiệu chuẩn và chỉ xét chi phí FP=C\_FP, FN=C\_FN, dự đoán dương khi \(p>C_{FP}/(C_{FP}+C_{FN})\) trong mô hình đơn giản không có chi phí khác. Với chi phí FN=5,FP=1, ngưỡng lý thuyết 1/6. Nếu điểm đánh giá chưa calibrated hoặc còn năng lực xử lý cảnh báo/chi phí theo nhóm, phải tối ưu trên tập thẩm định theo mục tiêu cụ thể. Ngưỡng 0.5 không có địa vị tối ưu phổ quát.
+
+Calibration hỏi trong những điểm dự đoán p≈0.7, có khoảng 70\% dương không. Brier điểm đánh giá là trung bình \((p-y)^2\); log loss phạt tự tin sai mạnh. Reliability curve phụ thuộc bin và cỡ mẫu. Sigmoid/isotonic calibration cần tập hoặc phần chia không dùng để fit cùng base predictions. Isotonic linh hoạt nhưng dễ quá khớp khi ít dữ liệu. Bài LAB-EVAL minh họa sigmoid calibration và chọn ngưỡng trên phần tập thẩm định bên trong tập huấn luyện spam.
+
+\section{Biến thiên, bootstrap và multiple comparisons}\label{biux1ebfn-thiuxean-bootstrap-vuxe0-multiple-comparisons}
+
+Một seed không đo toàn bộ bất định. CV các phần chia phụ thuộc vì tập huấn luyện overlap, nên SD các phần chia không tự thành standard error độc lập. Bootstrap cần lấy theo đơn vị độc lập: nếu khách có nhiều dòng, bootstrap dòng phá cấu trúc. Với chuỗi thời gian cần block/bootstrap có giả định thích hợp. Không báo khoảng tin cậy bằng công thức IID khi dữ liệu phụ thuộc mà không giải thích.
+
+So nhiều mô hình, nhiều đặc trưng hoặc hàng triệu luật làm tăng khả năng kết quả tốt tình cờ. Holdout độc lập, nested CV, chỉnh kiểm định nhiều giả thuyết và replication giúp kiểm soát ở các mục tiêu khác nhau. Không chọn một độ đo tốt sau khi xem mọi độ đo rồi gọi là độ đo định trước. Learning curve giúp phân biệt tập huấn luyện/tập thẩm định error theo lượng tập huấn luyện; nếu cả hai kém có thể bias cao, nếu tập huấn luyện rất tốt và tập thẩm định kém có thể phương sai hoặc shift, cần kiểm tra thay vì quy kết duy nhất.
+
+\section{Bài tập có lời giải}\label{buxe0i-tux1eadp-cuxf3-lux1eddi-giux1ea3i-2}
+
+Nếu mô hình luôn âm trong 1000 mẫu có 10 dương: độ chính xác phân loại=0.99, độ bao phủ=0, F1=0 theo quy tắc thông dụng. Nếu fit TF-IDF toàn bộ tin nhắn rồi split, vocabulary và IDF đã nhìn tập kiểm tra nên rò rỉ thông tin dù không dùng nhãn. Nếu hai mô hình có CV 0.90 và 0.91 trên mẫu nhỏ, chưa đủ tuyên bố 0.91 luôn tốt hơn; cần xét cùng split, biến thiên, chi phí và độ bền. Trong LAB-EVAL giải thích vì sao ngưỡng được chọn chỉ từ tập thẩm định tập huấn luyện và không mở lại tập kiểm tra để tối ưu tiếp.
+

@@ -1,0 +1,25 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.mixture\ import\ GaussianMixture\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ scipy.cluster.hierarchy\ import\ linkage,dendrogram\hfil}\par
+\noindent\hbox to \linewidth{\strut cluster\_models=\{'Ward':AgglomerativeClustering(n\_clusters=3,linkage='ward'),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'BIRCH':Birch(n\_clusters=3),'OPTICS':OPTICS(min\_samples=20,min\_cluster\_size=.08),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'GMM':GaussianMixture(n\_components=3,n\_init=3,random\_state=SEED)\}\hfil}\par
+\noindent\hbox to \linewidth{\strut clusterrows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name,model\ in\ cluster\_models.items():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ lab=model.fit\_predict(customerZ);mask=lab!=-1;n=len(set(lab[mask]))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ sil=silhouette\_score(customerZ[mask],lab[mask])\ if\ 1<n<mask.sum()\ else\ np.nan\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ clusterrows.append([name,n,(lab==-1).mean(),sil])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(clusterrows,columns=['model','clusters','noise\_fraction','silhouette'\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ]),'clustering\_comparison')\hfil}\par
+\noindent\hbox to \linewidth{\strut gmmrows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ k\ in\ [1,2,3,4,5]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ gm=GaussianMixture(k,n\_init=3,random\_state=SEED).fit(customerZ)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ gmmrows.append([k,gm.bic(customerZ),gm.aic(customerZ),gm.converged\_])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(gmmrows,columns=['k','BIC','AIC','converged']),'gmm\_selection')\hfil}\par
+\noindent\hbox to \linewidth{\strut sample=rng.choice(len(customerZ),60,replace=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(10,3));dendrogram(linkage(customerZ[sample],method='ward'),no\_labels\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ =True);figure('customer\_dendrogram')\hfil}\par
+\noindent\hbox to \linewidth{\strut stability=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ seed\ in\ range(5):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ trial=KMeans(3,n\_init=1,random\_state=seed).fit\_predict(customerZ)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ stability.append([seed,adjusted\_rand\_score(customer\_labels,trial)])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(stability,columns=['seed','ARI\_vs\_reference']),'cluster\_stability')\hfil}\par

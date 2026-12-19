@@ -1,0 +1,134 @@
+[
+  {
+    "example": "Bayes prior 1 percent",
+    "actual": 0.15384615384615385,
+    "expected": 0.153846153846,
+    "passed": true
+  },
+  {
+    "example": "Bayes prior 10 percent",
+    "actual": 0.6666666666666667,
+    "expected": 0.6666666666666666,
+    "passed": true
+  },
+  {
+    "example": "mean",
+    "actual": 3.5,
+    "expected": 3.5,
+    "passed": true
+  },
+  {
+    "example": "median",
+    "actual": 2.5,
+    "expected": 2.5,
+    "passed": true
+  },
+  {
+    "example": "sample variance",
+    "actual": 9.666666666666666,
+    "expected": 9.666666666666666,
+    "passed": true
+  },
+  {
+    "example": "first GD weights",
+    "actual": [
+      0.4,
+      0.9333333333333335
+    ],
+    "expected": [
+      0.4,
+      0.9333333333333333
+    ],
+    "passed": true
+  },
+  {
+    "example": "first GD loss",
+    "actual": 1.881481481481481,
+    "expected": 1.88148148148,
+    "passed": true
+  },
+  {
+    "example": "association lift",
+    "actual": 0.9374999999999998,
+    "expected": 0.9375,
+    "passed": true
+  },
+  {
+    "example": "association leverage",
+    "actual": -0.04000000000000015,
+    "expected": -0.04,
+    "passed": true
+  },
+  {
+    "example": "Gini 0.75/0.25",
+    "actual": 0.375,
+    "expected": 0.375,
+    "passed": true
+  },
+  {
+    "example": "Entropy 0.75/0.25",
+    "actual": 0.8112781244591328,
+    "expected": 0.811278124459,
+    "passed": true
+  },
+  {
+    "example": "confusion F1",
+    "actual": 0.7272727272727273,
+    "expected": 0.7272727272727273,
+    "passed": true
+  },
+  {
+    "example": "PCA covariance",
+    "actual": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "example": "RMSE illustration",
+    "actual": 215.05813167606567,
+    "expected": 215.058131676,
+    "passed": true
+  },
+  {
+    "example": "Clayton theta2 lower tail",
+    "actual": 0.7071067811865476,
+    "expected": 0.707106781187,
+    "passed": true
+  },
+  {
+    "example": "Gumbel theta2 upper tail",
+    "actual": 0.5857864376269049,
+    "expected": 0.585786437627,
+    "passed": true
+  },
+  {
+    "example": "Warehouse weighted mean",
+    "actual": 400.0,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "example": "Gower mixed illustration",
+    "actual": 0.75,
+    "expected": 0.75,
+    "passed": true
+  }
+]

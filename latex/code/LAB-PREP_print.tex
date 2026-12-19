@@ -1,0 +1,25 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.model\_selection\ import\ train\_test\_split,\ KFold,\ StratifiedKFold,\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ GridSearchCV,\ cross\_val\_score,\ TimeSeriesSplit\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.pipeline\ import\ Pipeline,\ make\_pipeline\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.compose\ import\ ColumnTransformer\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.impute\ import\ SimpleImputer\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.preprocessing\ import\ StandardScaler,\ OneHotEncoder,\ PolynomialFeatures,\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ KBinsDiscretizer\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.linear\_model\ import\ Ridge,\ LinearRegression,\ Lasso,\ ElasticNet,\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ LogisticRegression,\ SGDClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.metrics\ import\ mean\_absolute\_error,\ mean\_squared\_error,\ r2\_score\hfil}\par
+\noindent\hbox to \linewidth{\strut rent=load('05\ Data\ Preprocessing/data/House\_Rent\_Dataset.csv')\hfil}\par
+\noindent\hbox to \linewidth{\strut numeric=['BHK','Size','Bathroom'];categorical=['City','Furnishing\ Status','Area\ Type']\hfil}\par
+\noindent\hbox to \linewidth{\strut Xr=rent[numeric+categorical];yr=rent['Rent']\hfil}\par
+\noindent\hbox to \linewidth{\strut ar,br=train\_test\_split(np.arange(len(rent)),test\_size=.2,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ not\ set(ar)\&set(br)\hfil}\par
+\noindent\hbox to \linewidth{\strut prep=ColumnTransformer([\hfil}\par
+\noindent\hbox to \linewidth{\strut \ ('number',make\_pipeline(SimpleImputer(strategy='median'),StandardScaler()),numeric),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ ('category',make\_pipeline(SimpleImputer(strategy='most\_frequent'),OneHotEncoder(handle\_\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ unknown='ignore')),categorical)])\hfil}\par
+\noindent\hbox to \linewidth{\strut rent\_model=make\_pipeline(prep,Ridge(alpha=10))\hfil}\par
+\noindent\hbox to \linewidth{\strut rent\_model.fit(Xr.iloc[ar],yr.iloc[ar])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Rent\ MAE',mean\_absolute\_error(yr.iloc[br],rent\_model.predict(Xr.iloc[br])))\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Rời\ rạc\ hóa\ minh\ họa:\ biên\ chỉ\ học\ trên\ train.\hfil}\par
+\noindent\hbox to \linewidth{\strut bins=KBinsDiscretizer(n\_bins=4,encode='ordinal',strategy='uniform')\hfil}\par
+\noindent\hbox to \linewidth{\strut bins.fit(Xr.iloc[ar][['Size']]);print('Bin\ edges',bins.bin\_edges\_)\hfil}\par

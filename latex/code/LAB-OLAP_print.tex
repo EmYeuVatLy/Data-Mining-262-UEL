@@ -1,0 +1,25 @@
+\noindent\hbox to \linewidth{\strut import\ sqlite3\hfil}\par
+\noindent\hbox to \linewidth{\strut work=sales.copy()\hfil}\par
+\noindent\hbox to \linewidth{\strut work['Order\ Date']=pd.to\_datetime(work['Order\ Date'],format='\%m/\%d/\%y')\hfil}\par
+\noindent\hbox to \linewidth{\strut work['year']=work['Order\ Date'].dt.year\hfil}\par
+\noindent\hbox to \linewidth{\strut product\_cols=['Product\ ID','Category','Sub-Category','Product\ Name']\hfil}\par
+\noindent\hbox to \linewidth{\strut dim\_product=work[product\_cols].drop\_duplicates().reset\_index(drop=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut dim\_product['product\_key']=np.arange(len(dim\_product))\hfil}\par
+\noindent\hbox to \linewidth{\strut fact=work.merge(dim\_product,on=product\_cols,how='left',validate='many\_to\_one')\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ len(fact)==len(work)\ and\ np.isclose(fact.Sales.sum(),work.Sales.sum())\hfil}\par
+\noindent\hbox to \linewidth{\strut con=sqlite3.connect(':memory:')\hfil}\par
+\noindent\hbox to \linewidth{\strut dim\_product.rename(columns=\{'Sub-Category':'subcategory'\}).to\_sql('dim\_product',con,inde\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ x=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut fact[['Row\ ID','Order\ ID','Customer\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ID','product\_key','year','Region','Sales','Profit']].rename(\hfil}\par
+\noindent\hbox to \linewidth{\strut \ columns=\{'Row\ ID':'row\_id','Order\ ID':'order\_id','Customer\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ID':'customer\_id'\}).to\_sql('fact\_sales',con,index=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut olap=pd.read\_sql\_query("""SELECT\ f.year,f.Region,p.Category,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ SUM(f.Sales)\ AS\ sales,\ SUM(f.Profit)\ AS\ profit\hfil}\par
+\noindent\hbox to \linewidth{\strut \ FROM\ fact\_sales\ f\ JOIN\ dim\_product\ p\ ON\ f.product\_key=p.product\_key\hfil}\par
+\noindent\hbox to \linewidth{\strut \ GROUP\ BY\ f.year,f.Region,p.Category\ ORDER\ BY\ f.year,f.Region,p.Category""",con)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(olap.sales.sum(),work.Sales.sum())\hfil}\par
+\noindent\hbox to \linewidth{\strut table(olap.head(12),'olap\_example')\hfil}\par
+\noindent\hbox to \linewidth{\strut table(work.groupby(['Region','Category']).Sales.sum().unstack().reset\_index(),'sales\_piv\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ot')\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Warehouse\ total',olap.sales.sum(),'rows',len(fact))\hfil}\par

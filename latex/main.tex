@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,longtable,array,calc}
+\newcommand{\codefont}{\fontsize{9}{11}\selectfont}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref,bookmark,fancyhdr}
+\newcounter{none}
+\renewcommand{\texttt}[1]{{\ttfamily\small #1}}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!40!black,pdftitle={Tổng ôn Khai phá dữ liệu BMA4002},pdfauthor={Tài liệu học tập tự biên soạn}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\linespread{1.10}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small KHAI PHÁ DỮ LIỆU - BMA4002}\fancyhead[R]{\small Tài liệu tổng ôn}\fancyfoot[C]{\thepage}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+{\large TÀI LIỆU HỌC TẬP TIẾNG VIỆT\par}
+\vspace{2.8cm}
+{\Huge\bfseries KHAI PHÁ DỮ LIỆU\par}
+\vspace{0.6cm}
+{\LARGE Tổng ôn lý thuyết và thực hành Python\par}
+\vspace{0.8cm}
+{\Large BMA4002 / EMA4002\par}
+\vspace{1.8cm}
+\begin{minipage}{0.84\textwidth}
+\large Từ định nghĩa và phép tính tay đến thuật toán tự cài, pipeline chống rò rỉ dữ liệu, đánh giá và nghiên cứu tình huống.\par
+\vspace{0.5cm}
+Đối chiếu đề cương, slide và \textit{Data Mining: Concepts and Techniques}, third edition. Kèm notebook tổng hợp mở bằng Google Colab.\par
+\end{minipage}
+\vfill
+{\large Bản tự biên soạn để học tập - không phải giáo trình chính thức của UEL\par}
+\vspace{0.4cm}
+{\normalsize Mã nguồn, notebook và hướng dẫn: \url{https://github.com/EmYeuVatLy/Data-Mining-262-UEL}\par}
+\end{titlepage}
+\tableofcontents
+\listoffigures
+\mainmatter
+\input{chapters/chapter_00.tex}
+\input{chapters/chapter_01.tex}
+\input{chapters/chapter_02.tex}
+\input{chapters/chapter_03.tex}
+\input{chapters/chapter_04.tex}
+\input{chapters/chapter_05.tex}
+\input{chapters/chapter_06.tex}
+\input{chapters/chapter_07.tex}
+\input{chapters/chapter_08.tex}
+\input{chapters/chapter_09.tex}
+\input{chapters/chapter_10.tex}
+\input{chapters/chapter_11.tex}
+\input{chapters/chapter_12.tex}
+\input{chapters/chapter_13.tex}
+\input{chapters/chapter_14.tex}
+\input{chapters/chapter_15.tex}
+\input{chapters/chapter_16.tex}
+\input{chapters/chapter_17.tex}
+\input{chapters/chapter_18.tex}
+\input{chapters/chapter_19.tex}
+\input{chapters/results.tex}
+\input{chapters/labs.tex}
+\input{chapters/coverage.tex}
+\backmatter
+\begin{thebibliography}{20}
+\bibitem[Han et al.(2012)]{han} Han, J., Kamber, M., \& Pei, J. (2012, copyright của bản PDF cung cấp). \textit{Data mining: Concepts and techniques} (3rd ed.). Morgan Kaufmann. ISBN 978-0-12-381479-1. Tên tệp và dữ liệu thư mục có mốc 2011; xem ghi chú phiên bản.
+\bibitem[UEL(2026a)]{syllabus} Trường Đại học Kinh tế - Luật. (2026). \textit{Đề cương Khai phá dữ liệu, BMA4002/EMA4002, bản ký 08/2026}. Tài liệu học phần người học cung cấp, 18 trang PDF.
+\bibitem[Lê Thanh Hoa(2026)]{slides} Lê Thanh Hoa. (2026). \textit{Khai phá dữ liệu, Chương 1-5}. Khoa Toán Kinh tế, Trường Đại học Kinh tế - Luật. Slide người học cung cấp. Số trang PDF lần lượt 36, 32, 46, 80, 38.
+\bibitem[UEL(2026b)]{intro} Khoa Toán Kinh tế, Trường Đại học Kinh tế - Luật. (2026). \textit{BMA4002, Chương 1: Giới thiệu về khai phá dữ liệu}. Slide bổ sung 44 trang PDF. Không suy đoán tác giả cá nhân khi nguồn chưa ghi rõ.
+\bibitem[Wu(n.d.)]{wu} Wu, D., và những người đóng góp. (n.d.). \textit{Data-Mining-with-Python} [Mã nguồn và dữ liệu học tập]. GitHub. Commit 3104f0c26666586356e4dbb5943be734c251c5c6. \url{https://github.com/diwucub/Data-Mining-with-Python}. Giấy phép theo README: CC BY-NC-SA 4.0.
+\bibitem[scikit-learn developers(n.d.)]{sklearn} scikit-learn developers. (n.d.). \textit{User guide; common pitfalls; model selection; clustering; outlier detection}. \url{https://scikit-learn.org/stable/user_guide.html}. Xem phiên bản môi trường đã thử trong gói bàn giao.
+\bibitem[pandas developers(n.d.)]{pandas} pandas developers. (n.d.). \textit{Merge, join, concatenate and compare}. \url{https://pandas.pydata.org/docs/user_guide/merging.html}.
+\bibitem[NumPy developers(n.d.)]{numpy} NumPy developers. (n.d.). \textit{Broadcasting}. \url{https://numpy.org/doc/stable/user/basics.broadcasting.html}.
+\bibitem[Raschka and contributors(n.d.)]{mlxtend} Raschka, S., và những người đóng góp. (n.d.). \textit{mlxtend: Frequent patterns, FP-growth and association rules}. \url{https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/fpgrowth/}. Notebook dùng mlxtend 0.23.4.
+\bibitem[SciPy developers(n.d.)]{scipy} SciPy developers. (n.d.). \textit{SciPy reference guide}. \url{https://docs.scipy.org/doc/scipy/reference/}.
+\bibitem[Matplotlib developers(n.d.)]{matplotlib} Matplotlib developers. (n.d.). \textit{Matplotlib documentation}. \url{https://matplotlib.org/stable/users/index.html}.
+\bibitem[seaborn developers(n.d.)]{seaborn} seaborn developers. (n.d.). \textit{Seaborn tutorial}. \url{https://seaborn.pydata.org/tutorial.html}.
+\bibitem[NetworkX developers(n.d.)]{networkx} NetworkX developers. (n.d.). \textit{NetworkX documentation}. \url{https://networkx.org/documentation/stable/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,38 @@
+\chapter{Kho dữ liệu, cube và tổng quát hóa}\label{kho-dux1eef-liux1ec7u-cube-vuxe0-tux1ed5ng-quuxe1t-huxf3a}
+
+\section{Kho dữ liệu và mô hình đa chiều}\label{kho-dux1eef-liux1ec7u-vuxe0-muxf4-huxecnh-ux111a-chiux1ec1u}
+
+Warehouse là kho tích hợp hướng chủ đề, có lịch sử và được tổ chức phục vụ phân tích. OLTP tối ưu giao dịch ngắn, cập nhật và tính toàn vẹn; OLAP tối ưu đọc, tổng hợp, nhiều chiều và lịch sử. ETL biến đổi trước khi nạp; ELT nạp trước rồi biến đổi trong nền lưu trữ/tính toán. ELT không chỉ dành cho data lake và ETL không tự bảo đảm sạch; đây là lựa chọn kiến trúc và quản trị.
+
+Star schema có fact ở trung tâm và dimension tương đối phẳng. Snowflake chuẩn hóa dimension thành nhiều bảng; fact constellation có nhiều fact chia sẻ dimension. Grain phải được xác định trước measures: một dòng hóa đơn khác một đơn hàng; inventory theo ngày là bản dữ liệu cố định khác luồng sales. Conformed dimensions cho phép so chéo fact có cùng định nghĩa thời gian/sản phẩm.
+
+Measure additive cộng được trên mọi chiều phù hợp, ví dụ số lượng dòng hàng; semi-additive như tồn kho không cộng theo thời gian; non-additive như distinct customer hoặc margin cần tính từ thành phần. AVG là algebraic vì giữ sum/số đếm; median là holistic trong thiết kế tổng hợp chính xác tổng quát. Average of averages chỉ đúng khi trọng số bằng nhau hoặc đã dùng trọng số.
+
+Ví dụ cửa hàng A có hai đơn 100 và 200, B có một đơn 900. Trung bình chung=1200/3=400, không phải (150+900)/2=525. Một cuboid chỉ giữ AVG mà mất Số đếm không thể roll-up chính xác khi nhóm khác cỡ. LAB-OLAP bảo toàn Sales qua ETL rồi truy vấn SQL theo year/region/category.
+
+\section{Các thao tác OLAP và triển khai}\label{cuxe1c-thao-tuxe1c-olap-vuxe0-triux1ec3n-khai}
+
+Roll-up tăng cấp tổng hợp, ví dụ ngày→tháng→năm; drill-down làm ngược nếu giữ chi tiết; slice cố định một chiều; dice chọn một vùng nhiều điều kiện; pivot đổi cách trình bày trục. Drill-through mở bản ghi chi tiết từ ô tổng hợp khác drill-down theo hierarchy. Những thao tác này do người dùng chọn chiều/mức, trong khi khai phá tìm mẫu tự động có thể chạy trên cube hoặc bảng.
+
+ROLAP dùng quan hệ và SQL, MOLAP lưu cấu trúc đa chiều, HOLAP kết hợp. Materialize full cube giảm latency truy vấn nhưng tăng lưu trữ/cập nhật; partial materialization chọn cuboid theo workload; no materialization tính khi cần. Bitmap index phù hợp một số cột số giá trị phân biệt thấp và tác vụ đọc, nhưng chi phí cập nhật và đặc điểm engine ảnh hưởng lựa chọn. Không thể suy kết luận hiệu năng chỉ từ tên kiến trúc.
+
+Với d chiều, lattice có \(2^d\) tập chiều, nhưng tổng số ô thực phụ thuộc số giá trị phân biệt, mức độ thưa và số dòng. Full cube 10 chiều có 1024 cuboid, không có nghĩa chỉ 1024 ô. Iceberg cube chỉ giữ ô vượt ngưỡng aggregate. Khi aggregate là số đếm không âm, nếu một ô chi tiết đủ điều kiện thì ô tổng quát cha cũng đủ; số đếm của ô con không vượt cha, nhờ đó có thể prune. Với SUM có số âm, tính phản đơn điệu mong muốn có thể không giữ.
+
+\section{BUC, MultiWay, Star-Cubing và query nâng cao}\label{buc-multiway-star-cubing-vuxe0-query-nuxe2ng-cao}
+
+MultiWay aggregation chia mảng thành chunk và phối hợp tính nhiều chiều để tái sử dụng kết quả; hữu ích khi cấu trúc mảng/độ đặc phù hợp. BUC duyệt phân hoạch top-down trên tập chiều, chia theo giá trị, kiểm tra ngưỡng rồi đệ quy; hữu ích cho iceberg thưa. Star-Cubing kết hợp chia sẻ cây, star reduction và aggregation nhằm giảm trùng tính. Đây là các chiến lược thực thi, không phải chỉ các vòng groupby có tên khác \citep[ch.~5]{han}.
+
+Minh họa BUC: ba dòng (N,A),(N,A),(S,B), minsup=2. Ô N count2 được mở rộng và giữ (N,A) count2; nhánh S count1 bị prune. Apex count3 và các tổng theo Category phải được xét trong quá trình duyệt đầy đủ, không bị mất chỉ vì duyệt Region trước. Một demo chỉ lọc groupby full detail không tạo đủ iceberg cube các tập chiều.
+
+Shell fragments tiền tính trên các nhóm ít chiều để trả truy vấn subspace, tránh full cube. Lấy mẫu cube ước lượng aggregate kèm bất định, không chính xác như full scan. Discovery-driven analysis dùng độ lệch khỏi kỳ vọng theo nhiều đường drill-down; phần dư lớn gợi nơi cần xem, không tự là bằng chứng sai phạm. Ranking cube hỗ trợ top-k theo measure; tiêu chuẩn tie và workload phải rõ.
+
+\section{Attribute-oriented induction và so sánh lớp}\label{attribute-oriented-induction-vuxe0-so-suxe1nh-lux1edbp}
+
+Concept hierarchy tổng quát hóa city→region→country hoặc age→age band. AOI bỏ thuộc tính không thể tổng quát hữu ích, nâng mức thuộc tính nhiều giá trị, gộp các tuple giống sau tổng quát và tích lũy trọng số. Ngưỡng số giá trị và số dòng kiểm soát độ gọn nhưng phải cân bằng khả năng diễn giải. Quy tắc mức cao có thể che nhóm nhỏ khác biệt.
+
+Đặc trưng hóa mô tả một lớp mục tiêu; discrimination so lớp mục tiêu với lớp đối chiếu bằng cùng cấp khái niệm và mẫu số. Ví dụ 60\% nhóm Consumer ở vùng West không có nghĩa 60\% khách West là Consumer: hai xác suất có điều kiện đảo chiều. LAB-AOI tính within-segment share bằng \texttt{transform(\textquotesingle{}sum\textquotesingle{})} để mẫu số khớp câu hỏi. Cần ghi đang đếm dòng, khách hay doanh thu.
+
+\section{Bài tập và lời giải}\label{buxe0i-tux1eadp-vuxe0-lux1eddi-giux1ea3i-1}
+
+Bài 1: ba chiều có bao nhiêu cuboid? 8, gồm apex, ba 1D, ba 2D và một 3D. Bài 2: tổng inventory cuối tháng 10 cộng tháng 11 có nghĩa gì? Không là tồn kho cuối quý; measure semi-additive cần chọn thời điểm hoặc trung bình thời gian phù hợp. Bài lỗi: dimension Product ID không duy nhất và join làm tăng tổng. Phải xác định phiên bản, composite key hoặc làm sạch có quy tắc, không dùng \texttt{drop\_duplicates} tùy tiện. Vận dụng: trong LAB-OLAP viết slice Region=West và roll-up theo year, kiểm tra hai cách pandas/SQL khớp.
+

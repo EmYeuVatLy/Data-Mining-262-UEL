@@ -1,0 +1,27 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.inspection\ import\ permutation\_importance\hfil}\par
+\noindent\hbox to \linewidth{\strut perm=permutation\_importance(selected\_reg,Xh.loc[test\_h],yh.loc[test\_h],n\_repeats=3,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ random\_state=SEED,scoring='neg\_mean\_absolute\_error')\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(\{'feature':features,'MAE\_increase':perm.importances\_mean,'sd':perm.im\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ portances\_std\}).sort\_values('MAE\_increase',ascending=False).head(10),'housing\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ \_importance')\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Fairness\ toy:\ mỗi\ nhóm\ có\ positives/negatives\ đã\ biết.\hfil}\par
+\noindent\hbox to \linewidth{\strut toy\_truth=np.array([1,1,0,0,1,1,0,0]);toy\_pred=np.array([1,0,0,0,1,1,1,0]);toy\_group=np.\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ array(list('AAAABBBB'))\hfil}\par
+\noindent\hbox to \linewidth{\strut fair=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ g\ in\ ['A','B']:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ mask=toy\_group==g;t=toy\_truth[mask];p=toy\_pred[mask]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ fair.append([g,p.mean(),np.mean(p[t==1]),np.mean(p[t==0])])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(fair,columns=['group','selection\_rate','TPR','FPR']),'fairness\_toy')\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ scipy.stats\ import\ ks\_2samp\hfil}\par
+\noindent\hbox to \linewidth{\strut ks=ks\_2samp(housing.loc[train\_h,'sqft\_living'],housing.loc[test\_h,'sqft\_living'])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Descriptive\ feature\ drift\ KS',ks.statistic,'p',ks.pvalue)\hfil}\par
+\noindent\hbox to \linewidth{\strut report=\{'utc':datetime.now(timezone.utc).isoformat(),'python':sys.version,'versions':ver\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ sions,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'commit':COMMIT,'mode':MODE,'data\_mode':DATA\_MODE,'elapsed\_seconds':time.perf\_counter()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ -started,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'spam\_model':selected,'known\_limits':['No\ direct\ Colab\ runtime\ validation\ in\ local\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ execution',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'No\ independent\ source\ data\ verification','No\ causal\ or\ deployment\ guarantee']\}\hfil}\par
+\noindent\hbox to \linewidth{\strut (OUT/'run\_summary.json').write\_text(json.dumps(report,ensure\_ascii=False,indent=2),encod\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ing='utf-8')\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Hoàn\ tất;\ kết\ quả\ nằm\ tại',OUT)\hfil}\par

@@ -1,0 +1,13 @@
+year,Region,Category,sales,profit
+2014,Central,Furniture,32909.6636,-1105.2241
+2014,Central,Office Supplies,37001.691,622.3075999999995
+2014,Central,Technology,33926.81,1022.4699
+2014,East,Furniture,47232.739,-499.6580999999998
+2014,East,Office Supplies,35968.989,6725.3263
+2014,East,Technology,45478.729,10833.9413
+2014,South,Furniture,26968.0025,4000.5794
+2014,South,Office Supplies,25958.878,5271.3149
+2014,South,Technology,50918.962999999996,2607.2257
+2014,West,Furniture,50082.448,3062.0283
+2014,West,Office Supplies,52846.854,9974.4673
+2014,West,Technology,44953.731,7029.1956

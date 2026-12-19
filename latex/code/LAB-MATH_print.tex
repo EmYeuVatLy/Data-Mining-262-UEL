@@ -1,0 +1,19 @@
+\noindent\hbox to \linewidth{\strut prior=.01;\ sensitivity=.9;\ false\_positive=.05\hfil}\par
+\noindent\hbox to \linewidth{\strut posterior=prior*sensitivity/(prior*sensitivity+(1-prior)*false\_positive)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(posterior,\ .009/.0585)\hfil}\par
+\noindent\hbox to \linewidth{\strut x=np.array([1.,2.,3.]);\ y=np.array([2.,4.,6.])\hfil}\par
+\noindent\hbox to \linewidth{\strut X=np.c\_[np.ones(len(x)),x];\ w=np.zeros(2)\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ loss(w):return\ np.mean((X@w-y)**2)/2\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ grad(w):return\ X.T@(X@w-y)/len(y)\hfil}\par
+\noindent\hbox to \linewidth{\strut eps=1e-6\hfil}\par
+\noindent\hbox to \linewidth{\strut numeric=np.array([(loss(w+np.eye(2)[j]*eps)-loss(w-np.eye(2)[j]*eps))/(2*eps)\ for\ j\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ range(2)])\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(grad(w),numeric,atol=1e-7)\hfil}\par
+\noindent\hbox to \linewidth{\strut trace=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ t\ in\ range(3000):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ t<4:trace.append([t,*w,loss(w)])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ w-=.1*grad(w)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(trace,columns=['iteration','intercept','slope','loss']),'gradient\_tra\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ce')\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(X@w,y,atol=1e-5)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Bayes\ posterior',posterior,'GD',w,'lstsq',np.linalg.lstsq(X,y,rcond=None)[0])\hfil}\par

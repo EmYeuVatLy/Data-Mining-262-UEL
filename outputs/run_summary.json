@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-19T07:16:53.598989+00:00",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "scipy": "1.16.1",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.5",
+    "seaborn": "0.13.2",
+    "mlxtend": "0.23.4",
+    "openpyxl": "3.1.5",
+    "networkx": "3.7"
+  },
+  "commit": "3104f0c26666586356e4dbb5943be734c251c5c6",
+  "mode": "standard",
+  "data_mode": "github",
+  "elapsed_seconds": 35.883935099991504,
+  "spam_model": "LinearSVM",
+  "known_limits": [
+    "No direct Colab runtime validation in local execution",
+    "No independent source data verification",
+    "No causal or deployment guarantee"
+  ]
+}

@@ -1,0 +1,17 @@
+\noindent\hbox to \linewidth{\strut ruleX=[set('AB'),set('AB'),set('A'),set('C'),set('BC'),set('C')]\hfil}\par
+\noindent\hbox to \linewidth{\strut ruleY=np.array([1,1,1,0,0,0]);mined=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut all\_items=sorted(set().union(*ruleX))\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ k\ in\ [1,2]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ subset\ in\ combinations(all\_items,k):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ cond=set(subset);mask=np.array([cond<=t\ for\ t\ in\ ruleX])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ mask.sum()<2:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ label\ in\ [0,1]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ conf=np.mean(ruleY[mask]==label)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ conf>=.8:mined.append((conf,int(mask.sum()),cond,label))\hfil}\par
+\noindent\hbox to \linewidth{\strut mined.sort(key=lambda\ x:(-x[0],-x[1],sorted(x[2])))\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ rule\_predict(t):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ conf,support,cond,label\ in\ mined:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ cond<=set(t):return\ label\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ int(np.bincount(ruleY).argmax())\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Rules',mined,'AB\ ->',rule\_predict('AB'),'C\ ->',rule\_predict('C'))\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ rule\_predict('AB')==1\ and\ rule\_predict('C')==0\hfil}\par

@@ -1,0 +1,32 @@
+\chapter{Python và hệ thư viện cho khai phá dữ liệu}\label{python-vuxe0-hux1ec7-thux1b0-viux1ec7n-cho-khai-phuxe1-dux1eef-liux1ec7u}
+
+\section{Hệ thống kiểu, hàm và vector hóa}\label{hux1ec7-thux1ed1ng-kiux1ec3u-huxe0m-vuxe0-vector-huxf3a}
+
+Python list chứa tham chiếu đến đối tượng, NumPy ndarray là mảng có dtype và shape. \texttt{a*b} của ndarray là nhân từng phần tử; \texttt{a@b} là nhân ma trận. Broadcasting so từ chiều cuối: hai kích thước phải bằng nhau hoặc một bằng 1 \citep{numpy}. Với X shape (n,d), \texttt{X-X.mean(axis=0)} trừ trung bình từng cột; \texttt{axis=1} cho vector (n,) có thể không broadcast như mong muốn, cần \texttt{keepdims=True} khi trừ theo hàng.
+
+Slice NumPy thường là view chia sẻ bộ nhớ; advanced indexing thường trả copy. Khi muốn sửa độc lập, \texttt{.copy()} tường minh. pandas Series có index, phép toán tự căn chỉnh nhãn; ghép hai Series khác index có thể sinh NaN dù cùng độ dài. Không gán bằng chained indexing; dùng \texttt{.loc{[}mask,\ column{]}} để ý định rõ và tương thích thay đổi copy-on-write. Dtype object thường báo trộn số và chuỗi, cần kiểm tra trước khi model nhận dữ liệu.
+
+Hàm nên nhận dữ liệu qua tham số và trả kết quả, không âm thầm dựa vào biến toàn cục. Trong notebook, state ẩn là nguồn lỗi: chạy cell cuối sau khi đã chạy một phiên cũ có thể thành công dù Run all mới sẽ thất bại. Vì vậy bản bàn giao chạy từ kernel và thư mục sạch. Random generator cục bộ tốt hơn liên tục thay global seed của thư viện không liên quan.
+
+\section{Đọc dữ liệu, groupby, merge và pivot}\label{ux111ux1ecdc-dux1eef-liux1ec7u-groupby-merge-vuxe0-pivot}
+
+\texttt{read\_csv} parse dấu phân cách ngoài ô, không tự hiểu rằng chuỗi trong cột Transaction là danh sách mặt hàng. \texttt{read\_excel} cần engine như openpyxl; Excel có thể chứa header lệch, ô merge hoặc dòng tổng, nên luôn xem schema và vài hàng. Date parsing cần format rõ khi có thể: 01/02 dễ bị hiểu là ngày 1 tháng 2 hoặc ngày 2 tháng 1.
+
+\texttt{groupby} tạo các nhóm theo khóa rồi aggregate; \texttt{transform} trả kết quả theo từng hàng gốc để tính tỷ trọng nhóm. \texttt{pivot} đòi cặp khóa duy nhất; \texttt{pivot\_table} có aggregate nên có thể che dữ liệu trùng nếu dùng mà không kiểm tra. Merge many-to-many tạo tích các cặp khớp: hai dòng A ở trái và ba dòng A ở phải sinh sáu dòng. Dùng \texttt{validate=\textquotesingle{}many\_to\_one\textquotesingle{}} khi dimension phải duy nhất \citep{pandas}. Không loại duplicate khóa một cách mù quáng để ép merge chạy.
+
+Trong LAB-OLAP, dimension sản phẩm dùng tổ hợp thuộc tính thực có trong bản dữ liệu cố định. Đây là lựa chọn cho bài học, không thay thiết kế slowly changing dimension trong hệ thực tế. Kiểm tra số dòng và tổng measure trước/sau join là các bất biến quan trọng. Nếu key thiếu, left join giữ dòng nhưng thêm null dimension; inner join có thể âm thầm mất doanh thu.
+
+\section{Vai trò từng thư viện}\label{vai-truxf2-tux1eebng-thux1b0-viux1ec7n}
+
+NumPy cung cấp ndarray, vector hóa và đại số tuyến tính; pandas quản lý bảng có nhãn; SciPy có khoảng cách, phân phối xác suất, kiểm định và linkage; Matplotlib là lớp figure/axes để điều khiển biểu đồ; Seaborn hỗ trợ thống kê trực quan theo DataFrame. Biểu đồ Seaborn có thể aggregate ngầm, nên biết hàm đang vẽ raw observations, estimator hay khoảng bất định.
+
+scikit-learn dùng giao diện estimator: \texttt{fit} học, \texttt{transform} đổi biểu diễn, \texttt{predict} cho nhãn/giá trị, \texttt{decision\_function} cho điểm đánh giá, \texttt{predict\_proba} cho xác suất ước lượng. Điểm đánh giá không tự là xác suất. Pipeline bảo đảm cùng chuỗi biến đổi khi dự đoán và CV; ColumnTransformer xử lý nhóm cột khác nhau. mlxtend hỗ trợ transaction encoding và frequent patterns; API \texttt{association\_rules} được giữ ở phiên bản đã thử \citep{mlxtend}. openpyxl đọc workbook, NetworkX xử lý graph; SQLite thuộc thư viện chuẩn Python, không cần máy chủ.
+
+\texttt{n\_jobs} không luôn làm nhanh hơn vì overhead và tranh chấp luồng. Mảng khoảng cách (n,n) dùng O(n²) bộ nhớ; n=100,000 cần khoảng 80 GB chỉ cho float64 matrix. Không gọi cdist trên toàn dữ liệu lớn vì thấy code ví dụ nhỏ chạy được. Dùng chunking, neighbor index phù hợp, MiniBatch hoặc biểu diễn thưa khi cần. Bản giáo dục ưu tiên nhìn rõ cơ chế trên mẫu nhỏ, không tuyên bố có khả năng production.
+
+\section{Bài tập và lời giải}\label{buxe0i-tux1eadp-vuxe0-lux1eddi-giux1ea3i}
+
+Dự đoán shape của \texttt{X{[}:,None,:{]}-C{[}None,:,:{]}} với X=(n,d), C=(k,d): kết quả (n,k,d). Lấy bình phương rồi sum axis=2 tạo (n,k), argmin axis=1 cho n nhãn. Đây là lõi gán cụm của k-means. Bộ nhớ trung gian O(nkd), vì vậy với dữ liệu lớn nên chunk hoặc dùng công cụ tối ưu.
+
+Bài lỗi: merge bảng khách có hai dòng cùng Customer ID vào fact rồi tổng Sales. Lời giải: doanh thu bị nhân đôi theo số hàng khớp. Không chữa bằng chia đôi tổng, vì multiplicity có thể khác từng khách; cần quyết định phiên bản dimension hoặc grain đúng và kiểm tra khóa trước nối. Vận dụng: viết hàm đọc dữ liệu nhận \texttt{Path}, kiểm tra cột bắt buộc và báo đường dẫn chính xác khi thiếu, như hàm load trong LAB-SETUP.
+

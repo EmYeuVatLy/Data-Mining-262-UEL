@@ -1,0 +1,19 @@
+\noindent\hbox to \linewidth{\strut daily=work.groupby('Order\ Date').Sales.sum().sort\_index().asfreq('D')\hfil}\par
+\noindent\hbox to \linewidth{\strut timeframe=pd.DataFrame(\{'target':daily,'lag1':daily.shift(1),'lag7':daily.shift(7),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'mean7':daily.shift(1).rolling(7,min\_periods=7).mean()\}).dropna()\hfil}\par
+\noindent\hbox to \linewidth{\strut tsrows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ fold,(a,b)\ in\ enumerate(TimeSeriesSplit(n\_splits=3).split(timeframe)):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ assert\ timeframe.index[a].max()<timeframe.index[b].min()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ m=make\_pipeline(StandardScaler(),Ridge(alpha=10))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ m.fit(timeframe.iloc[a][['lag1','lag7','mean7']],timeframe.target.iloc[a])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pred=m.predict(timeframe.iloc[b][['lag1','lag7','mean7']])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ tsrows.append([fold,mean\_absolute\_error(timeframe.target.iloc[b],pred),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ mean\_absolute\_error(timeframe.target.iloc[b],timeframe.lag7.iloc[b])])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(tsrows,columns=['fold','Ridge\_MAE','seasonal\_naive\_MAE']),'time\_cv')\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Welford\ streaming\ mean/variance:\ O(1)\ trạng\ thái,\ không\ lưu\ mọi\ điểm.\hfil}\par
+\noindent\hbox to \linewidth{\strut count=0;mean=0.;M2=0.\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ value\ in\ sales.Sales:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ count+=1;delta=value-mean;mean+=delta/count;M2+=delta*(value-mean)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(mean,sales.Sales.mean())\ and\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ np.isclose(M2/(count-1),sales.Sales.var())\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Streaming\ mean/variance',mean,M2/(count-1))\hfil}\par

@@ -1,0 +1,29 @@
+\noindent\hbox to \linewidth{\strut G=nx.Graph()\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ basket\ in\ baskets:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ G.add\_nodes\_from(basket)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ a,b\ in\ combinations(sorted(basket),2):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ G.has\_edge(a,b):G[a][b]['weight']+=1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ else:G.add\_edge(a,b,weight=1)\hfil}\par
+\noindent\hbox to \linewidth{\strut central=pd.DataFrame(\{'item':list(G.nodes),'weighted\_degree':[G.degree(v,weight='weight'\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ )\ for\ v\ in\ G]\})\hfil}\par
+\noindent\hbox to \linewidth{\strut table(central.sort\_values('weighted\_degree',ascending=False).head(10),'item\_graph')\hfil}\par
+\noindent\hbox to \linewidth{\strut communities=list(nx.community.greedy\_modularity\_communities(G,weight='weight'))\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Graph\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ nodes/edges/communities',G.number\_of\_nodes(),G.number\_of\_edges(),len(communit\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ies))\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Khoảng\ cách\ haversine:\ eps\ tính\ radian,\ ví\ dụ\ bán\ kính\ 1km.\hfil}\par
+\noindent\hbox to \linewidth{\strut coords=np.radians(housing[['lat','long']].iloc[:1500].to\_numpy())\hfil}\par
+\noindent\hbox to \linewidth{\strut spatial=DBSCAN(eps=1/6371,min\_samples=8,metric='haversine',algorithm='ball\_tree').fit\_pr\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ edict(coords)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Spatial\ clusters',len(set(spatial)-\{-1\}),'noise',np.mean(spatial==-1))\hfil}\par
+\noindent\hbox to \linewidth{\strut digits=load\_digits();digitpca=PCA(16,random\_state=SEED).fit(digits.data)\hfil}\par
+\noindent\hbox to \linewidth{\strut recon=digitpca.inverse\_transform(digitpca.transform(digits.data[:6]))\hfil}\par
+\noindent\hbox to \linewidth{\strut fig,axes=plt.subplots(2,6,figsize=(9,3))\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ j\ in\ range(6):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ axes[0,j].imshow(digits.images[j],cmap='gray');axes[0,j].axis('off')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ axes[1,j].imshow(recon[j].reshape(8,8),cmap='gray');axes[1,j].axis('off')\hfil}\par
+\noindent\hbox to \linewidth{\strut figure('digits\_reconstruction')\hfil}\par
+\noindent\hbox to \linewidth{\strut coocc=encoded.astype(int).T@encoded.astype(int)\hfil}\par
+\noindent\hbox to \linewidth{\strut np.fill\_diagonal(coocc.values,0)\hfil}\par
+\noindent\hbox to \linewidth{\strut item=encoded.columns[0]\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Co-occurrence\ suggestions\ for',item,coocc[item].nlargest(5))\hfil}\par

@@ -1,0 +1,39 @@
+\noindent\hbox to \linewidth{\strut def\ dense\_grid(X,width=.3,min\_count=5):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ cells=np.floor(X/width).astype(int)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ counts=Counter(map(tuple,cells));dense=\{c\ for\ c,n\ in\ counts.items()\ if\ n>=min\_count\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ mapping=\{\};group=0\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ cell\ in\ sorted(dense):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ cell\ in\ mapping:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ stack=[cell];mapping[cell]=group\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ while\ stack:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ current=stack.pop()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ for\ axis\ in\ range(2):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ for\ delta\ in\ [-1,1]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ neighbor=list(current);neighbor[axis]+=delta;neighbor=tuple(neighbor)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ neighbor\ in\ dense\ and\ neighbor\ not\ in\ mapping:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mapping[neighbor]=group;stack.append(neighbor)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ group+=1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ np.array([mapping.get(tuple(c),-1)\ for\ c\ in\ cells])\hfil}\par
+\noindent\hbox to \linewidth{\strut gridlab=dense\_grid(moon)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Dense\ grid\ clusters',len(set(gridlab)-\{-1\}),'noise',np.mean(gridlab==-1))\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Subspace\ enumeration:\ một\ thuộc\ tính\ nhiễu\ làm\ thay\ đổi\ khoảng\ cách.\hfil}\par
+\noindent\hbox to \linewidth{\strut noisy=np.c\_[moon,rng.normal(0,8,(len(moon),8))]\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Silhouette\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ full',silhouette\_score(noisy,reference),'subspace',silhouette\_score(moon,refe\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ rence))\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Component\ must-link\ nhỏ,\ thử\ assignment\ thỏa\ cả\ cannot-link\ bằng\ liệt\ kê.\hfil}\par
+\noindent\hbox to \linewidth{\strut components=[[0,1],[2],[3,4],[5]];cannot=[(0,2),(1,3)]\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ itertools\ import\ product\hfil}\par
+\noindent\hbox to \linewidth{\strut feasible=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ assignment\ in\ product(range(2),repeat=len(components)):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ labels\_constraint=np.empty(len(tiny),int)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ c,label\ in\ zip(components,assignment):labels\_constraint[c]=label\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ any(labels\_constraint[a]==labels\_constraint[b]\ for\ a,b\ in\ cannot):continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ len(set(labels\_constraint))<2:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ cc=np.array([tiny[labels\_constraint==k].mean(axis=0)\ for\ k\ in\ range(2)])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ cost=((tiny-cc[labels\_constraint])**2).sum();feasible.append((cost,labels\_constraint\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ .copy()))\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ feasible\hfil}\par
+\noindent\hbox to \linewidth{\strut constrained=min(feasible,key=lambda\ x:x[0]);print('Constraint\ optimum\ (tiny\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ enumeration)',constrained)\hfil}\par

@@ -1,0 +1,48 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.ensemble\ import\ RandomForestRegressor\hfil}\par
+\noindent\hbox to \linewidth{\strut housing=load('07\ Regression/kc\_house\_data.csv').copy()\hfil}\par
+\noindent\hbox to \linewidth{\strut housing['date']=pd.to\_datetime(housing.date,format='\%Y\%m\%dT\%H\%M\%S')\hfil}\par
+\noindent\hbox to \linewidth{\strut housing=housing.sort\_values(['date','id']).drop\_duplicates('id',keep='last').reset\_index\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ (drop=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut dates=np.sort(housing.date.unique());cut=dates[int(.8*len(dates))]\hfil}\par
+\noindent\hbox to \linewidth{\strut train\_h=housing.date<cut;test\_h=\textasciitilde{}train\_h\hfil}\par
+\noindent\hbox to \linewidth{\strut features=['bedrooms','bathrooms','sqft\_living','sqft\_lot','floors','waterfront','view','\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ condition',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'grade','sqft\_above','sqft\_basement','yr\_built','yr\_renovated','lat','long','sqft\_livin\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ g15','sqft\_lot15']\hfil}\par
+\noindent\hbox to \linewidth{\strut Xh=housing[features];yh=housing.price\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ housing.loc[train\_h,'date'].max()<housing.loc[test\_h,'date'].min()\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ set(housing.loc[train\_h,'id']).isdisjoint(housing.loc[test\_h,'id'])\hfil}\par
+\noindent\hbox to \linewidth{\strut train\_dates=np.sort(housing.loc[train\_h,'date'].unique());folds=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ da,db\ in\ TimeSeriesSplit(n\_splits=3).split(train\_dates):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ a=np.flatnonzero(housing.loc[train\_h,'date'].isin(train\_dates[da]).to\_numpy())\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ b=np.flatnonzero(housing.loc[train\_h,'date'].isin(train\_dates[db]).to\_numpy())\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ assert\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ housing.loc[train\_h,'date'].iloc[a].max()<housing.loc[train\_h,'date'].iloc[b]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ .min()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ folds.append((a,b))\hfil}\par
+\noindent\hbox to \linewidth{\strut regpipe=make\_pipeline(SimpleImputer(strategy='median'),StandardScaler(),Ridge())\hfil}\par
+\noindent\hbox to \linewidth{\strut search=GridSearchCV(regpipe,\{'ridge\_\_alpha':[.1,10,100]\},cv=folds,scoring='neg\_mean\_abso\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ lute\_error')\hfil}\par
+\noindent\hbox to \linewidth{\strut search.fit(Xh.loc[train\_h],yh.loc[train\_h])\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.dummy\ import\ DummyRegressor\hfil}\par
+\noindent\hbox to \linewidth{\strut regmodels=\{'Median':DummyRegressor(strategy='median'),'Ridge-CV':search.best\_estimator\_,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Forest-fixed':RandomForestRegressor(n\_estimators=100,max\_depth=14,min\_samples\_leaf=4,n\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ \_jobs=2,random\_state=SEED)\}\hfil}\par
+\noindent\hbox to \linewidth{\strut regrows=[];regpred=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name,model\ in\ regmodels.items():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ t=time.perf\_counter();model.fit(Xh.loc[train\_h],yh.loc[train\_h]);pr=model.predict(Xh\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ .loc[test\_h]);regpred[name]=pr\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ regrows.append(dict(model=name,MAE=mean\_absolute\_error(yh.loc[test\_h],pr),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ RMSE=np.sqrt(mean\_squared\_error(yh.loc[test\_h],pr)),R2=r2\_score(yh.loc[test\_h],pr),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ seconds=time.perf\_counter()-t))\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(regrows),'housing\_test')\hfil}\par
+\noindent\hbox to \linewidth{\strut print('CV\ selected',search.best\_params\_,'MAE',-search.best\_score\_,'cut\ date',cut)\hfil}\par
+\noindent\hbox to \linewidth{\strut selected\_reg=search.best\_estimator\_\hfil}\par
+\noindent\hbox to \linewidth{\strut residual=yh.loc[test\_h].to\_numpy()-regpred['Ridge-CV']\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(6,3));plt.scatter(regpred['Ridge-CV'],residual,s=5,alpha=.4)\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.axhline(0,color='black');plt.xlabel('Predicted\ price');plt.ylabel('Actual\ -\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ predicted');figure('housing\_residual')\hfil}\par
+\noindent\hbox to \linewidth{\strut group\_error=housing.loc[test\_h,['zipcode']].copy();group\_error['abs\_error']=np.abs(resid\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ual)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(group\_error.groupby('zipcode').abs\_error.agg(['count','mean']).reset\_index().head(\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ 12),'housing\_group\_errors')\hfil}\par

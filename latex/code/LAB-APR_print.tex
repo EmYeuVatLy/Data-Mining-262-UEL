@@ -1,0 +1,25 @@
+\noindent\hbox to \linewidth{\strut from\ collections\ import\ Counter,\ defaultdict,\ deque\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ math\ import\ ceil\hfil}\par
+\noindent\hbox to \linewidth{\strut toy=[set('ABC'),set('AB'),set('AC'),set('BC'),set('ABC')]\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ apriori\_small(transactions,min\_count):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ items=sorted(set().union(*transactions))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ level=\{frozenset([i]):sum(i\ in\ t\ for\ t\ in\ transactions)\ for\ i\ in\ items\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ level=\{s:c\ for\ s,c\ in\ level.items()\ if\ c>=min\_count\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ result=\{\};trace=[];k=1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ while\ level:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ result.update(level);trace.append((k,len(level)));k+=1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ prev=set(level)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ candidates=\{a|b\ for\ a\ in\ prev\ for\ b\ in\ prev\ if\ len(a|b)==k\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ candidates=\{s\ for\ s\ in\ candidates\ if\ all(frozenset(x)\ in\ prev\ for\ x\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ combinations(s,k-1))\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ level=\{s:sum(s<=t\ for\ t\ in\ transactions)\ for\ s\ in\ candidates\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ level=\{s:c\ for\ s,c\ in\ level.items()\ if\ c>=min\_count\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ result,trace\hfil}\par
+\noindent\hbox to \linewidth{\strut freq,trace=apriori\_small(toy,2)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ freq[frozenset('AB')]==3\ and\ freq[frozenset('ABC')]==2\hfil}\par
+\noindent\hbox to \linewidth{\strut closed=[s\ for\ s,c\ in\ freq.items()\ if\ not\ any(s<t\ and\ c==v\ for\ t,v\ in\ freq.items())]\hfil}\par
+\noindent\hbox to \linewidth{\strut maximal=[s\ for\ s\ in\ freq\ if\ not\ any(s<t\ for\ t\ in\ freq)]\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Frequent',freq,'levels',trace,'closed',closed,'maximal',maximal)\hfil}\par
+\noindent\hbox to \linewidth{\strut support=3/5;confidence=(3/5)/(4/5);lift=confidence/(4/5)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(lift,.9375)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('A\ ->\ B:',support,confidence,lift)\hfil}\par

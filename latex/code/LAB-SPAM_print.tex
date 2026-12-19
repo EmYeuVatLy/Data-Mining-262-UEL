@@ -1,0 +1,45 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.feature\_extraction.text\ import\ TfidfVectorizer,CountVectorizer\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.metrics\ import\ precision\_score,recall\_score,classification\_report,Precision\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ RecallDisplay,ConfusionMatrixDisplay\hfil}\par
+\noindent\hbox to \linewidth{\strut spam=load('02\ Data\ Manipulation/spamdata.csv',['Category','Message']).dropna(subset=['Ca\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ tegory','Message']).copy()\hfil}\par
+\noindent\hbox to \linewidth{\strut spam['key']=spam.Message.str.lower().str.replace(r'\textbackslash{}s+','\ ',regex=True).str.strip()\hfil}\par
+\noindent\hbox to \linewidth{\strut conflicts=spam.groupby('key').Category.nunique()\hfil}\par
+\noindent\hbox to \linewidth{\strut spam=spam[\textasciitilde{}spam.key.isin(conflicts[conflicts>1].index)].drop\_duplicates('key').reset\_ind\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ex(drop=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut ys=spam.Category.eq('spam').astype(int)\hfil}\par
+\noindent\hbox to \linewidth{\strut is\_,js=train\_test\_split(np.arange(len(spam)),test\_size=.2,stratify=ys,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ set(spam.key.iloc[is\_]).isdisjoint(spam.key.iloc[js])\hfil}\par
+\noindent\hbox to \linewidth{\strut text\_train=spam.key.iloc[is\_];text\_test=spam.key.iloc[js]\hfil}\par
+\noindent\hbox to \linewidth{\strut choices=\{'Dummy':DummyClassifier(strategy='most\_frequent'),'NB':MultinomialNB(alpha=1),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Logistic':LogisticRegression(C=2,max\_iter=1500),'LinearSVM':LinearSVC(C=1)\}\hfil}\par
+\noindent\hbox to \linewidth{\strut spam\_cv=[];fitted=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name,est\ in\ choices.items():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ pipe=make\_pipeline(TfidfVectorizer(min\_df=2,ngram\_range=(1,2),sublinear\_tf=Tr\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ue),est)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ scores=cross\_val\_score(pipe,text\_train,ys.iloc[is\_],cv=cv,scoring='f1')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ spam\_cv.append(\{'model':name,'cv\_f1':scores.mean(),'cv\_sd':scores.std(ddof=1)\})\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ fitted[name]=pipe\hfil}\par
+\noindent\hbox to \linewidth{\strut cv\_table=pd.DataFrame(spam\_cv).sort\_values('cv\_f1',ascending=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut selected=cv\_table.iloc[0].model\hfil}\par
+\noindent\hbox to \linewidth{\strut best\_spam=fitted[selected].fit(text\_train,ys.iloc[is\_])\hfil}\par
+\noindent\hbox to \linewidth{\strut pred\_spam=best\_spam.predict(text\_test)\hfil}\par
+\noindent\hbox to \linewidth{\strut score\_spam=best\_spam.decision\_function(text\_test)\ if\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ hasattr(best\_spam,'decision\_function')\ else\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ best\_spam.predict\_proba(text\_test)[:,1]\hfil}\par
+\noindent\hbox to \linewidth{\strut table(cv\_table,'spam\_cv')\hfil}\par
+\noindent\hbox to \linewidth{\strut spam\_result=pd.DataFrame([dict(model=selected,n\_train=len(is\_),n\_test=len(js),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ precision=precision\_score(ys.iloc[js],pred\_spam,zero\_division=0),recall=recall\_score(ys\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ .iloc[js],pred\_spam),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ f1=f1\_score(ys.iloc[js],pred\_spam),roc\_auc=roc\_auc\_score(ys.iloc[js],score\_spam),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ average\_precision=average\_precision\_score(ys.iloc[js],score\_spam))])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(spam\_result,'spam\_test')\hfil}\par
+\noindent\hbox to \linewidth{\strut print(classification\_report(ys.iloc[js],pred\_spam,zero\_division=0))\hfil}\par
+\noindent\hbox to \linewidth{\strut fig,axes=plt.subplots(1,2,figsize=(10,3.5))\hfil}\par
+\noindent\hbox to \linewidth{\strut ConfusionMatrixDisplay.from\_predictions(ys.iloc[js],pred\_spam,ax=axes[0])\hfil}\par
+\noindent\hbox to \linewidth{\strut PrecisionRecallDisplay.from\_predictions(ys.iloc[js],score\_spam,ax=axes[1]);figure('spam\_\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ evaluation')\hfil}\par
+\noindent\hbox to \linewidth{\strut errors=pd.DataFrame(\{'message':text\_test.values,'actual':ys.iloc[js].values,'predicted':\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ pred\_spam\})\hfil}\par
+\noindent\hbox to \linewidth{\strut table(errors[errors.actual!=errors.predicted].head(6),'spam\_errors')\hfil}\par

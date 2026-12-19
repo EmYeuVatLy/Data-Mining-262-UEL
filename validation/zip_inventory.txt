@@ -1,0 +1,7 @@
+Data_mining/
+Data_mining/CHUONG 1 - DATA MINING.pdf
+Data_mining/CHUONG 2 - DATA MINING.pdf
+Data_mining/CHUONG 3 - DATA MINING.pdf
+Data_mining/CHUONG 4 - DATA MINING.pdf
+Data_mining/CHUONG 5 - DATA MINING.pdf
+Data_mining/The-Morgan-Kaufmann-Series-in-Data-Management-Systems-Jiawei-Han-Micheline-Kamber-Jian-Pei-Data-Mining.-Concepts-and-Techniques-3rd-Edition-Morgan-Kaufmann-2011.pdf

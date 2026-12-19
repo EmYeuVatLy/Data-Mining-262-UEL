@@ -1,0 +1,23 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.neighbors\ import\ LocalOutlierFactor\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.ensemble\ import\ IsolationForest\hfil}\par
+\noindent\hbox to \linewidth{\strut temp=load('10\ Outliers/Nov2Temp.csv',['high','low'])\hfil}\par
+\noindent\hbox to \linewidth{\strut T=StandardScaler().fit\_transform(temp[['high','low']])\hfil}\par
+\noindent\hbox to \linewidth{\strut q1=temp.high.quantile(.25);q3=temp.high.quantile(.75);iqr=q3-q1\hfil}\par
+\noindent\hbox to \linewidth{\strut iqrflag=((temp.high<q1-1.5*iqr)|(temp.high>q3+1.5*iqr)).to\_numpy()\hfil}\par
+\noindent\hbox to \linewidth{\strut flags=\{'IQR-high':iqrflag,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'LOF':LocalOutlierFactor(n\_neighbors=15,contamination=.05).fit\_predict(T)==-1,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'IsolationForest':IsolationForest(contamination=.05,random\_state=SEED).fit\_predict(T)==\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ -1,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'OneClassSVM':OneClassSVM(nu=.05,gamma='scale').fit\_predict(T)==-1,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'DBSCAN':DBSCAN(eps=.5,min\_samples=5).fit\_predict(T)==-1\}\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame([\{'method':k,'flagged':int(v.sum()),'fraction':v.mean()\}\ for\ k,v\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ flags.items()]),'outlier\_counts')\hfil}\par
+\noindent\hbox to \linewidth{\strut agreement=pd.DataFrame(index=flags,columns=flags,dtype=float)\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ a,u\ in\ flags.items():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ b,v\ in\ flags.items():agreement.loc[a,b]=(u\&v).sum()/(u|v).sum()\ if\ (u|v).sum()\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ else\ 1\hfil}\par
+\noindent\hbox to \linewidth{\strut table(agreement.reset\_index(names='method'),'outlier\_jaccard')\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(6,4));plt.scatter(temp.high,temp.low,c=flags['IsolationForest'],cmap\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ='coolwarm',s=18)\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.xlabel('high\ (source\ units)');plt.ylabel('low\ (source\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ units)');figure('temperature\_outliers')\hfil}\par

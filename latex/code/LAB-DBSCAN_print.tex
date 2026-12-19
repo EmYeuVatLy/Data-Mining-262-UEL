@@ -1,0 +1,31 @@
+\noindent\hbox to \linewidth{\strut def\ dbscan\_small(X,eps,min\_samples):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ D=cdist(X,X);neighbors=[np.flatnonzero(row<=eps)\ for\ row\ in\ D]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ labels=np.full(len(X),-1);visited=np.zeros(len(X),bool);cluster=0\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ i\ in\ range(len(X)):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ visited[i]:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ visited[i]=True\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ len(neighbors[i])<min\_samples:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ labels[i]=cluster;queue=deque(neighbors[i].tolist());queued=set(queue)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ while\ queue:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ j=queue.popleft()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ not\ visited[j]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ visited[j]=True\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ len(neighbors[j])>=min\_samples:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ for\ q\ in\ neighbors[j]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ q\ not\ in\ queued:queue.append(q);queued.add(q)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ labels[j]==-1:labels[j]=cluster\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ cluster+=1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ labels\hfil}\par
+\noindent\hbox to \linewidth{\strut moon,\_=make\_moons(n\_samples=400,noise=.06,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut educ=dbscan\_small(moon,.18,5);reference=DBSCAN(eps=.18,min\_samples=5).fit\_predict(moon)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ adjusted\_rand\_score(educ,reference)==1\hfil}\par
+\noindent\hbox to \linewidth{\strut densityrows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ eps\ in\ [.1,.18,.3]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ lab=DBSCAN(eps=eps,min\_samples=5).fit\_predict(moon);mask=lab!=-1\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ n=len(set(lab[mask]));sil=silhouette\_score(moon[mask],lab[mask])\ if\ 1<n<mask.sum()\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ else\ np.nan\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ densityrows.append([eps,n,(lab==-1).mean(),sil])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(densityrows,columns=['eps','clusters','noise\_fraction','silhouette\_wi\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ thout\_noise']),'dbscan\_sensitivity')\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(6,4));plt.scatter(moon[:,0],moon[:,1],c=reference,cmap='tab10',s=12)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ;figure('dbscan\_moons')\hfil}\par

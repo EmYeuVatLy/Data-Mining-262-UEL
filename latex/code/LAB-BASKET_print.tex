@@ -1,0 +1,31 @@
+\noindent\hbox to \linewidth{\strut from\ mlxtend.preprocessing\ import\ TransactionEncoder\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ mlxtend.frequent\_patterns\ import\ apriori,fpgrowth,association\_rules\hfil}\par
+\noindent\hbox to \linewidth{\strut bakery=load('09\ Frequent\ Patterns/bakery\_data.csv',['TransactionId','Transaction'])\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ bakery.TransactionId.is\_unique\hfil}\par
+\noindent\hbox to \linewidth{\strut baskets=[set(x.strip()\ for\ x\ in\ str(v).split(',')\ if\ x.strip())\ for\ v\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ bakery.Transaction.fillna('')]\hfil}\par
+\noindent\hbox to \linewidth{\strut encoder=TransactionEncoder();encoded=pd.DataFrame(encoder.fit\_transform(baskets),columns\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ =encoder.columns\_)\hfil}\par
+\noindent\hbox to \linewidth{\strut times=\{\};results=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name,func\ in\ [('Apriori',apriori),('FP-growth',fpgrowth)]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ t=time.perf\_counter();results[name]=func(encoded,min\_support=.04,use\_colnames=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ times[name]=time.perf\_counter()-t\hfil}\par
+\noindent\hbox to \linewidth{\strut maps=[dict(zip(v.itemsets,v.support))\ for\ v\ in\ results.values()]\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ maps[0].keys()==maps[1].keys()\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ all(np.isclose(maps[0][k],maps[1][k])\ for\ k\ in\ maps[0])\hfil}\par
+\noindent\hbox to \linewidth{\strut rules=association\_rules(results['FP-growth'],metric='confidence',min\_threshold=.2,num\_it\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ emsets=len(encoded))\hfil}\par
+\noindent\hbox to \linewidth{\strut rules=rules.sort\_values(['lift','support'],ascending=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut readable=rules[['antecedents','consequents','support','confidence','lift','leverage']].c\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ opy()\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ c\ in\ ['antecedents','consequents']:readable[c]=readable[c].map(lambda\ x:',\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ '.join(sorted(x)))\hfil}\par
+\noindent\hbox to \linewidth{\strut table(readable.head(15),'basket\_rules')\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame([\{'algorithm':k,'seconds':v,'patterns':len(results[k])\}\ for\ k,v\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ times.items()]),'basket\_runtime')\hfil}\par
+\noindent\hbox to \linewidth{\strut if\ len(rules):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ rule=rules.iloc[0];A=rule.antecedents;B=rule.consequents\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ nAB=sum((A|B)<=t\ for\ t\ in\ baskets);nA=sum(A<=t\ for\ t\ in\ baskets)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ assert\ np.isclose(nAB/len(baskets),rule.support)\ and\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ np.isclose(nAB/nA,rule.confidence)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Các\ luật\ là\ liên\ hệ\ mô\ tả;\ đề\ xuất\ combo\ cần\ kiểm\ nghiệm\ riêng.')\hfil}\par

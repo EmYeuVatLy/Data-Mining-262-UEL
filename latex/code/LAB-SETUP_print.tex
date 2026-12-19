@@ -1,0 +1,85 @@
+\noindent\hbox to \linewidth{\strut import\ sys,\ subprocess,\ importlib.util,\ os,\ time,\ json,\ zipfile,\ io,\ urllib.request\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ pathlib\ import\ Path\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ datetime\ import\ datetime,\ timezone\hfil}\par
+\noindent\hbox to \linewidth{\strut requirements\ =\ \{'numpy':'numpy>=2.0,<3',\ 'pandas':'pandas>=2.2,<4',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'matplotlib':'matplotlib>=3.8,<4',\ 'seaborn':'seaborn>=0.13,<0.14',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'scipy':'scipy>=1.13,<2',\ 'sklearn':'scikit-learn>=1.6,<1.9',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'mlxtend':'mlxtend==0.23.4',\ 'openpyxl':'openpyxl>=3.1,<4',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'networkx':'networkx>=3.3,<4'\}\hfil}\par
+\noindent\hbox to \linewidth{\strut missing=[v\ for\ k,v\ in\ requirements.items()\ if\ importlib.util.find\_spec(k)\ is\ None]\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ importlib.metadata\ import\ version\ as\ package\_version\hfil}\par
+\noindent\hbox to \linewidth{\strut if\ importlib.util.find\_spec('sklearn')\ is\ not\ None:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ sklearn\_release=tuple(int(x)\ for\ x\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ package\_version('scikit-learn').split('.')[:2])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ sklearn\_release<(1,6):missing.append(requirements['sklearn'])\hfil}\par
+\noindent\hbox to \linewidth{\strut if\ missing:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ subprocess.check\_call([sys.executable,'-m','pip','install',*missing])\hfil}\par
+\noindent\hbox to \linewidth{\strut import\ numpy\ as\ np\hfil}\par
+\noindent\hbox to \linewidth{\strut import\ pandas\ as\ pd\hfil}\par
+\noindent\hbox to \linewidth{\strut import\ matplotlib.pyplot\ as\ plt\hfil}\par
+\noindent\hbox to \linewidth{\strut import\ seaborn\ as\ sns\hfil}\par
+\noindent\hbox to \linewidth{\strut import\ scipy,\ sklearn,\ mlxtend,\ networkx\ as\ nx\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ IPython.display\ import\ display\hfil}\par
+\noindent\hbox to \linewidth{\strut SEED=42\hfil}\par
+\noindent\hbox to \linewidth{\strut rng=np.random.default\_rng(SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut MODE=os.environ.get('DM\_MODE','standard')\hfil}\par
+\noindent\hbox to \linewidth{\strut DATA\_MODE=os.environ.get('DM\_DATA\_MODE','github')\hfil}\par
+\noindent\hbox to \linewidth{\strut COMMIT='3104f0c26666586356e4dbb5943be734c251c5c6'\hfil}\par
+\noindent\hbox to \linewidth{\strut OUT=Path(os.environ.get('DM\_OUTPUT','outputs')).resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name\ in\ ['figures','tables']:(OUT/name).mkdir(parents=True,exist\_ok=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut started=time.perf\_counter()\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ safe\_extract(z,\ destination):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ destination=Path(destination).resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ member\ in\ z.infolist():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ dest=(destination/member.filename).resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ not\ dest.is\_relative\_to(destination):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ raise\ ValueError('ZIP\ chứa\ đường\ dẫn\ ngoài\ thư\ mục\ đích')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ z.extractall(destination)\hfil}\par
+\noindent\hbox to \linewidth{\strut if\ DATA\_MODE=='local':\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ DATA\_ROOT=Path(os.environ['DM\_DATA\_ROOT']).resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut elif\ DATA\_MODE=='github':\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ base=Path('dm\_public\_snapshot').resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ DATA\_ROOT=base/f'Data-Mining-with-Python-\{COMMIT\}'\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ not\ DATA\_ROOT.exists():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ url=f'https://codeload.github.com/diwucub/Data-Mining-with-Python/zip/\{COMMIT\}'\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ with\ urllib.request.urlopen(url,timeout=120)\ as\ response:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ blob=response.read()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ with\ zipfile.ZipFile(io.BytesIO(blob))\ as\ archive:safe\_extract(archive,base)\hfil}\par
+\noindent\hbox to \linewidth{\strut elif\ DATA\_MODE=='zip':\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ filename=os.environ.get('DM\_DATA\_ZIP')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ filename\ is\ None:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ from\ google.colab\ import\ files\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ uploaded=files.upload()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ len(uploaded)!=1:raise\ ValueError('Chọn\ đúng\ một\ ZIP\ dữ\ liệu')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ filename=next(iter(uploaded))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ dest=Path('dm\_uploaded\_data').resolve()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ with\ zipfile.ZipFile(filename)\ as\ archive:safe\_extract(archive,dest)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ candidates=[dest]+[p\ for\ p\ in\ dest.rglob('*')\ if\ p.is\_dir()\ and\ p.name!='\_\_MACOSX']\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ matches=[p\ for\ p\ in\ candidates\ if\ (p/'02\ Data\ Manipulation/spamdata.csv').exists()]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ len(matches)!=1:raise\ ValueError('ZIP\ phải\ có\ đúng\ một\ gốc\ dữ\ liệu\ repository')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ DATA\_ROOT=matches[0]\hfil}\par
+\noindent\hbox to \linewidth{\strut elif\ DATA\_MODE=='drive':\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ from\ google.colab\ import\ drive\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ drive.mount('/content/drive')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ DATA\_ROOT=Path('/content/drive/MyDrive/Data-Mining-with-Python')\hfil}\par
+\noindent\hbox to \linewidth{\strut else:raise\ ValueError('DATA\_MODE\ không\ hợp\ lệ')\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ load(rel,columns=None):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ path=DATA\_ROOT/rel\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ not\ path.is\_file():raise\ FileNotFoundError(f'Thiếu\ dữ\ liệu:\ \{path\}')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ df=pd.read\_excel(path)\ if\ path.suffix=='.xlsx'\ else\ pd.read\_csv(path)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ if\ columns\ is\ not\ None\ and\ not\ set(columns)<=set(df):raise\ ValueError(f'Sai\ schema:\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ \{rel\}')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ print(rel,df.shape)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ df\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ table(df,name):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ df.to\_csv(OUT/'tables'/f'\{name\}.csv',index=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ display(df.round(4))\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ figure(name):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ plt.tight\_layout()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ plt.savefig(OUT/'figures'/f'\{name\}.pdf',bbox\_inches='tight')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ plt.savefig(OUT/'figures'/f'\{name\}.png',dpi=150,bbox\_inches='tight')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ plt.show()\hfil}\par
+\noindent\hbox to \linewidth{\strut versions=\{m:\_\_import\_\_(m).\_\_version\_\_\ for\ m\ in\ ['numpy','pandas','scipy','sklearn','matp\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ lotlib','seaborn','mlxtend','openpyxl','networkx']\}\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Nguồn',COMMIT,'mode',MODE,'data',DATA\_MODE)\hfil}\par
+\noindent\hbox to \linewidth{\strut print(json.dumps(versions,indent=2))\hfil}\par

@@ -1,0 +1,25 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.cluster\ import\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ KMeans,DBSCAN,AgglomerativeClustering,OPTICS,Birch,SpectralClustering\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.metrics\ import\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ adjusted\_rand\_score,silhouette\_score,davies\_bouldin\_score,calinski\_harabasz\_s\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ core\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ kmeans\_small(X,centers,max\_iter=100):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ centers=np.array(centers,dtype=float).copy();history=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ step\ in\ range(max\_iter):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ labels=((X[:,None,:]-centers[None,:,:])**2).sum(axis=2).argmin(axis=1)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ new=np.array([X[labels==j].mean(axis=0)\ if\ np.any(labels==j)\ else\ centers[j]\ for\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ \ j\ in\ range(len(centers))])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ sse=((X-new[labels])**2).sum();history.append([step,sse,*new.ravel()])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ np.allclose(new,centers):centers=new;break\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ centers=new\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ labels=((X[:,None,:]-centers[None,:,:])**2).sum(axis=2).argmin(axis=1)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ centers,labels,history\hfil}\par
+\noindent\hbox to \linewidth{\strut tiny=np.array([[0.,0.],[0,2],[2,0],[8,8],[8,10],[10,8]])\hfil}\par
+\noindent\hbox to \linewidth{\strut initial=tiny[[0,3]]\hfil}\par
+\noindent\hbox to \linewidth{\strut centers,labels,history=kmeans\_small(tiny,initial)\hfil}\par
+\noindent\hbox to \linewidth{\strut km=KMeans(n\_clusters=2,init=initial,n\_init=1,random\_state=SEED).fit(tiny)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ adjusted\_rand\_score(labels,km.labels\_)==1\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(((tiny-centers[labels])**2).sum(),km.inertia\_)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.all(np.diff(np.array(history)[:,1])<=1e-8)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(history,columns=['iteration','SSE','c1x','c1y','c2x','c2y']),'kmeans\_\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ trace')\hfil}\par

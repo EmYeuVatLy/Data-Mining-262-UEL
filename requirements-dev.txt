@@ -1,0 +1,6 @@
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+pypandoc_binary>=1.15
+PyMuPDF>=1.24
+Pillow>=10

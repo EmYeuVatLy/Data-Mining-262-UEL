@@ -1,0 +1,22 @@
+[
+  {
+    "file": "book_part1.md",
+    "sections": 27,
+    "terminology_edits": 67
+  },
+  {
+    "file": "book_part2.md",
+    "sections": 33,
+    "terminology_edits": 182
+  },
+  {
+    "file": "book_part3.md",
+    "sections": 40,
+    "terminology_edits": 247
+  },
+  {
+    "file": "book_exams.md",
+    "sections": 11,
+    "terminology_edits": 129
+  }
+]

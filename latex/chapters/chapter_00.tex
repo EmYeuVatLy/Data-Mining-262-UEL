@@ -1,0 +1,26 @@
+\chapter{Cách học, nguồn và bản đồ nội dung}\label{cuxe1ch-hux1ecdc-nguux1ed3n-vuxe0-bux1ea3n-ux111ux1ed3-nux1ed9i-dung}
+
+\section{Từ một kết quả chạy được đến một kết luận đúng}\label{tux1eeb-mux1ed9t-kux1ebft-quux1ea3-chux1ea1y-ux111ux1b0ux1ee3c-ux111ux1ebfn-mux1ed9t-kux1ebft-luux1eadn-ux111uxfang}
+
+Tài liệu này dành cho người học muốn hiểu vì sao một phương pháp hoạt động, tự tính được ví dụ nhỏ và viết được một quy trình phân tích có thể kiểm tra lại. Một con số độ chính xác phân loại cao không chứng minh dữ liệu đúng, câu hỏi đúng hoặc mô hình có ích. Trước mỗi bài, hãy viết ba câu: một dòng dữ liệu biểu diễn đối tượng gì; tại thời điểm dự đoán ta biết những biến nào; sai lầm nào gây thiệt hại. Ba câu này quyết định cách chia tập, chọn phép đo và đọc kết quả.
+
+Học theo ba lượt. Lượt thứ nhất đọc trực giác và ví dụ tính tay, chưa cần nhớ API. Lượt thứ hai mở notebook, chạy bài có mã tương ứng và giải thích từng biến trung gian. Lượt thứ ba thay đúng một giả định hoặc tham số, dự đoán kết quả trước khi chạy, rồi so sánh. Nếu không giải thích được sự thay đổi, quay lại định nghĩa và đơn vị đo thay vì thử thêm mô hình.
+
+Ký hiệu chung: \(n\) là số đối tượng, \(d\) là số đặc trưng, \(X\in\mathbb{R}^{n\times d}\) có mỗi hàng là một đối tượng; \(y_i\) là nhãn hoặc giá trị mục tiêu; \(k\) là số cụm hoặc số láng giềng tùy bài, phải đọc theo ngữ cảnh. \(\hat y_i\) là dự đoán. Tập tập huấn luyện dùng học tham số, tập thẩm định dùng lựa chọn quy trình, tập kiểm tra dùng đánh giá cuối. Một quan sát có thể là dòng hàng, giỏ hàng, khách hàng, căn nhà hoặc thời điểm; các đơn vị này không hoán đổi.
+
+\section{Nguồn, phiên bản và phạm vi}\label{nguux1ed3n-phiuxean-bux1ea3n-vuxe0-phux1ea1m-vi}
+
+Nền lý thuyết lấy từ Han, Kamber và Pei, \emph{Data Mining: Concepts and Techniques}, third edition \citep{han}, đối chiếu đề cương BMA4002 và hai nguồn slide Chương 1 cùng các slide Chương 2-5 \citep{syllabus, slides, intro}. Chương của đề cương không tương ứng một-một với chương của bộ slide. Vì vậy tài liệu tổ chức theo quan hệ kiến thức, kèm ma trận bao phủ để tra ngược. Các thuật toán được tự diễn giải và ví dụ tự xây dựng, không phải bản dịch toàn bộ sách.
+
+Tệp sách mang tên 2011, trang copyright của bản PDF ghi ©2012, trong khi đề cương ghi 2023 cho third edition. Tài liệu ghi rõ bản third edition đang dùng, tham chiếu copyright 2012 của chính bản cung cấp; không diễn giải khác biệt này thành một ấn bản mới. Trang PDF của sách lệch số trang in: Chương 1 bắt đầu ở trang PDF 38, trang in 1. Khi ghi vị trí trong ma trận, dùng trang PDF để tránh nhầm.
+
+Thực hành dựa trên bản dữ liệu cố định repository của Di Wu và cộng sự tại commit \texttt{3104f0c} \citep{wu}. README công bố CC BY-NC-SA 4.0. Nguồn thu thập ban đầu và quyền sử dụng từng bộ dữ liệu chưa được xác minh độc lập; dùng chúng cho học tập, không suy ra tính đại diện của thị trường. Các bộ dữ liệu đối chiếu wine/digits lấy từ scikit-learn; ví dụ XOR, Bayes, copula, fairness và chuỗi sinh học nhỏ được gắn nhãn là dữ liệu tạo để học.
+
+Phần thực nghiệm gồm các bài có mã LAB. Các trang hướng dẫn API sử dụng tài liệu chính thức \citep{sklearn, pandas, numpy, mlxtend}. Vì tài liệu web stable thay đổi, môi trường đã thử được ghi riêng; không suy ra phiên bản chạy từ số phiên bản hiện tại trên website. Các mở rộng như copula, nested CV, calibration, drift và giải thích mô hình được phân biệt với mô tả trong sách năm 2012.
+
+\section{Bản đồ học tập và chuẩn đầu ra}\label{bux1ea3n-ux111ux1ed3-hux1ecdc-tux1eadp-vuxe0-chuux1ea9n-ux111ux1ea7u-ra}
+
+CLO1 tương ứng khả năng giải thích khái niệm và quy trình; CLO2 là vận dụng thuật toán; CLO3 là sử dụng công cụ; CLO4 là đánh giá và lựa chọn; CLO5 là làm dự án, báo cáo và phối hợp. Đây là ánh xạ phục vụ ôn tập, không thay thế đánh giá chính thức của giảng viên. Đọc phần KDD trước; tiếp theo thống kê và Python; rồi tiền xử lý và kho dữ liệu. Luật kết hợp, phân loại, hồi quy và phân cụm có thể học theo thứ tự phù hợp sau các nền tảng đó. Đánh giá phải học cùng mô hình, không để đến cuối mới bổ sung.
+
+Mỗi phần thực hành có giải thích dữ liệu, code đầy đủ, output đã chạy trong notebook và giới hạn suy luận. Bảng kết quả trong phần nghiên cứu tình huống được lấy tự động từ output, tránh nhập tay một bộ số khác. Các biến thể lịch sử quy mô lớn như Star-Cubing, CHAMELEON, STING và CLIQUE được giải thích nguyên lý và so sánh với minh họa nhỏ, không gán tên thuật toán gốc cho mô phỏng chưa đủ các bước.
+

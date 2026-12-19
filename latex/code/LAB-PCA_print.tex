@@ -1,0 +1,15 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.decomposition\ import\ PCA,TruncatedSVD\hfil}\par
+\noindent\hbox to \linewidth{\strut Z=StandardScaler().fit\_transform(Xw)\hfil}\par
+\noindent\hbox to \linewidth{\strut cov=Z.T@Z/(len(Z)-1)\hfil}\par
+\noindent\hbox to \linewidth{\strut values,vectors=np.linalg.eigh(cov);order=np.argsort(values)[::-1]\hfil}\par
+\noindent\hbox to \linewidth{\strut values=values[order];vectors=vectors[:,order]\hfil}\par
+\noindent\hbox to \linewidth{\strut pca=PCA(n\_components=2).fit(Z);projected=pca.transform(Z)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(values[:2],pca.explained\_variance\_)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(abs(vectors[:,:2].T@pca.components\_.T),np.eye(2),atol=1e-7)\hfil}\par
+\noindent\hbox to \linewidth{\strut U,S,Vt=np.linalg.svd(Z,full\_matrices=False)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(S**2/(len(Z)-1),values)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Explained\ ratios',pca.explained\_variance\_ratio\_,'reconstruction\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ MSE',np.mean((Z-pca.inverse\_transform(projected))**2))\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(6,4));plt.scatter(projected[:,0],projected[:,1],c=yw,cmap='viridis',\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ s=16)\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.xlabel('PC1');plt.ylabel('PC2');figure('wine\_pca')\hfil}\par

@@ -1,0 +1,21 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.naive\_bayes\ import\ BernoulliNB,GaussianNB,MultinomialNB\hfil}\par
+\noindent\hbox to \linewidth{\strut xb=np.array([[1,1],[1,0],[0,0],[0,1],[1,1],[0,0]])\hfil}\par
+\noindent\hbox to \linewidth{\strut yb=np.array([1,1,0,0,1,0]);query=np.array([1,1])\hfil}\par
+\noindent\hbox to \linewidth{\strut priors=np.array([(yb==c).mean()\ for\ c\ in\ [0,1]])\hfil}\par
+\noindent\hbox to \linewidth{\strut theta=np.array([(xb[yb==c].sum(axis=0)+1)/((yb==c).sum()+2)\ for\ c\ in\ [0,1]])\hfil}\par
+\noindent\hbox to \linewidth{\strut joint=priors*np.prod(theta**query*(1-theta)**(1-query),axis=1)\hfil}\par
+\noindent\hbox to \linewidth{\strut post=joint/joint.sum()\hfil}\par
+\noindent\hbox to \linewidth{\strut nb=BernoulliNB(alpha=1).fit(xb,yb)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(post,nb.predict\_proba(query[None,:])[0])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('P(C\ |\ X=1,Y=1)',post)\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Liệt\ kê\ chính\ xác\ joint\ distribution\ của\ DAG\ C->X,C->Y.\hfil}\par
+\noindent\hbox to \linewidth{\strut joint\_rows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ c\ in\ [0,1]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ a\ in\ [0,1]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ b\ in\ [0,1]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ prob=priors[c]*(theta[c,0]\ if\ a\ else\ 1-theta[c,0])*(theta[c,1]\ if\ b\ else\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ 1-theta[c,1])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ joint\_rows.append([c,a,b,prob])\hfil}\par
+\noindent\hbox to \linewidth{\strut joint\_frame=pd.DataFrame(joint\_rows,columns=['C','X','Y','probability'])\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(joint\_frame.probability.sum(),1)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(joint\_frame,'bayes\_joint')\hfil}\par

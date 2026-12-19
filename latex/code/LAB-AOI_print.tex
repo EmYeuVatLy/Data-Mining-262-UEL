@@ -1,0 +1,15 @@
+\noindent\hbox to \linewidth{\strut from\ itertools\ import\ combinations\hfil}\par
+\noindent\hbox to \linewidth{\strut profile=work.groupby(['Segment','Region']).agg(n=('Row\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ID','size'),sales=('Sales','sum'),profit=('Profit','sum')).reset\_index()\hfil}\par
+\noindent\hbox to \linewidth{\strut profile['within\_segment\_share']=profile.n/profile.groupby('Segment').n.transform('sum')\hfil}\par
+\noindent\hbox to \linewidth{\strut table(profile,'class\_characterization')\hfil}\par
+\noindent\hbox to \linewidth{\strut cube=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut dims=['year','Region','Category']\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ k\ in\ range(len(dims)+1):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ subset\ in\ combinations(dims,k):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ cube[subset]=work.groupby(list(subset)).Sales.sum()\ if\ subset\ else\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ work.Sales.sum()\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ len(cube)==8\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ key,value\ in\ cube.items():assert\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ np.isclose(np.asarray(value).sum(),work.Sales.sum())\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Cuboids',[(k,np.size(v))\ for\ k,v\ in\ cube.items()])\hfil}\par

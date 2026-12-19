@@ -1,0 +1,20 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.tree\ import\ DecisionTreeClassifier,export\_text\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.datasets\ import\ load\_wine,load\_iris,load\_digits,make\_moons,make\_blobs\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.metrics\ import\ accuracy\_score,balanced\_accuracy\_score,f1\_score,confusion\_ma\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ trix,roc\_auc\_score,average\_precision\_score\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.dummy\ import\ DummyClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ entropy(labels):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ p=np.unique(labels,return\_counts=True)[1]/len(labels)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ -(p*np.log2(p)).sum()\hfil}\par
+\noindent\hbox to \linewidth{\strut labels=np.array([0,0,1,1]);left=labels[:2];right=labels[2:]\hfil}\par
+\noindent\hbox to \linewidth{\strut gain=entropy(labels)-.5*entropy(left)-.5*entropy(right)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(gain,1)\hfil}\par
+\noindent\hbox to \linewidth{\strut wine=load\_wine(as\_frame=True);Xw=wine.data;yw=wine.target\hfil}\par
+\noindent\hbox to \linewidth{\strut iw,jw=train\_test\_split(np.arange(len(Xw)),test\_size=.25,stratify=yw,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut cv=StratifiedKFold(5\ if\ MODE=='extended'\ else\ 3,shuffle=True,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut tree\_search=GridSearchCV(DecisionTreeClassifier(random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \{'max\_depth':[1,2,3,5,None],'min\_samples\_leaf':[1,4]\},cv=cv,scoring='f1\_macro')\hfil}\par
+\noindent\hbox to \linewidth{\strut tree\_search.fit(Xw.iloc[iw],yw.iloc[iw])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('CART\ best',tree\_search.best\_params\_,'CV',tree\_search.best\_score\_)\hfil}\par
+\noindent\hbox to \linewidth{\strut print(export\_text(tree\_search.best\_estimator\_,feature\_names=list(Xw.columns),max\_depth=3\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ))\hfil}\par

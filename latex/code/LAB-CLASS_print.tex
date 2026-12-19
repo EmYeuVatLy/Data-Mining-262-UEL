@@ -1,0 +1,26 @@
+\noindent\hbox to \linewidth{\strut from\ sklearn.neighbors\ import\ KNeighborsClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.svm\ import\ SVC,LinearSVC,OneClassSVM\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.neural\_network\ import\ MLPClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.ensemble\ import\ RandomForestClassifier,HistGradientBoostingClassifier,Gradi\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ entBoostingClassifier,BaggingClassifier,AdaBoostClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut models=\{'Dummy':DummyClassifier(strategy='most\_frequent'),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Tree':DecisionTreeClassifier(max\_depth=3,random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'GaussianNB':GaussianNB(),'kNN':KNeighborsClassifier(n\_neighbors=7),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Logistic':LogisticRegression(max\_iter=2000),'RBF-SVM':SVC(C=1,gamma='scale'),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'MLP':MLPClassifier(hidden\_layer\_sizes=(16,),solver='lbfgs',max\_iter=3000,random\_state=\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'SGD':SGDClassifier(loss='log\_loss',max\_iter=3000,tol=1e-5,random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Forest':RandomForestClassifier(n\_estimators=100,random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Boosting':GradientBoostingClassifier(n\_estimators=50,random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'Bagging':BaggingClassifier(n\_estimators=30,random\_state=SEED),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'AdaBoost':AdaBoostClassifier(n\_estimators=50,random\_state=SEED)\}\hfil}\par
+\noindent\hbox to \linewidth{\strut records=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ name,est\ in\ models.items():\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pipeline=make\_pipeline(StandardScaler(),est)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ t=time.perf\_counter();scores=cross\_val\_score(pipeline,Xw.iloc[iw],yw.iloc[iw],cv=cv,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ scoring='f1\_macro')\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pipeline.fit(Xw.iloc[iw],yw.iloc[iw]);pred=pipeline.predict(Xw.iloc[jw])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ records.append(dict(model=name,cv\_f1=scores.mean(),cv\_sd=scores.std(ddof=1),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ test\_f1=f1\_score(yw.iloc[jw],pred,average='macro'),seconds=time.perf\_counter()-t))\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(records).sort\_values('cv\_f1',ascending=False),'classification\_compari\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ son')\hfil}\par

@@ -1,0 +1,37 @@
+\noindent\hbox to \linewidth{\strut class\ FPNode:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ def\ \_\_init\_\_(self,item=None,parent=None):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ self.item=item;self.parent=parent;self.count=0;self.children=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ make\_tree(weighted,min\_count):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ counts=Counter()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ transaction,weight\ in\ weighted:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ item\ in\ set(transaction):counts[item]+=weight\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ counts=\{i:c\ for\ i,c\ in\ counts.items()\ if\ c>=min\_count\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ root=FPNode();header=defaultdict(list)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ transaction,weight\ in\ weighted:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ ordered=sorted((i\ for\ i\ in\ set(transaction)\ if\ i\ in\ counts),key=lambda\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ i:(-counts[i],str(i)))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ node=root\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ item\ in\ ordered:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ item\ not\ in\ node.children:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ child=FPNode(item,node);node.children[item]=child;header[item].append(child)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ node=node.children[item];node.count+=weight\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ root,header,counts\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ fpgrowth\_small(transactions,min\_count):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ found=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ def\ mine(weighted,suffix):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ root,header,counts=make\_tree(weighted,min\_count)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ item\ in\ sorted(counts,key=lambda\ i:(counts[i],str(i))):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ pattern=suffix|frozenset([item]);found[pattern]=counts[item]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ base=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ for\ node\ in\ header[item]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prefix=[];parent=node.parent\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ while\ parent.item\ is\ not\ None:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ prefix.append(parent.item);parent=parent.parent\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ prefix:base.append((prefix,node.count))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ base:mine(base,pattern)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ mine([(list(t),1)\ for\ t\ in\ transactions],frozenset())\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ found\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ minimum\ in\ [1,2,3,4,5]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ assert\ fpgrowth\_small(toy,minimum)==apriori\_small(toy,minimum)[0]\hfil}\par
+\noindent\hbox to \linewidth{\strut print('FP-growth:\ tất\ cả\ tập\ và\ số\ đếm\ khớp\ Apriori\ ở\ 5\ ngưỡng.')\hfil}\par

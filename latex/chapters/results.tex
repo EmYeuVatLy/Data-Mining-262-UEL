@@ -1,0 +1,156 @@
+\chapter{Kết quả thực nghiệm và cách đọc}
+Các bảng sau được sinh trực tiếp từ CSV do notebook thực thi, không nhập tay chỉ số. Chỉ số thời gian phụ thuộc máy và tải nền. Ba nghiên cứu tình huống dùng snapshot học tập, chưa xác minh đại diện thị trường. Số liệu về tiền giữ theo đơn vị nguồn.
+
+\section{Chọn mô hình spam bằng CV trên train}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+model & cv\_f1 & cv\_sd \\
+\midrule
+LinearSVM & 0.9399 & 0.0096 \\
+Logistic & 0.8642 & 0.0171 \\
+NB & 0.7769 & 0.0183 \\
+Dummy & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Spam: test sau khi chọn mô hình}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+model & precision & recall & f1 & average\_precision \\
+\midrule
+LinearSVM & 0.9643 & 0.8438 & 0.9000 & 0.9645 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Dữ liệu đã loại trùng và nhãn mâu thuẫn. Holdout không giao nhau theo nội dung chuẩn hóa, nhưng chưa có timestamp/người gửi để kiểm tra domain shift. Precision/recall/F1 ở đây dành cho lớp spam.
+
+\section{Nhà ở: holdout theo thời gian}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+model & MAE & RMSE & R2 & seconds \\
+\midrule
+Median & 225323.6922 & 382279.5739 & -0.0782 & 0.0058 \\
+Ridge-CV & 130044.4321 & 210793.6459 & 0.6722 & 0.0820 \\
+Forest-fixed & 77511.3215 & 139773.2696 & 0.8559 & 6.0848 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ridge được chọn theo CV train; Forest-fixed là đối chứng định trước, không được tuning bằng test. Giữ giao dịch cuối mỗi id làm thay quần thể. R² và MAE chỉ áp cho holdout và vùng dữ liệu này.
+
+\section{Wine: so sánh có điều kiện theo cùng split}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+model & cv\_f1 & cv\_sd & test\_f1 & seconds \\
+\midrule
+RBF-SVM & 0.9924 & 0.0132 & 0.9765 & 0.0403 \\
+Forest & 0.9854 & 0.0252 & 1.0000 & 1.0126 \\
+MLP & 0.9778 & 0.0219 & 0.9765 & 0.0618 \\
+GaussianNB & 0.9708 & 0.0325 & 0.9797 & 0.0840 \\
+SGD & 0.9706 & 0.0254 & 0.9522 & 0.1233 \\
+Logistic & 0.9701 & 0.0339 & 1.0000 & 0.1264 \\
+kNN & 0.9628 & 0.0124 & 0.9771 & 0.0453 \\
+AdaBoost & 0.9559 & 0.0215 & 0.9596 & 0.6152 \\
+Bagging & 0.9411 & 0.0452 & 1.0000 & 0.4574 \\
+Tree & 0.9127 & 0.0372 & 0.9565 & 0.0381 \\
+Boosting & 0.8958 & 0.0501 & 0.9562 & 1.0638 \\
+Dummy & 0.1899 & 0.0039 & 0.1905 & 0.0350 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bảng nhiều test score phục vụ minh họa, không tạo nhiều chứng cứ độc lập và không dùng để sửa tham số sau khi nhìn test. Chọn mô hình theo CV trước khi đọc test.
+
+\section{Giỏ hàng: thời gian thực đo trên snapshot nhỏ}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+algorithm & seconds & patterns \\
+\midrule
+Apriori & 0.0029 & 35 \\
+FP-growth & 0.0233 & 35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Khách hàng: độ nhạy theo k}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+k & SSE & silhouette & DB \\
+\midrule
+2 & 797.4506 & 0.4587 & 0.8528 \\
+3 & 566.2336 & 0.3743 & 0.9228 \\
+4 & 467.6383 & 0.3332 & 0.9700 \\
+5 & 382.7894 & 0.3308 & 0.8921 \\
+6 & 316.1193 & 0.3390 & 0.9251 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{GMM: tiêu chí thông tin}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+k & BIC & AIC & converged \\
+\midrule
+1 & 4172.5136 & 4149.1345 & True \\
+2 & 4031.0877 & 3979.6536 & True \\
+3 & 4049.4002 & 3969.9112 & True \\
+4 & 4087.4414 & 3979.8975 & True \\
+5 & 4106.2901 & 3970.6913 & True \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Ngoại lệ: số cảnh báo, không có nhãn đúng/sai}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+method & flagged & fraction \\
+\midrule
+IQR-high & 9 & 0.0750 \\
+LOF & 6 & 0.0500 \\
+IsolationForest & 6 & 0.0500 \\
+OneClassSVM & 6 & 0.0500 \\
+DBSCAN & 2 & 0.0167 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Không có ground truth nên không có accuracy/F1. Contamination/nu là giả định ngưỡng, không chứng minh tỷ lệ bất thường thật.
+
+\section{Doanh thu ngày: dự báo một bước so baseline}
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+fold & Ridge\_MAE & seasonal\_naive\_MAE \\
+\midrule
+0 & 1407.4669 & 1941.7085 \\
+1 & 2008.5077 & 2147.4805 \\
+2 & 2244.3960 & 2905.5139 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/salary_eda.pdf}
+\caption{Phân phối lương và khác biệt theo experience level}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/xor_training.pdf}
+\caption{Loss của mạng XOR giáo dục}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/spam_evaluation.pdf}
+\caption{Confusion matrix và precision-recall của spam}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/housing_residual.pdf}
+\caption{Residual giá nhà và dấu hiệu cần phân tích thêm}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/wine_pca.pdf}
+\caption{Phép chiếu PCA wine: mô tả, không dùng như test đánh giá}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/dbscan_moons.pdf}
+\caption{DBSCAN trên moons tạo để học}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/customer_dendrogram.pdf}
+\caption{Dendrogram của mẫu cố định 60 khách}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/temperature_outliers.pdf}
+\caption{Cảnh báo Isolation Forest: không phải nhãn lỗi đã xác nhận}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/digits_reconstruction.pdf}
+\caption{Ảnh digits gốc và tái tạo PCA}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.91\linewidth,height=0.43\textheight,keepaspectratio]{figures/gaussian_copula.pdf}
+\caption{Gaussian copula mô phỏng: phân phối trên hình vuông đơn vị}\end{figure}

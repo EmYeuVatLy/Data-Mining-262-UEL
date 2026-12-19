@@ -1,0 +1,40 @@
+\chapter{Tiền xử lý và giảm chiều}\label{tiux1ec1n-xux1eed-luxfd-vuxe0-giux1ea3m-chiux1ec1u}
+
+\section{Chất lượng dữ liệu là tính phù hợp cho mục tiêu}\label{chux1ea5t-lux1b0ux1ee3ng-dux1eef-liux1ec7u-luxe0-tuxednh-phuxf9-hux1ee3p-cho-mux1ee5c-tiuxeau}
+
+Chất lượng dữ liệu bao gồm độ chính xác, tính đầy đủ, tính nhất quán, tính kịp thời và khả năng diễn giải \citep{han}. Một bảng đủ ô nhưng dùng định nghĩa doanh thu khác nhau giữa chi nhánh vẫn không nhất quán. Một bản ghi cực trị chính xác không cần ``làm sạch'' chỉ vì nó phá phân phối chuẩn. Trước mọi sửa đổi, lưu dữ liệu gốc, ghi quy tắc và số dòng bị ảnh hưởng; sau sửa, kiểm tra bất biến như khóa, tổng lượng hoặc miền giá trị.
+
+Thiếu hoàn toàn ngẫu nhiên (MCAR), thiếu phụ thuộc biến quan sát (MAR) và thiếu phụ thuộc chính giá trị thiếu chưa quan sát (MNAR) là các giả định về cơ chế. Tỷ lệ thiếu dưới 5\% không bảo đảm xóa dòng không thiên lệch. Ví dụ thu nhập cao hay từ chối trả lời: dù chỉ 3\% thiếu, phân tích các dòng đầy đủ có thể làm lệch đuôi trên. Không có ngưỡng tỷ lệ phổ quát cho xóa cột hay xóa dòng.
+
+Điền bằng trung bình giữ trung bình của phần quan sát nhưng giảm phương sai và phá hiệp phương sai; median bền với cực trị hơn nhưng vẫn không phục hồi bất định. Thêm biến chỉ báo thiếu có thể hữu ích nếu việc thiếu mang tín hiệu, nhưng cũng có thể khai thác quy trình thu thập không ổn định. KNN hoặc iterative imputation phải fit trong tập huấn luyện, có chi phí và giả định riêng. Multiple imputation phục vụ suy luận với bất định, khác đơn giản điền một bảng hoàn chỉnh để dự đoán.
+
+Ví dụ cột (10,20,missing,30): trung bình phần quan sát bằng 20, điền ra (10,20,20,30). Trung bình vẫn 20 nhưng phương sai n đổi từ 200/3 của ba điểm thành 50 của bốn điểm; đây là thêm một giá trị ở tâm, không phải tạo thêm thông tin độc lập. Khi báo cáo mô hình, không tính mẫu số như thể mọi giá trị imputed được đo trực tiếp.
+
+\section{Ngoại lệ, nhiễu và tích hợp}\label{ngoux1ea1i-lux1ec7-nhiux1ec5u-vuxe0-tuxedch-hux1ee3p}
+
+IQR=Q3-Q1; hàng rào Tukey là Q1-1.5IQR và Q3+1.5IQR. Z-score dùng trung bình và độ lệch chuẩn nên chính điểm ngoại lệ có thể đẩy ngưỡng; robust z-score dùng median/MAD có thể phù hợp hơn, nhưng cần xử lý MAD=0. Quy tắc ±3σ có ý nghĩa xác suất đặc biệt dưới phân phối chuẩn, không là quy tắc đúng cho mọi đuôi nặng. Winsorization cắt ngọn giá trị; không làm chỉ để ``đạt kiểm định chuẩn'' hoặc khiến kết quả đẹp.
+
+Tích hợp gồm entity resolution, schema matching và giải quyết xung đột. ``Price'' và ``Unit\_Cost'' có thể rất tương quan nhưng không cùng nghĩa. Cùng khách có địa chỉ khác có thể do thay đổi theo thời gian, không phải một trong hai sai. Chuẩn hóa đơn vị tiền tệ, thời gian và định nghĩa trước so sánh. Trong hệ dữ liệu có lịch sử, slowly changing dimension type 2 thêm phiên bản hiệu lực từ ngày nào, đến ngày nào, để fact nối đúng thời điểm.
+
+\section{Biến đổi, mã hóa và rời rạc hóa}\label{biux1ebfn-ux111ux1ed5i-muxe3-huxf3a-vuxe0-rux1eddi-rux1ea1c-huxf3a}
+
+StandardScaler học \(z=(x-\mu_{train})/\sigma_{train}\); MinMaxScaler học min/max trên tập huấn luyện và ánh xạ về khoảng, nhưng tập kiểm tra có thể vượt {[}0,1{]}. RobustScaler dùng median/IQR. Chuẩn hóa thang đo không khiến biến tuân theo phân phối chuẩn. Log1p giảm độ lệch phải cho biến không âm, nhưng không dùng được tùy tiện cho lợi nhuận âm; cần chọn phép đổi phù hợp miền.
+
+One-hot cho nominal tránh thứ tự giả; integer encoding thích hợp khi thuật toán hiểu categorical hoặc biến thực có thứ tự được chấp nhận. Unknown category cần quy tắc; encoding bỏ mức mới không tự khắc phục thay đổi phân phối giữa các miền dữ liệu. Target encoding dùng nhãn để tính đặc trưng nên phải cross-fit trong tập huấn luyện; làm trên cả bảng trước split gây rò rỉ thông tin mạnh. Rời rạc hóa equal-width nhạy điểm ngoại lệ, equal-frequency có thể có biên trùng, supervised discretization phải tránh nhìn nhãn tập kiểm tra.
+
+Các phép biến đổi được học trong từng phần chia CV. Một bước ``không dùng y'' như PCA vẫn có thể rò rỉ thông tin nếu fit trên tập kiểm tra vì nó đã nhìn phân phối tập kiểm tra. Ngược lại, kiểm tra schema và quy tắc parse không học từ dữ liệu có thể áp trước split. Phân biệt rõ kiểm toán đầu vào với học tham số; pipeline giúp thực thi kỷ luật này \citep{sklearn}.
+
+\section{Đặc trưng selection, PCA và SVD}\label{ux111ux1eb7c-trux1b0ng-selection-pca-vuxe0-svd}
+
+Filter chọn theo statistic như phương sai, mutual information, chi-square; wrapper dùng hiệu năng của mô hình trên các tập con; embedded học chọn trong mục tiêu như Lasso. Chi-square đặc trưng selection của thư viện thường yêu cầu giá trị không âm, không áp trên z-score âm rồi bỏ warning. Tìm tập con trên toàn dữ liệu rồi CV mô hình là rò rỉ thông tin trong bước chọn đặc trưng; phải lồng bước chọn trong CV.
+
+PCA giải \(\max_{\|v\|=1}v^TSv\). Lagrange cho \(Sv=\lambda v\), nên hướng tối đa là vector riêng lớn nhất. Các hướng tiếp theo vuông góc với các hướng đã chọn và giữ lại nhiều phương sai nhất trong phần còn lại. Với dữ liệu centered, chiếu \(Z=XV_k\), tái tạo \(\hat X=ZV_k^T\), sai số bình phương nhỏ nhất trong các xấp xỉ hạng k. Chuẩn hóa trước PCA tùy mục tiêu: giữ phương sai theo đơn vị thật hoặc so biến trên cùng thang đo.
+
+Ví dụ ba điểm (1,1),(2,2),(3,3), tâm=(2,2), hiệp phương sai={[}{[}1,1{]},{[}1,1{]}{]}. Trị riêng 2 và 0, hướng chính \((1,1)/\sqrt2\). Tọa độ chiếu là \((-\sqrt2,0,\sqrt2)\), giữ một thành phần tái tạo chính xác. Hướng \((-1,-1)/\sqrt2\) cũng đúng với điểm chiếu đổi dấu. LAB-PCA kiểm tra trị riêng bằng cả SVD và sklearn trên wine.
+
+TruncatedSVD thường dùng cho thưa TF-IDF mà không center vì centering làm đặc hóa. Do không center, mục tiêu khác PCA centered. Lấy mẫu, aggregation, histogram, wavelet và mô hình tham số là các cách giảm dữ liệu khác. Haar wavelet trên cặp (a,b) dùng trung bình/hiệu chuẩn hóa \((a+b)/\sqrt2,(a-b)/\sqrt2\); bỏ coefficient nhỏ tạo xấp xỉ có mất thông tin. Không gọi mọi phép nén là giữ nguyên mọi cấu trúc khai phá.
+
+\section{Bài tập có lời giải}\label{buxe0i-tux1eadp-cuxf3-lux1eddi-giux1ea3i-1}
+
+Với tập huấn luyện min=10,max=20, tập kiểm tra x=25, MinMax cho 1.5, không là lỗi tính toán. Với một cột hằng, độ lệch chuẩn 0; cần quy tắc thư viện hoặc loại cột, không chia 0. Bài lỗi: thang đo toàn bảng rồi tập huấn luyện/tập kiểm tra split, CV vẫn bị rò rỉ thông tin. Bài vận dụng: trong LAB-PREP thay median bằng mean và so MAE theo cùng split; đây là so giả thuyết trên tập thẩm định, không lặp lựa chọn siêu tham số vô hạn trên tập kiểm tra.
+

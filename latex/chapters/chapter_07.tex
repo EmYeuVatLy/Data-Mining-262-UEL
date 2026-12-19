@@ -1,0 +1,40 @@
+\chapter{Tập mục thường xuyên, luật kết hợp và mẫu nâng cao}\label{tux1eadp-mux1ee5c-thux1b0ux1eddng-xuyuxean-luux1eadt-kux1ebft-hux1ee3p-vuxe0-mux1eabu-nuxe2ng-cao}
+
+\section{Định nghĩa và các phép đo}\label{ux111ux1ecbnh-nghux129a-vuxe0-cuxe1c-phuxe9p-ux111o}
+
+Với cơ sở n giao dịch, support của itemset X là \(s(X)=|\{t:X\subseteq t\}|/n\). Luật \(A\to B\) yêu cầu A,B không giao nhau và A không rỗng. Support luật là \(s(A\cup B)\), confidence=\(s(A\cup B)/s(A)\), lift=\(s(A\cup B)/[s(A)s(B)]\). Confidence có hướng; lift đối xứng với việc đổi A và B trong cặp cố định. Luật không diễn đạt thứ tự mua hoặc quan hệ nhân quả.
+
+Leverage=\(s(A\cup B)-s(A)s(B)\) biểu thị chênh tỷ lệ so độc lập. Conviction=\((1-s(B))/(1-conf)\) khi mẫu số dương; trường hợp confidence=1 có giới hạn vô hạn hoặc suy biến cần xem s(B). Kulczynski là trung bình của hai độ tin cậy có điều kiện; cosine tập mục là \(s(AB)/\sqrt{s(A)s(B)}\). Chọn phép đo phải xét null transactions và mất cân bằng tỷ lệ nền.
+
+Với 5 giỏ ABC,AB,AC,BC,ABC: số đếm A=B=C=4, số đếm AB=AC=BC=3, số đếm ABC=2. Luật A→B có support 0.6, confidence 0.75, lift 0.9375 và leverage -0.04. B phổ biến 80\%, nên biết A không cải thiện cơ hội gặp B. Đây là phản ví dụ cho quan niệm ``confidence cao là liên hệ dương''. LAB-APR tính và kiểm tra bằng code.
+
+\section{Apriori: sinh và tỉa ứng viên}\label{apriori-sinh-vuxe0-tux1ec9a-ux1ee9ng-viuxean}
+
+Nếu X phổ biến, mọi tập con của X phổ biến; tương đương nếu X không phổ biến thì mọi tập chứa X không phổ biến. Chứng minh: mọi giao dịch chứa Y\ensuremath{\supseteq}X cũng chứa X, nên số đếm(Y)≤số đếm(X). Thuộc tính phản đơn điệu này cho phép tỉa, không cần giả định các mặt hàng xuất hiện độc lập.
+
+Thuật toán: đếm singleton để có L1; join các tập trong L(k-1) tạo ứng viên k mục; prune ứng viên nếu một tập con k-1 không thuộc L(k-1); scan giao dịch để đếm; giữ ứng viên đủ ngưỡng; lặp đến khi level rỗng. Với min\_count=2 trong ví dụ, L1 có 3 tập, L2 có 3 và L3 có 1. Nếu min\_count=4, L2 rỗng nên không tạo ABC. Min\_support thực số phải đổi ngưỡng theo ceil(n*s), lưu ý sai số số thực quanh ranh giới.
+
+Không có một complexity thấp áp cho mọi dữ liệu: số tập mục thường xuyên có thể mũ theo số item, vì chính output lớn. Apriori tốn nhiều lượt scan và ứng viên; hash tree, partitioning, lấy mẫu và transaction reduction giảm một số chi phí trong các bối cảnh cụ thể. Không báo O(n) chỉ vì một vòng đếm singleton là tuyến tính.
+
+\section{FP-growth: nén tiền tố và cây điều kiện}\label{fp-growth-nuxe9n-tiux1ec1n-tux1ed1-vuxe0-cuxe2y-ux111iux1ec1u-kiux1ec7n}
+
+FP-tree loại item không phổ biến, sắp item trong mỗi giỏ theo thứ tự support toàn cục và chèn đường đi với số đếm. Các giỏ có tiền tố chung chia sẻ nút, nhưng cùng item ở nhánh khác là nút khác. Header table liên kết các nút cùng item để lấy cơ sở mẫu có điều kiện. Khai phá từng hậu tố từ item ít phổ biến, dựng cây điều kiện có trọng số và đệ quy, không sinh ứng viên level như Apriori \citep{mlxtend}.
+
+Trong ví dụ ABC,AB,AC,BC,ABC với tie-break A\textless B\textless C, hai giỏ ABC chung đường A→B→C. Đếm root child A là 4, child B dưới A là 3, C dưới AB là 2; nhánh A→C có count1 và root→B→C có count1. Conditional base của C gồm AB:2, A:1, B:1. Số đếm A trong base=3, B=3, AB=2; từ đó khôi phục AC,BC,ABC. Không cộng số đếm của tổ tiên thay trọng số của nút C, vì sẽ đếm quá mức.
+
+LAB-FP tự cài header theo danh sách nút và đệ quy cây. Nó đối chiếu mọi tập phổ biến và số đếm với Apriori ở năm ngưỡng; không chỉ so số lượng pattern. Trên bakery, LAB-BASKET so cả hai thư viện và kiểm tra một số luật bằng đếm trực tiếp. Thời gian nhỏ trên bản dữ liệu cố định 298 giỏ không chứng minh FP-growth luôn nhanh hơn.
+
+\section{Closed, maximal, Eclat và constraint-based mining}\label{closed-maximal-eclat-vuxe0-constraint-based-mining}
+
+Closed itemset không có tập chứa cùng support; maximal không có tập chứa phổ biến. Maximal nén hơn nhưng mất support các tập con; closed giữ đủ thông tin support của các tập con phổ biến qua closure. Trong ví dụ, ABC maximal; các tập đơn và cặp vẫn closed vì số đếm khác tập chứa. Không dùng maximal patterns thay toàn bộ support table khi cần tính mọi confidence.
+
+Eclat lưu vertical transaction ID sets; số đếm(X\ensuremath{\cup}Y)=\textbar T(X)∩T(Y)\textbar. Ví dụ T(A)=\{1,2,3,5\}, T(B)=\{1,2,4,5\}; giao là \{1,2,5\}. Vertical representation đổi scan giao dịch sang giao tập; hiệu quả phụ thuộc mật độ, cách nén và độ dài danh sách. Diffsets lưu phần chênh để giảm bộ nhớ trong một số trường hợp.
+
+Ràng buộc monotone như ``chứa ít nhất một item nhóm dairy'' khi đã đúng thì tập chứa vẫn đúng; anti-monotone như ``tổng giá không âm không vượt ngân sách'' có thể prune các tập chứa khi vượt; succinct như chỉ chọn item giá dưới một mức có thể lọc sớm; convertible constraints trở nên có tính monotone dưới thứ tự phù hợp. Không phải mọi điều kiện đều đẩy vào đầu pipeline an toàn: ``average price≥a'' không anti-monotone tổng quát vì thêm item đắt có thể sửa lại.
+
+Multilevel mining dùng taxonomy, có thể cần minsup khác từng cấp; multidimensional rules trộn thuộc tính như age band và loại hàng, phải rời rạc hóa tập huấn luyện nếu phục vụ dự đoán. Colossal patterns rất dài gây bùng nổ ứng viên; pattern fusion, approximate/compressed mining đánh đổi mục tiêu và độ đầy đủ. Pattern exploration nên dùng interactive filtering, kiểm tra redundancy và tập thẩm định riêng để hạn chế chọn mẫu tình cờ từ hàng triệu luật.
+
+\section{Bài tập và lời giải}\label{buxe0i-tux1eadp-vuxe0-lux1eddi-giux1ea3i-2}
+
+Nếu thêm 100 giỏ rỗng vào ví dụ, confidence A→B giữ 3/4 nhưng support thành 3/105 và lift tăng vì tỷ lệ nền B giảm. Một phép đo nhạy null transactions có thể đổi mạnh dù quan hệ trong nhóm mua A/B giữ nguyên. Bài lỗi: đếm mọi lần lặp của một mặt hàng trong cùng giỏ cho Apriori nhị phân là sai; phải deduplicate trong giỏ. Vận dụng: đổi min\_support bakery từ 0.04 thành 0.08, so số pattern và stability; không kết luận doanh thu tăng do luật có lift\textgreater1.
+

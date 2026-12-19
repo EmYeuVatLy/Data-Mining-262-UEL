@@ -1,0 +1,19 @@
+\noindent\hbox to \linewidth{\strut from\ scipy.spatial.distance\ import\ pdist,\ squareform\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ scipy\ import\ stats\hfil}\par
+\noindent\hbox to \linewidth{\strut A=np.arange(12.,dtype=float).reshape(4,3)\hfil}\par
+\noindent\hbox to \linewidth{\strut centered=A-A.mean(axis=0,keepdims=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(centered.mean(axis=0),0)\hfil}\par
+\noindent\hbox to \linewidth{\strut copy=A[:2].copy();copy[0,0]=-100\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ A[0,0]==0\hfil}\par
+\noindent\hbox to \linewidth{\strut salaries=load('02\ Data\ Manipulation/ds\_salaries.csv')\hfil}\par
+\noindent\hbox to \linewidth{\strut g=salaries.groupby('experience\_level')['salary\_in\_usd'].agg(['count','mean','median'])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(g.reset\_index(),'salary\_groups')\hfil}\par
+\noindent\hbox to \linewidth{\strut v=np.array([1.,2.,3.,8.]);print('mean',v.mean(),'median',np.median(v),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'sample\ variance',v.var(ddof=1),'IQR',stats.iqr(v))\hfil}\par
+\noindent\hbox to \linewidth{\strut points=np.array([[0,1],[1,1],[2,0.]])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Euclidean',squareform(pdist(points)))\hfil}\par
+\noindent\hbox to \linewidth{\strut fig,ax=plt.subplots(1,2,figsize=(10,3))\hfil}\par
+\noindent\hbox to \linewidth{\strut sns.histplot(salaries['salary\_in\_usd'],bins=30,ax=ax[0]);ax[0].set\_title('Salary\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ distribution\ (USD)')\hfil}\par
+\noindent\hbox to \linewidth{\strut sns.boxplot(data=salaries,x='experience\_level',y='salary\_in\_usd',ax=ax[1])\hfil}\par
+\noindent\hbox to \linewidth{\strut figure('salary\_eda')\hfil}\par

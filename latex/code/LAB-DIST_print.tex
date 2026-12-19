@@ -1,0 +1,12 @@
+\noindent\hbox to \linewidth{\strut sim=pd.DataFrame([['A','easy',81,87],['A','hard',192,263],\hfil}\par
+\noindent\hbox to \linewidth{\strut \ ['B','easy',234,270],['B','hard',55,80]],columns=['treatment','group','success','n'])\hfil}\par
+\noindent\hbox to \linewidth{\strut sim['rate']=sim.success/sim.n\hfil}\par
+\noindent\hbox to \linewidth{\strut table(sim,'simpson\_strata')\hfil}\par
+\noindent\hbox to \linewidth{\strut agg=sim.groupby('treatment')[['success','n']].sum();agg['rate']=agg.success/agg.n\hfil}\par
+\noindent\hbox to \linewidth{\strut table(agg.reset\_index(),'simpson\_aggregate')\hfil}\par
+\noindent\hbox to \linewidth{\strut u=np.array([1,0,1,0]);v=np.array([1,1,0,0])\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Jaccard',np.logical\_and(u,v).sum()/np.logical\_or(u,v).sum())\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Hai\ thuộc\ tính:\ tuổi\ range=40,\ vùng;\ A=(20,N),\ B=(40,S).\hfil}\par
+\noindent\hbox to \linewidth{\strut gower=(abs(20-40)/40+1)/2\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.isclose(gower,.75)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Gower',gower)\hfil}\par

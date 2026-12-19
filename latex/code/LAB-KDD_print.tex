@@ -1,0 +1,8 @@
+\noindent\hbox to \linewidth{\strut sales=load('02\ Data\ Manipulation/superstore.csv',['Order\ ID','Sales','Customer\ ID'])\hfil}\par
+\noindent\hbox to \linewidth{\strut audit=pd.DataFrame(\{'column':sales.columns,'dtype':sales.dtypes.astype(str).values,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ 'missing':sales.isna().sum().values,'unique':sales.nunique().values\})\hfil}\par
+\noindent\hbox to \linewidth{\strut table(audit,'sales\_audit')\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ sales['Row\ ID'].is\_unique\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Dòng\ hàng',len(sales),'đơn',sales['Order\ ID'].nunique(),\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ 'khách',sales['Customer\ ID'].nunique())\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Nguồn\ thu\ thập\ ban\ đầu\ chưa\ được\ xác\ minh\ độc\ lập;\ dùng\ để\ học\ phương\ pháp.')\hfil}\par

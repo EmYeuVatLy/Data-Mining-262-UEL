@@ -1,0 +1,42 @@
+\chapter{Bảng tra thuật toán và thuật ngữ}\label{bux1ea3ng-tra-thuux1eadt-touxe1n-vuxe0-thuux1eadt-ngux1eef}
+
+\section{Chọn phương pháp theo câu hỏi}\label{chux1ecdn-phux1b0ux1a1ng-phuxe1p-theo-cuxe2u-hux1ecfi}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Câu hỏi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Khởi đầu phù hợp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kiểm tra trước khi dùng
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dự đoán nhãn bảng & Dummy, logistic, cây & Nguồn nhãn, thời điểm đặc trưng, imbalance \\
+Phân loại văn bản & TF-IDF + NB/linear model & Trùng văn bản, language, vocabulary rò rỉ thông tin \\
+Dự đoán số & Median/mean, ridge & Horizon, đơn vị, target rò rỉ thông tin, phần dư \\
+Nhóm dạng cầu & k-means & Thang đo, điểm ngoại lệ, k và khởi tạo \\
+Nhóm phi lồi & DBSCAN/OPTICS & Chỉ số đánh giá, eps, mật độ, nhiễu fraction \\
+Nhóm ellipsoid mềm & GMM & Hiệp phương sai, khởi tạo, BIC/tập thẩm định \\
+Quan hệ giỏ hàng & Apriori/FP-growth & Grain giao dịch, support/số đếm, redundancy \\
+Điểm khác thường & IQR/LOF/Isolation Forest & Nhãn thật, review, contamination assumption \\
+Tổng hợp đa chiều & SQL/OLAP cube & Grain, keys, additive measures \\
+Chuỗi có thứ tự & Lag/sequence mining & Timestamp, gap, horizon, future rò rỉ thông tin \\
+\end{longtable}
+}
+
+\section{Thuật ngữ đối chiếu}\label{thuux1eadt-ngux1eef-ux111ux1ed1i-chiux1ebfu}
+
+\textbf{Observation/unit of analysis:} đơn vị quan sát/phân tích, quyết định một hàng có nghĩa gì. \textbf{Đặc trưng:} đặc trưng, chỉ được dùng nếu có ở thời điểm cần. \textbf{Target/label:} đại lượng mục tiêu/nhãn, cần định nghĩa quy trình tạo. \textbf{Estimator:} đối tượng học tham số; \textbf{transformer:} đối tượng đổi biểu diễn. \textbf{Hyperparameter:} lựa chọn ngoài vòng fit, được chọn bằng tập thẩm định. \textbf{Rò rỉ thông tin:} sử dụng thông tin không được phép từ tập kiểm tra/tương lai/quy trình nhãn.
+
+\textbf{Support:} tỷ lệ hoặc số đếm giao dịch chứa tập mục; phải nói đang dùng dạng nào. \textbf{Confidence:} xác suất có điều kiện thực nghiệm của rule, khác khoảng tin cậy. \textbf{Lift:} tỷ lệ so độc lập, không phải doanh thu tăng. \textbf{Centroid:} trung bình vector; \textbf{medoid:} quan sát đại diện thật. \textbf{Điểm lõi/điểm biên/nhiễu:} vai trò điểm theo DBSCAN. \textbf{Responsibility:} xác suất hậu nghiệm component GMM; \textbf{membership:} mức thuộc fuzzy, không tự đồng nghĩa xác suất.
+
+\textbf{Bias:} sai lệch có hệ thống theo định nghĩa đang xét; \textbf{phương sai:} biến thiên theo lấy mẫu/ngẫu nhiên, không chỉ phương sai một cột. \textbf{Calibration:} độ phù hợp giữa xác suất dự báo và tần suất; \textbf{discrimination:} khả năng phân biệt/xếp hạng, không phải fairness. \textbf{Drift:} biến đổi phân phối/quá trình; \textbf{thông tin nguồn gốc:} thông tin nguồn và chuỗi xử lý. \textbf{Mô hình đối chứng:} mốc so sánh có ý nghĩa; \textbf{reproducibility:} khả năng thực hiện lại quy trình với điều kiện đã ghi.
+

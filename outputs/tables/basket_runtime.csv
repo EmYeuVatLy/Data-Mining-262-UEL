@@ -1,0 +1,3 @@
+algorithm,seconds,patterns
+Apriori,0.0029437000048346817,35
+FP-growth,0.023322799999732524,35

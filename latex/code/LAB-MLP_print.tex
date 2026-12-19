@@ -1,0 +1,29 @@
+\noindent\hbox to \linewidth{\strut def\ sigmoid(z):return\ 1/(1+np.exp(-np.clip(z,-40,40)))\hfil}\par
+\noindent\hbox to \linewidth{\strut xorX=np.array([[0.,0.],[0.,1.],[1.,0.],[1.,1.]])\hfil}\par
+\noindent\hbox to \linewidth{\strut xory=np.array([[0.],[1.],[1.],[0.]])\hfil}\par
+\noindent\hbox to \linewidth{\strut nr=np.random.default\_rng(11)\hfil}\par
+\noindent\hbox to \linewidth{\strut params=[nr.normal(0,.6,(2,3)),np.zeros((1,3)),nr.normal(0,.6,(3,1)),np.zeros((1,1))]\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ forward\_back(params):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ W1,b1,W2,b2=params;h=np.tanh(xorX@W1+b1);p=sigmoid(h@W2+b2)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ loss=-np.mean(xory*np.log(p+1e-12)+(1-xory)*np.log(1-p+1e-12))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ dz=(p-xory)/len(xorX);dh=(dz@W2.T)*(1-h*h)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ gradients=[xorX.T@dh,dh.sum(axis=0,keepdims=True),h.T@dz,dz.sum(axis=0,keepdi\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ms=True)]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ loss,gradients,p\hfil}\par
+\noindent\hbox to \linewidth{\strut analytic=forward\_back(params)[1];maxerr=0\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ k,arr\ in\ enumerate(params):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ index\ in\ np.ndindex(arr.shape):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ old=arr[index];arr[index]=old+1e-5;up=forward\_back(params)[0]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ arr[index]=old-1e-5;down=forward\_back(params)[0];arr[index]=old\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ maxerr=max(maxerr,abs((up-down)/2e-5-analytic[k][index]))\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ maxerr<1e-7\hfil}\par
+\noindent\hbox to \linewidth{\strut losses=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ step\ in\ range(6000):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ loss,grads,prob=forward\_back(params);losses.append(loss)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ params=[p-.5*g\ for\ p,g\ in\ zip(params,grads)]\hfil}\par
+\noindent\hbox to \linewidth{\strut prob=forward\_back(params)[2]\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.array\_equal(prob>.5,xory.astype(bool))\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Gradient\ max\ error',maxerr,'XOR\ probabilities',prob.ravel())\hfil}\par
+\noindent\hbox to \linewidth{\strut plt.figure(figsize=(6,3));plt.plot(losses);plt.xlabel('Iteration');plt.ylabel('BCE');fig\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ure('xor\_training')\hfil}\par

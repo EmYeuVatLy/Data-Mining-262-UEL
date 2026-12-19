@@ -1,0 +1,245 @@
+\chapter{Thực hành Python đầy đủ và giải thích}
+Chương này dùng chính code đã tạo notebook. Mỗi bài có mã LAB để tìm bằng Ctrl+F trong Colab. Bài sau có thể dùng biến/hàm ở bài trước: chạy theo thứ tự từ LAB-SETUP trong kernel sạch. Mã in trong sách không thay cho định dạng notebook và các output tương tác. Các dòng dài được ngắt hiển thị; không sao chép từ PDF nếu cần giữ chính xác khoảng trắng, hãy dùng notebook.
+\section{LAB-SETUP - Môi trường, dữ liệu và khả năng tái lập}
+Chạy các cell từ trên xuống trong runtime CPU. Mặc định notebook tải dữ liệu công khai tại một commit cố định, không cần khóa API. Đổi DATA\_MODE thành zip hoặc drive nếu muốn dùng dữ liệu của bạn; giữ nguyên cấu trúc thư mục của repository trong ZIP. Khi chạy local trên Windows, có thể chọn local và đặt biến môi trường DM\_DATA\_ROOT. Colab không đọc trực tiếp ổ D: của máy bạn. Chế độ standard chạy toàn bộ bài; extended tăng số phần chia của đánh giá chéo phân tầng từ 3 lên 5. Các ví dụ thu thập mạng cũ sử dụng bản dữ liệu đã lưu để luồng mặc định không phụ thuộc một dịch vụ đang hoạt động.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-SETUP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Dữ liệu public được đóng băng theo commit, không theo nhánh main thay đổi. Chạy lại cell setup không thay thế dữ liệu người dùng. Seed giúp tái lập phép ngẫu nhiên, không bảo đảm số thực bit-for-bit trên mọi thư viện/CPU.
+
+\section{LAB-KDD - Đơn vị quan sát, kiểm toán và câu hỏi kinh doanh}
+Bắt đầu bằng việc hiểu một dòng biểu diễn gì. Superstore là dòng hàng bán, không phải một khách hàng hoặc một đơn duy nhất. Trước mô hình hóa, xác định lỗi dữ liệu khác với giá trị lớn hợp lệ. Lập báo cáo về độ thiếu, trùng và số giá trị khác nhau; các kiểm tra này không chứng minh tính đúng của nguồn gốc dữ liệu.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-KDD_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Câu hỏi ``doanh thu theo vùng'' là tổng hợp mô tả. Câu hỏi ``những mặt hàng nào thường xuất hiện chung đơn?'' dẫn đến luật kết hợp; ``đơn nào lệch hành vi?'' dẫn đến phát hiện bất thường. Không suy ra hiệu quả marketing từ quan hệ quan sát.
+
+\section{LAB-MATH - Xác suất Bayes, gradient và thống kê tính tay}
+Tính xác suất hậu nghiệm với một ví dụ giả định, kiểm tra gradient bằng sai phân trung tâm, rồi giải hồi quy bằng gradient descent và nghiệm least squares. Hàm mất mát dùng trung bình bình phương chia 2 nên gradient không có hệ số 2. Ví dụ số nhỏ nhằm thấy từng cập nhật, không phải dữ liệu khảo sát.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-MATH_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Hậu nghiệm khoảng 15.38\% dù độ nhạy 90\%: tỷ lệ nền thấp và dương tính giả làm thay đổi kết luận. Gradient analytic khớp sai phân là kiểm tra cơ chế đạo hàm, không chứng minh tối ưu toàn cục cho mọi mạng nơ-ron.
+
+\section{LAB-PYTHON - NumPy, pandas, SciPy và biểu đồ}
+Theo dõi kích thước mảng (shape), trục và cách chọn phần tử trước khi tính toán. Broadcasting cho phép trừ vector trung bình khỏi từng hàng; copy tạo một bản độc lập khi cần sửa dữ liệu. pandas căn chỉnh theo nhãn chỉ mục, khác phép tính thuần theo vị trí của NumPy. Dùng dữ liệu lương để thực hành groupby; salary\_in\_usd dùng USD, còn salary đi cùng đơn vị tiền gốc nên không được cộng hoặc so trực tiếp như cùng đơn vị.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-PYTHON_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Trung bình nhạy với đuôi phải; trung vị không phải dự báo trung bình. Boxplot biểu thị ngưỡng hình học, không kết luận quan sát nằm ngoài râu là sai. Bài tập: đổi \texttt{axis=0} sang \texttt{axis=1}, dự đoán shape rồi kiểm tra.
+
+\section{LAB-DIST - Thang đo, khoảng cách hỗn hợp và nghịch lý Simpson}
+Ví dụ Simpson dưới đây được tạo để kiểm chứng đại số, không phải số liệu y khoa thực. Đo khoảng cách nhị phân phải quyết định đồng vắng mặt có mang thông tin không; Jaccard bỏ các cặp 0-0. Gower kết hợp khoảng cách số đã chia khoảng biến thiên và khác biệt biến phân loại với trọng số trên các thuộc tính quan sát được.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-DIST_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+A tốt hơn B ở từng nhóm nhưng kém hơn khi gộp do trọng số nhóm khác nhau. Không tùy chọn phép gộp để tạo kết luận mong muốn. Khi mọi thuộc tính thiếu hoặc vector bằng 0, khoảng cách/cosine cần quy ước riêng và kiểm tra.
+
+\section{LAB-PREP - Tiền xử lý dữ liệu bảng và kiểm soát fit/transform}
+Dữ liệu thuê nhà có biến số, biến phân loại và một số thông tin bán cấu trúc. Đặt imputer, scaler và encoder trong pipeline để các tham số điền, thang đo và tập mức phân loại chỉ được học trên phần huấn luyện của từng lượt CV. Bài này minh họa quy trình xử lý bảng hỗn hợp; nghiên cứu tình huống hồi quy theo thời gian đầy đủ dùng dữ liệu giao dịch nhà ở ở bài sau.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-PREP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Đây là holdout ngẫu nhiên cho cùng phân phối dữ liệu, không phải bằng chứng dự báo thị trường tương lai. \texttt{handle\_unknown=ignore} tránh crash do mức mới nhưng không bảo đảm dự báo đúng. Tiền thuê có đuôi dài; nên so sánh target log và kiểm tra lỗi theo nhóm.
+
+\section{LAB-OLAP - Kho dữ liệu, mô hình sao và SQL}
+Định nghĩa grain là một dòng hàng giao dịch. Khóa dimension lấy từ những tổ hợp thuộc tính thực sự duy nhất; cùng Product ID trong bản dữ liệu cố định có thể gắn tên/nhãn khác nhau nên không giả định nó là khóa duy nhất của bảng sản phẩm. Sau khi nối phải bảo toàn số dòng và tổng Sales. SQLite tạo ví dụ ETL/OLAP tự chứa, không yêu cầu server.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-OLAP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+SUM(Sales) là measure cộng được theo dòng hàng. Tỷ suất lợi nhuận phải tính tổng Profit/tổng Sales, không lấy trung bình tỷ suất từng dòng. Đếm khách distinct là measure không cộng được qua các vùng nếu một khách mua nhiều vùng.
+
+\section{LAB-AOI - Đặc trưng hóa, phân biệt lớp và cube nhỏ}
+Thay các giá trị chi tiết bằng cấp khái niệm rộng hơn rồi nhóm có trọng số. Đây là minh họa attribute-oriented induction, không phải một hệ quy nạp đầy đủ tự học concept hierarchy. Cube đầy đủ của d chiều có 2\^{}d tập chiều, kể cả apex; chỉ dùng d=3 để thấy chi phí tăng theo chiều.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-AOI_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+So sánh tỷ trọng theo Segment cần mẫu số trong từng Segment, không dùng tổng toàn bảng một cách vô thức. Một nhóm doanh thu cao có thể đơn giản có nhiều dòng hàng hơn. Đổi số lượng sang doanh thu là đổi câu hỏi, không phải chỉ đổi cách trình bày.
+
+\section{LAB-APR - Apriori tự cài, closed/maximal và luật}
+Mỗi giao dịch là một tập, vì mua hai lần cùng mặt hàng không làm tăng support nhị phân trong một giỏ. Với 5 giỏ giả định, minsup=0.4 nghĩa là ít nhất 2 giỏ. Apriori tạo ứng viên từ các tập phổ biến bậc trước và loại ứng viên có tập con không phổ biến.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-APR_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+A→B có confidence 0.75 nhưng lift 0.9375: B vốn xuất hiện 80\% nên luật không biểu thị liên hệ dương. Maximal chỉ giữ ABC; closed giữ thêm tập có support khác, nhờ vậy có thể phục hồi support của các tập phổ biến từ closed patterns.
+
+\section{LAB-FP - FP-tree và FP-growth giáo dục có kiểm chứng}
+Cài cây tiền tố với số đếm có trọng số, khai phá cơ sở mẫu có điều kiện rồi đệ quy. Bản này gom nút theo item thay cho chuỗi header-link để dễ đọc; nguyên lý nén đường chung và cây điều kiện vẫn giữ. Thử cả các mức support trước khi đối chiếu mlxtend.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-FP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Khai phá lần lượt các mặt hàng theo support tăng dần. Trong cơ sở mẫu có điều kiện của một mặt hàng, trọng số của đường tiền tố phải là số đếm ở node của chính mặt hàng đang xét, không phải số đếm của node tổ tiên. Nếu dùng nhầm trọng số, các support có thể sai dù cấu trúc cây nhìn hợp lý.
+
+\subsection{Theo dõi cấu trúc cây}
+
+FPNode giữ item, parent, count và dictionary children. Counter cộng trọng số từng transaction có deduplicate. Ordered lọc item không phổ biến và sắp bằng count giảm dần, tie theo tên để tái lập. Chèn node mới phải thêm vào header; node đã có chỉ tăng count. Khi mine, pattern là suffix hợp item đang xét. Với mỗi node header, đi parent tới root tạo prefix, gắn count của node đang xét, không count parent. Conditional base rỗng thì không đệ quy. Found ghi số đếm tuyệt đối để đối chiếu Apriori, khi chuyển thành support phải chia đúng n ban đầu.
+\section{LAB-BASKET - Nghiên cứu giỏ hàng thực: Apriori và FP-growth}
+Bản dữ liệu bakery có TransactionId và danh sách mặt hàng lưu trong cột Transaction. pandas đọc cấu trúc CSV bên ngoài trước, sau đó code mới tách danh sách trong từng ô. Đối chiếu Apriori và FP-growth trên cùng toàn bộ giỏ hàng. Thời gian đo ở đây chỉ minh họa cho một bộ dữ liệu nhỏ, chưa phải một đánh giá hiệu năng có thể khái quát sang mọi quy mô.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-BASKET_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Support thấp có thể tạo lift cao từ vài giỏ. Không xếp hạng duy nhất bằng lift; xem số đếm, độ ổn định theo thời gian và khả năng hành động. Dữ liệu không có lịch sử A/B nên không ước lượng được doanh thu tăng do combo.
+
+\section{LAB-TREE - Entropy, Gini, gain và cây quyết định}
+Ví dụ 4 nhãn {[}0,0,1,1{]} có entropy 1 bit và Gini 0.5. Phép chia thuần khiết giảm entropy đúng 1 bit. Gain ratio chia gain cho entropy của kích thước các nhánh; khi split information bằng 0 thì phép chia không có ý nghĩa.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-TREE_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+scikit-learn DecisionTreeClassifier dùng cây chia nhị phân thuộc họ CART; chọn criterion entropy không biến nó thành C4.5. Code in rule bằng export\_text giải thích mô hình đã fit; không tạo thêm một phương pháp học luật độc lập.
+
+\section{LAB-BAYES - Naive Bayes tự tính và suy luận mạng Bayes}
+Naive Bayes giả định các đặc trưng độc lập có điều kiện theo lớp. Mạng Bayes dưới đây C→X và C→Y biểu diễn chính giả định đó; thêm phụ thuộc X→Y đòi bảng xác suất khác. Dùng làm trơn Laplace để tránh một tần suất 0 triệt tiêu toàn bộ xác suất hậu nghiệm.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-BAYES_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Đây là suy luận chính xác trên DAG 3 biến, không phải học cấu trúc mạng Bayesian từ dữ liệu. Khi biến phụ thuộc mạnh, NB có thể vẫn phân loại hữu ích nhưng xác suất thường cần đánh giá calibration riêng.
+
+\section{LAB-MLP - Lan truyền ngược từ NumPy và kiểm tra đạo hàm}
+Mạng 2-3-1 có hai đầu vào, ba nút ẩn và một đầu ra. Lớp ẩn dùng tanh, đầu ra dùng sigmoid, hàm mất mát là binary cross-entropy. Khi kết hợp sigmoid với BCE trung bình, đạo hàm theo logit đầu ra rút gọn thành (p-y)/n.~Dùng sai phân trung tâm kiểm tra từng tham số ở điểm khởi tạo trước khi học XOR. Bốn điểm XOR là dữ liệu tạo để hiểu cơ chế, không phải một phép kiểm tra tổng quát hóa.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-MLP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Ngưỡng 0.5 chỉ dùng cho minh họa XOR cân bằng. Trên dữ liệu hiếm và chi phí sai khác nhau, chọn ngưỡng trên tập thẩm định. Clip log để tránh log(0) không thay thế việc kiểm soát gradient và tốc độ học.
+
+\subsection{Theo dõi gradient}
+
+Params chứa W1,b1,W2,b2 với shape nhất quán. Forward tạo h=(4,3), p=(4,1). BCE lấy mean nên dz chia 4 đúng một lần; không chia thêm ở từng matrix gradient. Bias gradient sum theo axis=0 và keepdims để giữ (1,h)/(1,1). Khi kiểm tra đạo hàm, lưu old, perturb cộng/trừ, rồi khôi phục để không làm các phép kiểm tra sau lệch điểm. Vòng train tạo list parameters mới theo cùng thứ tự với gradients. Assertion XOR so nhãn trên chính bốn điểm train, vì vậy không là một đánh giá test.
+\section{LAB-CLASS - So sánh các bộ phân loại trên cùng split}
+Wine là bộ dữ liệu đối chiếu tích hợp của scikit-learn, bổ sung để minh họa dữ liệu bảng có nhãn tự nhiên. Tách tập kiểm tra trước; chỉ dùng CV tập huấn luyện để so sánh. Bảng tập kiểm tra là đánh giá mô tả các ứng viên đã định trước; không được dùng nó để lựa chọn siêu tham số rồi tuyên bố độc lập. Người học nên chọn ứng viên theo CV trước khi đọc tập kiểm tra.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-CLASS_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Độ lệch chuẩn giữa các phần chia CV mô tả biến động của các điểm đánh giá, nhưng các phần huấn luyện có giao nhau nên không thể xem chúng như các phép đo độc lập để tự suy một khoảng tin cậy 95\%. Dữ liệu wine nhỏ; chênh lệch vài điểm phần trăm không xác lập ưu thế chung của mô hình trong tài chính hoặc marketing. Bài tập: bỏ bước chuẩn hóa ở kNN/SVM, giữ nguyên phép chia và giải thích thay đổi.
+
+\section{LAB-RULE - Luật phân loại theo mẫu thường xuyên}
+Minh họa associative classification bằng dữ liệu nhị phân nhỏ. Học các điều kiện liên hợp từ tập huấn luyện; xếp luật theo confidence rồi support; dự đoán bằng luật đầu tiên khớp và fallback lớp phổ biến. Đây là bộ phân loại giáo dục theo nguyên lý, không phải triển khai đầy đủ CBA/CMAR/CPAR với mọi bước pruning.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-RULE_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Độ chính xác trên chính sáu dòng huấn luyện không là ước lượng tổng quát hóa. Mô hình này minh họa conflict resolution; với dữ liệu thật cần discretization trong tập huấn luyện, split và đánh giá toàn pipeline.
+
+\section{LAB-SPAM - Case study 1: Phân loại spam không trùng xuyên split}
+Mục tiêu là phân loại tin nhắn mới thành spam hoặc ham trong cùng loại dữ liệu với bản cố định đang dùng. Chuẩn hóa khoảng trắng và chữ hoa/thường để tạo khóa nhận diện trùng; loại các khóa có nhãn mâu thuẫn và chỉ giữ một đại diện mỗi khóa. Sau đó chia train/test có phân tầng theo nhãn. TF-IDF được học trong từng lượt CV trên train; chọn mô hình trước khi đánh giá test cuối. Bảng phân tích lỗi dùng nội dung công khai của bộ dữ liệu, không yêu cầu tải tin nhắn riêng lên dịch vụ khác.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-SPAM_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Macro-F1 và F1 của lớp spam là hai phép tổng hợp khác nhau; f1 trong bảng này dành riêng cho lớp spam. Average precision (AP) tổng hợp đường precision-recall theo công thức của thư viện, không nhất thiết bằng diện tích tính bằng quy tắc hình thang. Dữ liệu thiếu thời điểm và người gửi nên chưa kiểm tra được drift theo thời gian hoặc khả năng dự đoán cho người gửi hoàn toàn mới.
+
+\subsection{Theo dõi từng nhóm lệnh}
+
+\texttt{str.lower} và thay regex chuẩn hóa key để phát hiện tin trùng, không phải toàn bộ tiền xử lý ngôn ngữ. \texttt{groupby(...).nunique} phát hiện một key mang nhiều Category; loại nhóm đó trước khi lấy bản đại diện. \texttt{train\_test\_split} trả index train/test; assertion kiểm tra không key nào ở cả hai phía. Dictionary choices định trước bốn baseline/ứng viên. Trong vòng lặp, vectorizer ở trong pipeline nên cross\_val\_score tạo vocabulary/IDF mới trong từng fold. Bảng CV chọn dòng đứng đầu theo F1 lớp spam; chỉ sau đó mới fit trên toàn train. \texttt{decision\_function} cung cấp score xếp hạng SVM; không gọi nó là xác suất. Các metric test dùng cùng prediction/score đã cố định. DataFrame errors nối nội dung, nhãn thật, nhãn đoán theo vị trí mảng đã kiểm tra; lấy vài lỗi để đọc, không sửa nhãn chỉ vì model đoán khác.
+\section{LAB-EVAL - Ngưỡng, calibration, nested CV và learning curve}
+Chỉ chia tiếp trong tập huấn luyện của spam để minh họa chọn ngưỡng theo chi phí giả định FN=5, FP=1. Không áp lại phép chọn này vào tập kiểm tra để báo thêm một kết quả tối ưu. Calibration và learning curve dùng wine tập huấn luyện; nested CV làm rõ inner loop lựa chọn siêu tham số và outer loop đánh giá toàn bộ quy trình.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-EVAL_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Chi phí 5:1 là giả định để học, cần được xác nhận với người dùng thật. Calibration học mapping trên phần chia tập huấn luyện nội bộ. Brier thấp không đồng nghĩa độ bao phủ tốt ở mọi ngưỡng. Chia theo nhóm kiểm tra theo chủ thể, chia theo thời gian kiểm tra theo tương lai: hai cấu trúc này không thay thế cho nhau.
+
+\section{LAB-REG - Case study 2: Dự báo giá nhà theo thời gian}
+Câu hỏi: dùng các thuộc tính có ở thời điểm bán để dự báo giá giao dịch giai đoạn sau trong cùng khu vực. Giữ giao dịch cuối cùng mỗi id để một căn không đi qua hai tập; đây là thay đổi quần thể sang ``giao dịch cuối mỗi căn''. Chia tập huấn luyện/tập kiểm tra bằng ngày duy nhất để không cùng ngày ở cả hai phía. CV tập huấn luyện dùng TimeSeriesSplit với các khối ngày; chọn điều chuẩn bằng MAE.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-REG_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Giữ Ridge-CV là mô hình được lựa chọn siêu tham số; Forest là ứng viên tham chiếu định trước, không được gọi là tối ưu nhờ tập kiểm tra. Thiếu thời điểm công bố từng thuộc tính và quy trình thu thập độc lập; chưa chứng minh dự báo thị trường Việt Nam hoặc tác động nhân quả của diện tích lên giá.
+
+\subsection{Theo dõi từng nhóm lệnh}
+
+Parse date dùng format chính xác của snapshot. Sort rồi drop\_duplicates keep=last tạo một dòng cho mỗi căn; cần nhớ quần thể đã thay đổi. Cut chọn theo các ngày unique, không theo index từng giao dịch để tránh cùng ngày xuyên split. Feature list được khai báo tường minh và không có price hoặc biến tạo từ price. Trong mỗi fold, các vị trí được suy ra từ tập ngày train/validation và kiểm tra strict ordering. Pipeline học median và scale bên trong fold. GridSearchCV chỉ nhận dữ liệu train và scoring âm MAE vì search tối đa score. Dòng \texttt{-search.best\_score\_} trả lại MAE dương. Forest không cần scale và đã được cố định từ đầu; việc score test tốt hơn Ridge không được dùng để mở tuning bằng test. Residual actual-predicted dương nghĩa model dự đoán thấp hơn thực tế; group\_error giữ postcode như nhóm đánh giá, không lấy trung bình zipcode.
+\section{LAB-POLY - Underfitting, overfitting và regularization}
+Dùng hàm sin có nhiễu được tạo cố định. So sánh bậc 1, 4, 12 với và không Ridge trên cùng holdout. Chuẩn hóa các cột đa thức bên trong pipeline để điều khiển độ lớn và điều kiện số. Đường cong nhiều bậc không mặc nhiên có ý nghĩa kinh tế.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-POLY_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Đọc tập huấn luyện và tập kiểm tra đồng thời để hiểu bias-variance. Không chọn bậc bằng tập kiểm tra trong một nghiên cứu cuối cùng; ví dụ này cố ý hiển thị tập kiểm tra của nhiều bậc để học hiện tượng, không dùng để báo một mô hình ``chiến thắng'' độc lập.
+
+\section{LAB-PCA - PCA từ trị riêng, SVD và thư viện}
+Sau khi trừ trung bình từng cột, ma trận hiệp phương sai là đối xứng và có thể chọn một cơ sở vector riêng trực giao. PCA giữ các hướng có trị riêng lớn nhất; các hướng này tương ứng với những vector kỳ dị phải trong SVD của dữ liệu đã định tâm. Dấu của vector không duy nhất. Vì vậy kiểm tra bằng trị riêng, không gian chiếu hoặc khả năng tái tạo, không yêu cầu từng phần tử của hai vector luôn cùng dấu.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-PCA_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+PCA ở đây mô tả toàn bộ wine nên không có phát biểu đánh giá tập kiểm tra. Khi dùng PCA trước phân loại phải đưa cả scaler/PCA vào pipeline trong CV. Thang đo thay đổi câu hỏi tối ưu: phương sai của USD không thể so trực tiếp với phần trăm.
+
+\section{LAB-KMEANS - k-means từ đầu, vết lặp và so sánh thư viện}
+Gán điểm về tâm gần nhất rồi thay tâm bằng trung bình cụm. Bản giáo dục khởi tạo tâm từ các chỉ số cho trước và giữ tâm cũ nếu cụm rỗng; thư viện có quy tắc xử lý cụm rỗng khác. Đối chiếu trên dữ liệu nhỏ không rỗng để kiểm tra nghiệm và SSE.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-KMEANS_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Tâm cuối là (2/3,2/3) và (26/3,26/3), SSE=32/3. Nhãn 0/1 có thể đổi chỗ. SSE giảm không bảo đảm nghiệm toàn cục; nhiều lần khởi tạo giảm rủi ro nghiệm tối ưu cục bộ. k-means++ chọn tâm theo khoảng cách bình phương, không phải luôn chọn điểm xa nhất.
+
+\section{LAB-MEDOID - PAM swap và phân cụm khách hàng}
+PAM giữ medoid là điểm quan sát thật và tối ưu tổng khoảng cách, khác SSE của k-means. Cài đầy đủ vòng xét mọi swap trên mẫu nhỏ để thấy cơ chế, không dùng nó cho hàng triệu dòng. Phân cụm khách hàng thực dùng log tần suất và tiền mua; đây là phân khúc hành vi khám phá, chưa xác nhận giá trị marketing.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-MEDOID_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+k=3 cố định để minh họa profile, không phải ``3 phân khúc tối ưu'' được xác nhận. Thử seed khác và bootstrap trước quyết định nghiệp vụ. log1p phù hợp frequency/monetary dương; profit âm không đưa vào log1p một cách máy móc.
+
+\section{LAB-DBSCAN - DBSCAN tự cài và density reachability}
+min\_samples đếm cả chính điểm đang xét. Một điểm ban đầu được đánh dấu noise có thể trở thành điểm biên khi được một cụm mở rộng tới. Hai điểm thuộc cùng cụm không nhất thiết cách nhau nhỏ hơn eps; điều quyết định là quan hệ nối qua các điểm lõi. Bản giáo dục dùng ma trận khoảng cách O(n²), phù hợp kiểm tra trên mẫu nhỏ, chưa phải một triển khai tiết kiệm bộ nhớ cho dữ liệu lớn.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-DBSCAN_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Khi tính silhouette sau khi bỏ noise, phải báo cả tỷ lệ bị loại. Một mô hình chỉ giữ những điểm dễ phân cụm có thể đạt silhouette cao nhưng bỏ qua phần lớn dữ liệu. DBSCAN nhạy với eps và mật độ không đồng nhất. OPTICS biểu diễn cấu trúc qua thứ tự reachability, sau đó vẫn cần một quy tắc trích xuất phân hoạch.
+
+\section{LAB-CLUSTER - Phân cấp, GMM/EM, OPTICS và ổn định}
+So sánh các phương pháp trên customerZ, chỉ xem chỉ số đánh giá nội tại cho dữ liệu chưa nhãn. Dendrogram hiển thị một mẫu cố định để giữ khả năng đọc. GMM tối đa log-likelihood dưới giả định hỗn hợp Gaussian; BIC chọn số thành phần dựa trên chính mô hình xác suất đó, không phải chân lý về số phân khúc.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-CLUSTER_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Ward chọn phép gộp có mức tăng SSE nhỏ nhất và gắn với hình học Euclidean; không dùng Ward như một phương pháp chấp nhận mọi khoảng cách tùy ý. ARI ở đây so hai cách phân cụm trên cùng dữ liệu để xét ổn định, không phải accuracy theo nhãn chuẩn. Độ ổn định khi lấy mẫu lại (bootstrap) và khi đổi seed là hai thí nghiệm khác nhau.
+
+\section{LAB-GRID - Lưới, subspace và ràng buộc}
+Minh họa chọn ô dày đặc trên lưới 2D và nối các ô kề cạnh. Đây là density-grid giáo dục, không được gọi là STING hoặc CLIQUE đầy đủ. CLIQUE thật tìm đơn vị dày trong các subspace bằng tính phản đơn điệu theo chiều; STING dùng thống kê phân cấp của ô. Tiếp theo minh họa must-link bằng gộp component rồi gán cụm trong điều kiện không có cannot-link xung đột.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-GRID_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Liệt kê chính xác chỉ khả thi cho ít component vì k\^{}m cách gán. Must-link bắc cầu; cannot-link mâu thuẫn với closure must-link làm bài toán vô nghiệm. Không đơn giản ``sửa nhãn sau k-means'' rồi coi vẫn tối ưu mục tiêu cũ.
+
+\section{LAB-OUTLIER - Ngoại lệ một chiều và nhiều chiều}
+Nov2Temp chỉ có high/low, không có thời điểm quan sát hoặc nhãn xác nhận lỗi; bài học vì vậy chỉ mô tả các điểm khác thường. So sánh IQR, LOF, Isolation Forest, One-Class SVM và DBSCAN sau khi xử lý thang đo thống nhất. contamination là một giả định dùng chọn ngưỡng, không phải tỷ lệ gian lận được dữ liệu xác nhận.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-OUTLIER_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Khi CSV không xác nhận đơn vị nhiệt độ, nhãn đồ thị giữ source units thay vì tự gọi là °C. Nu không đồng nhất chính xác với tỷ lệ điểm được mô hình dự đoán là ngoại lệ. LOF mặc định tìm ngoại lệ trong mẫu; cấu hình novelty=True được dùng theo quy tắc riêng khi chấm điểm mới.
+
+\section{LAB-TIME - Chuỗi thời gian, rolling và dòng dữ liệu}
+Tổng hợp doanh thu theo ngày từ bản dữ liệu cố định bán lẻ. Giữ ngày thiếu như thiếu thay vì ngầm coi bằng 0; ví dụ reindex đầy đủ rồi dùng các hàng có lag quan sát được. Rolling phải shift để đặc trưng ở ngày t không dùng doanh thu ngày t. Minh họa dự báo từng bước dùng doanh thu quá khứ thực đã biết; không phải dự báo nhiều ngày liên tiếp chưa có quan sát.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-TIME_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Nếu dự báo cả tháng từ một thời điểm, lag trong tập kiểm tra không thể dùng target thực của những ngày chưa diễn ra: phải recursive hoặc direct multi-horizon. Dropna tạo quần thể ngày có đủ lịch sử, cần báo rõ, không xem là mọi ngày bán lẻ.
+
+\section{LAB-SEQUENCE - Mẫu tuần tự và motif sinh học nhỏ}
+Mẫu A rồi B khác tập \{A,B\}. Liệt kê subsequence độ dài tới 3 trên bốn chuỗi tạo để học; đếm một lần mỗi chuỗi dù xuất hiện nhiều vị trí. Ví dụ motif DNA chỉ là đếm k-mer trên chuỗi giả định, không suy ra chức năng sinh học hoặc triển khai căn chỉnh toàn bộ hệ gen.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-SEQUENCE_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Brute force subsequences có thể tăng theo 2\^{}L, chỉ dùng cho chuỗi ngắn. PrefixSpan giảm việc sinh ứng viên bằng cơ sở dữ liệu chiếu theo tiền tố; cần xử lý itemset trong một thời điểm và gap constraint nếu bài toán có chúng.
+
+\section{LAB-GRAPH - Đồ thị, không gian, ảnh và gợi ý}
+Đồ thị đồng xuất hiện biểu diễn mặt hàng bằng đỉnh và số giỏ chứa cặp mặt hàng bằng trọng số cạnh. Nó khác đồ thị quan hệ xã hội và không thể hiện ảnh hưởng nhân quả. Bài học tìm cộng đồng trên đồ thị này, rồi bổ sung ví dụ phân cụm vị trí nhà theo khoảng cách trên mặt cầu, tái tạo ảnh digits bằng PCA và gợi ý mặt hàng theo đồng xuất hiện.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-GRAPH_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Weighted degree thiên về mặt hàng phổ biến. Gợi ý đồng xuất hiện chưa được đánh giá theo người dùng/thời gian nên chỉ là minh họa. Haversine dùng latitude/longitude theo radian, khác khoảng cách Euclidean trên độ. Ảnh tái tạo tốt theo MSE chưa đồng nghĩa giữ đúng ngữ nghĩa.
+
+\section{LAB-RESP - Giải thích, fairness, drift và lưu kết quả}
+Permutation importance đo giảm chất lượng khi xáo một cột trên tập đánh giá; các cột tương quan chia sẻ tín hiệu nên importance không phải tác động nhân quả. Fairness minh họa theo nhóm trong dữ liệu giả định; không gán thuộc tính nhạy cảm thật cho bộ dữ liệu đối chiếu wine. Drift được mô tả bằng sự khác phân phối, không đồng nhất với mô hình đã hỏng.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-RESP_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+KS p-value phụ thuộc kích thước mẫu và giả định; giá trị nhỏ không cho biết tác động nghiệp vụ lớn. Kiểm tra nhiều cột cần quan tâm kiểm định nhiều giả thuyết. Không lưu mô hình nhận dữ liệu riêng hoặc triển khai tự động chỉ từ kết quả notebook học tập. Có thể nén thư mục outputs và dùng google.colab.files.download để tải về.
+
+\section{LAB-ADVANCED - Iceberg cube, Eclat, EM, fuzzy và semi-supervised}
+Các ví dụ nhỏ giúp đối chiếu phương trình với phép tính: đếm iceberg cube bằng đệ quy kiểu BUC có cả nhánh ALL; Eclat dựa trên giao tập mã giao dịch; một bước EM một chiều; fuzzy c-means; và self-training. Đây là các triển khai giáo dục theo phạm vi đã nêu, chưa bao gồm mọi tối ưu của thuật toán nghiên cứu gốc. Một phần nhãn wine được ẩn đi để mô phỏng học bán giám sát; đây không phải dữ liệu kinh doanh thật chưa được gán nhãn.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-ADVANCED_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Membership của fuzzy c-means là mức thuộc theo hàm mục tiêu fuzzy, không mặc định là xác suất hậu nghiệm của GMM. Self-training có thể củng cố nhãn giả sai; đặt ngưỡng độ tin cậy cao không bảo đảm mọi nhãn giả đều đúng. Các ví dụ dùng cùng holdout để học cơ chế không tạo ra nhiều đánh giá độc lập và không được tiếp tục lựa chọn tham số bằng chính các kết quả đó.
+
+\section{LAB-COPULA - Copula, entropy, KL và phụ thuộc đuôi}
+Đây là phần có trong slide phân tích dữ liệu nên không được bỏ qua. Copula tách phân phối biên khỏi cấu trúc phụ thuộc. Mô phỏng Gaussian copula bằng biến chuẩn tương quan rồi biến đổi CDF; minh họa Clayton và Gumbel bằng CDF tại một điểm và hệ số phụ thuộc đuôi. Ví dụ là mô phỏng xác suất, không dùng để đưa khuyến nghị tài chính.
+
+\begingroup\codefont\parindent=0pt\parskip=0pt\ttfamily\input{code/LAB-COPULA_print.tex}\endgroup
+\subsection*{Đọc kết quả và giới hạn}
+Gaussian copula với \textbar rho\textbar\textless1 có hệ số phụ thuộc đuôi tiệm cận bằng 0, nhưng vẫn có thể đồng biến và cùng vượt các ngưỡng lớn hữu hạn. Công thức Spearman 1-6Σd²/{[}n(n²-1){]} dùng trực tiếp khi không có hạng trùng; có hạng trùng cần tính tương quan của các hạng theo đúng quy tắc. KL không đối xứng và không phải một khoảng cách metric; nếu có phần tử P\textgreater0 trong khi Q=0 thì KL vô hạn.
+

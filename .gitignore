@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+tmp/
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.lof
+latex/*.lot
+latex/*.fls
+latex/*.fdb_latexmk
+latex/main.pdf
+validation/failed_*.ipynb
+validation/executed_zip.ipynb
+validation/rendered/
+validation/contact_sheets/

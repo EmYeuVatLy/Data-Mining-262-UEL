@@ -1,0 +1,29 @@
+\noindent\hbox to \linewidth{\strut from\ scipy.spatial.distance\ import\ cdist\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ pam\_small(X,k,max\_iter=100):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ D=cdist(X,X);medoids=list(range(k));cost=D[:,medoids].min(axis=1).sum();trace=[cost]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ step\ in\ range(max\_iter):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ best=(cost,medoids)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ pos\ in\ range(k):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ for\ candidate\ in\ range(len(X)):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ candidate\ in\ medoids:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ proposal=medoids.copy();proposal[pos]=candidate\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ value=D[:,proposal].min(axis=1).sum()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ value<best[0]-1e-10:best=(value,proposal)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ best[0]>=cost-1e-10:break\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ cost,medoids=best;trace.append(cost)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ np.array(medoids),D[:,medoids].argmin(axis=1),trace\hfil}\par
+\noindent\hbox to \linewidth{\strut mi,ml,mt=pam\_small(tiny,2);assert\ np.all(np.diff(mt)<0)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Medoids',tiny[mi],'distance\ objective',mt)\hfil}\par
+\noindent\hbox to \linewidth{\strut customers=work.groupby('Customer\ ID').agg(frequency=('Order\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ID','nunique'),monetary=('Sales','sum'),profit=('Profit','sum'))\hfil}\par
+\noindent\hbox to \linewidth{\strut customerZ=StandardScaler().fit\_transform(np.log1p(customers[['frequency','monetary']]))\hfil}\par
+\noindent\hbox to \linewidth{\strut quality=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ k\ in\ [2,3,4,5,6]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ clustering=KMeans(k,n\_init=10,random\_state=SEED).fit(customerZ)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ quality.append([k,clustering.inertia\_,silhouette\_score(customerZ,clustering.labels\_)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ,davies\_bouldin\_score(customerZ,clustering.labels\_)])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(quality,columns=['k','SSE','silhouette','DB']),'customer\_k')\hfil}\par
+\noindent\hbox to \linewidth{\strut customer\_labels=KMeans(3,n\_init=10,random\_state=SEED).fit\_predict(customerZ)\hfil}\par
+\noindent\hbox to \linewidth{\strut table(customers.assign(cluster=customer\_labels).groupby('cluster').agg(n=('frequency','s\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ize'),frequency=('frequency','mean'),monetary=('monetary','mean'),profit=('pr\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ofit','mean')).reset\_index(),'customer\_profiles')\hfil}\par

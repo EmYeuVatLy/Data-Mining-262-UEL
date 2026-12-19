@@ -1,0 +1,26 @@
+\chapter{Thực hành có trách nhiệm và báo cáo dự án}\label{thux1ef1c-huxe0nh-cuxf3-truxe1ch-nhiux1ec7m-vuxe0-buxe1o-cuxe1o-dux1ef1-uxe1n}
+
+\section{Giải thích mô hình và suy luận}\label{giux1ea3i-thuxedch-muxf4-huxecnh-vuxe0-suy-luux1eadn}
+
+Permutation importance xáo một đặc trưng rồi đo giảm điểm đánh giá trên dữ liệu đánh giá; đặc trưng tương quan có thể thay nhau nên importance thấp không chứng minh biến vô ích hoặc không có tác động. Partial dependence giả định các combination đặc trưng tạo ra có ý nghĩa; khi đặc trưng phụ thuộc mạnh có thể đánh giá điểm không có trong phân phối. Local explanations giải thích prediction theo phương pháp, không biến model thành cơ chế nhân quả.
+
+Nếu muốn biết quảng cáo làm tăng mua, cần thiết kế nhân quả như randomization hoặc các giả định nhận diện được bảo vệ. Association và predictive importance chỉ cho liên hệ. Một mô hình dự đoán rủi ro tốt có thể khai thác proxy nhạy cảm; bỏ cột nhạy cảm không tự loại mọi phân biệt. Cần xét tác động quyết định chứ không chỉ error trung bình.
+
+\section{Fairness, quyền riêng tư và drift}\label{fairness-quyux1ec1n-riuxeang-tux1b0-vuxe0-drift}
+
+Demographic parity so selection rate, equalized odds so TPR/FPR giữa nhóm, calibration so ý nghĩa xác suất. Các tiêu chí có thể xung đột khi tỷ lệ nền khác nhau; không có một độ đo duy nhất thay quyết định chính sách. LAB-RESP dùng ví dụ tạo tám điểm để tính rõ từng mẫu số. Không gán nhóm nhạy cảm giả lên wine rồi viết như kết quả công bằng xã hội thật.
+
+Ẩn tên không chắc đã ẩn danh: tổ hợp địa lý, tuổi và thời gian có thể tái nhận diện. Chỉ xuất phần dữ liệu cần cho học, không đăng khóa API hoặc thông tin riêng. Ghi nguồn và giấy phép; dữ liệu trong repository công khai không tự có thông tin nguồn gốc hoàn hảo. Các tệp PDF sách/slide gốc không thuộc gói phát hành GitHub của tài liệu tự biên soạn.
+
+Data drift là thay phân phối đặc trưng, label shift thay phân phối nhãn, concept drift thay quan hệ y\textbar X; các dạng có thể đồng thời và khó phân biệt khi nhãn đến muộn. KS statistic so hai phân phối một chiều; p-value nhạy kích thước mẫu, nhiều phép thử cần kiểm soát. Drift đặc trưng không đồng nhất lỗi model tăng; performance monitoring cần nhãn đúng và theo thời gian. Trigger retraining phải đi cùng đánh giá và khả năng rollback, không tập huấn luyện tự động chỉ vì một p-value nhỏ.
+
+\section{Báo cáo dự án có thể kiểm tra}\label{buxe1o-cuxe1o-dux1ef1-uxe1n-cuxf3-thux1ec3-kiux1ec3m-tra}
+
+Báo cáo nên mở bằng câu hỏi, phạm vi và kết quả có điều kiện; sau đó dữ liệu, nhãn, split, pipeline, mô hình đối chứng, độ đo, kết quả, phân tích lỗi, giới hạn và bước kiểm chứng tiếp. Lưu commit, seed, phiên bản và data manifest. Một bảng kết quả phải nói n tập huấn luyện/tập kiểm tra, đơn vị độ đo, cách chọn model và dữ liệu nào bị loại. Không đưa độ chính xác nhiều chữ số như độ chắc chắn khoa học nếu mẫu nhỏ.
+
+Khi làm nhóm, phân công theo artifact và dùng chung hợp đồng dữ liệu/nhãn/split; tránh mỗi thành viên đổi seed để tìm số đẹp rồi gộp bảng. Code review kiểm tra rò rỉ thông tin và logic quan trọng trước tối ưu style. README phải đủ để người khác Run all và build PDF mà không dựa lời nhắc trong chat. Bằng chứng thực thi không thay kiểm tra nội dung: một notebook chạy không exception vẫn có thể tính sai độ đo hoặc chọn sai quần thể.
+
+\section{Bài tập dự án và hướng dẫn chấm}\label{buxe0i-tux1eadp-dux1ef1-uxe1n-vuxe0-hux1b0ux1edbng-dux1eabn-chux1ea5m}
+
+Chọn một bài toán từ dữ liệu sẵn có; dành 2 điểm cho câu hỏi/đơn vị/thời điểm; 2 cho kiểm toán và pipeline; 2 cho mô hình đối chứng/split/lựa chọn siêu tham số; 2 cho độ đo/phân tích lỗi; 2 cho giải thích, giới hạn và tái lập. Không cộng điểm chỉ vì dùng thuật toán phức tạp. Lời giải không là một điểm đánh giá cố định: đáp án tốt phải bảo vệ được mỗi quyết định và cho người khác chạy lại; nếu dữ liệu không đủ trả lời câu hỏi, kết luận giới hạn có thể là kết quả đúng.
+

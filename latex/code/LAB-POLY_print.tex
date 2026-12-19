@@ -1,0 +1,16 @@
+\noindent\hbox to \linewidth{\strut prng=np.random.default\_rng(SEED);xx=np.linspace(-2,2,60)[:,None]\hfil}\par
+\noindent\hbox to \linewidth{\strut yy=np.sin(2*xx[:,0])+prng.normal(0,.18,len(xx))\hfil}\par
+\noindent\hbox to \linewidth{\strut pa,pb=train\_test\_split(np.arange(len(xx)),test\_size=.3,random\_state=SEED)\hfil}\par
+\noindent\hbox to \linewidth{\strut polyrows=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ degree,alpha\ in\ [(1,0),(4,0),(12,0),(12,10)]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pm=make\_pipeline(PolynomialFeatures(degree,include\_bias=False),StandardScaler(),Ridg\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ e(alpha=alpha))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ pm.fit(xx[pa],yy[pa]);polyrows.append([degree,alpha,\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ mean\_squared\_error(yy[pa],pm.predict(xx[pa])),mean\_squared\_error(yy[pb],pm.predict\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ (xx[pb]))])\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame(polyrows,columns=['degree','alpha','train\_MSE','test\_MSE']),'polynomi\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ al\_errors')\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ cls\ in\ [Lasso,ElasticNet]:\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ model=make\_pipeline(StandardScaler(),cls(alpha=100,max\_iter=5000))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ model.fit(Xh.loc[train\_h],yh.loc[train\_h]);print(cls.\_\_name\_\_,'nonzero',np.count\_non\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ zero(model[-1].coef\_))\hfil}\par

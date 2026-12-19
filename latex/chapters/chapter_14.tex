@@ -1,0 +1,30 @@
+\chapter{Phát hiện ngoại lệ}\label{phuxe1t-hiux1ec7n-ngoux1ea1i-lux1ec7}
+
+\section{Loại ngoại lệ và nguồn bằng chứng}\label{loux1ea1i-ngoux1ea1i-lux1ec7-vuxe0-nguux1ed3n-bux1eb1ng-chux1ee9ng}
+
+Global điểm ngoại lệ khác phần lớn toàn bộ tập; contextual điểm ngoại lệ chỉ khác trong bối cảnh, ví dụ doanh thu mùa thấp điểm so với cùng mùa; collective điểm ngoại lệ là tập/chuỗi bất thường dù từng điểm không khác. Nhiễu là sai số hoặc biến thiên không quan tâm theo mục tiêu, nhưng không phải mọi nhiễu luôn vô nghĩa và mọi điểm ngoại lệ luôn chính xác. Cần tra nguồn trước quyết định sửa, giữ, cảnh báo hoặc điều tra \citep[ch.~12]{han}.
+
+Supervised anomaly detection cần nhãn và có thể là classification hiếm. Unsupervised giả đa số có cấu trúc bình thường, không cần nhãn nhưng không tự có độ chuẩn xác. Novelty detection học normal tập huấn luyện sạch hơn và chấm điểm mới; điểm ngoại lệ detection trong mẫu tìm những điểm khác phần còn lại. Quy tắc dùng LOF với novelty=True khác fit\_predict mặc định; không sử dụng điểm đánh giá trên tập huấn luyện như hoàn toàn tương đương điểm mới.
+
+\section{Phương pháp thống kê và proximity}\label{phux1b0ux1a1ng-phuxe1p-thux1ed1ng-kuxea-vuxe0-proximity}
+
+Z-score và IQR dễ diễn giải một chiều nhưng có thể bỏ điểm ngoại lệ nhiều chiều: điểm (5,5) có thể từng cột hợp lệ nhưng sai tương quan của dữ liệu gần y=x hoặc y=-x. Mahalanobis đo khoảng cách theo hiệp phương sai, nhạy ước lượng và giả định ellipsoid. Gaussian density-based điểm đánh giá cần kiểm tra mô hình; đuôi nặng tạo nhiều cảnh báo dù không lỗi.
+
+kNN distance lấy khoảng cách tới láng giềng thứ k hoặc trung bình k láng giềng. LOF so local reachability mật độ của điểm với láng giềng; reachability distance dùng max(k-distance của láng giềng, khoảng cách hiện tại) để ổn định. LOF\textgreater1 biểu thị mật độ địa phương thấp hơn, nhưng ngưỡng và k quyết định sensitivity. Các vùng mật độ khác nhau làm global distance ngưỡng không phù hợp.
+
+\section{Isolation Forest và One-Class SVM}\label{isolation-forest-vuxe0-one-class-svm}
+
+Isolation Forest chia ngẫu nhiên đặc trưng và split value; điểm dễ cô lập có path ngắn. Điểm đánh giá chuẩn hóa theo chiều dài đường đi kỳ vọng trong cây ngẫu nhiên, không đo xác suất gian lận. Subsample giúp giảm chi phí và hiệu ứng masking. \texttt{contamination} chọn ngưỡng theo giả định; đặt 5\% rồi thấy xấp xỉ 5\% flagged không là phát hiện một tỷ lệ thật bằng dữ liệu.
+
+One-Class SVM tìm miền bao phủ dữ liệu theo kernel, nu liên quan giới hạn tỷ lệ tập huấn luyện errors và support vectors theo điều kiện tối ưu, không đồng nhất chính xác với mọi tỷ lệ điểm ngoại lệ dự đoán. Thang đo/gamma quyết định hình dạng miền. Trong chiều cao, random projection hoặc subspace điểm ngoại lệ mining có thể hữu ích, nhưng tạo thêm cơ hội chọn mẫu tình cờ; cần giải thích được đặc trưng nào tạo bất thường.
+
+\section{Đánh giá khi thiếu nhãn}\label{ux111uxe1nh-giuxe1-khi-thiux1ebfu-nhuxe3n}
+
+LAB-OUTLIER báo số điểm flagged và Jaccard giao/hợp các tập cảnh báo. Đồng ý giữa phương pháp không chứng minh đúng vì chúng có thể cùng thiên lệch. Không có nhãn chuẩn đối chiếu thì không báo độ chính xác phân loại/F1. Có thể review một mẫu theo quy trình, đánh giá known injected anomalies có nhãn rõ là synthetic, kiểm tra ổn định ngưỡng và chi phí review. Các điểm bị gắn nhãn không được tự động xóa hoặc quy kết hành vi.
+
+Tệp Nov2Temp có hai cột high/low nhưng thiếu timestamp và metadata đơn vị, nên không dựng câu chuyện dự báo nhiệt độ theo mùa hoặc tự gọi °C. Bản dữ liệu cố định 120 dòng chỉ dùng học cách chấm bất thường. Đối với dữ liệu bán lẻ, một đơn lớn có thể khách doanh nghiệp hợp lệ; kết luận cần chứng từ và bối cảnh nghiệp vụ.
+
+\section{Bài tập có lời giải}\label{buxe0i-tux1eadp-cuxf3-lux1eddi-giux1ea3i-3}
+
+Bài tính: Q1=10,Q3=20 thì hàng rào {[}-5,35{]}; 36 được gắn cờ, không chứng minh sai. Bài lỗi: thay nu=.05 rồi báo mô hình phát hiện chính xác 5\% gian lận là sai cả về độ đo lẫn ý nghĩa nhãn. Vận dụng: so stability khi contamination=.02,.05,.1, xem các quan sát nào luôn được xếp cao và các đặc trưng giải thích, không đổi nhiều ngưỡng đến khi tạo kết luận mong muốn.
+

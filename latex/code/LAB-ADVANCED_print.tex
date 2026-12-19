@@ -1,0 +1,54 @@
+\noindent\hbox to \linewidth{\strut \#\ Iceberg:\ duyệt\ các\ lựa\ chọn\ ALL/giá\ trị\ của\ từng\ chiều.\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ iceberg\_small(frame,dims,min\_count):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ result=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ def\ visit(part,level,key):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ len(part)<min\_count:return\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ if\ level==len(dims):result[tuple(key)]=len(part);return\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ visit(part,level+1,key+['ALL'])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ value,sub\ in\ part.groupby(dims[level],dropna=False):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ visit(sub,level+1,key+[str(value)])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ visit(frame,0,[]);return\ result\hfil}\par
+\noindent\hbox to \linewidth{\strut cube\_toy=pd.DataFrame(\{'region':['N','N','S'],'product':['A','A','B']\})\hfil}\par
+\noindent\hbox to \linewidth{\strut ice=iceberg\_small(cube\_toy,['region','product'],2)\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ ice==\{('ALL','ALL'):3,('ALL','A'):2,('N','ALL'):2,('N','A'):2\}\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Iceberg',ice)\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ eclat\_small(transactions,minimum):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ vertical=\{i:\{j\ for\ j,t\ in\ enumerate(transactions)\ if\ i\ in\ t\}\ for\ i\ in\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ sorted(set().union(*transactions))\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ found=\{\}\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ def\ dfs(prefix,extensions):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ pos,(item,tids)\ in\ enumerate(extensions):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ if\ len(tids)<minimum:continue\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ pattern=prefix|\{item\};found[frozenset(pattern)]=len(tids)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ \ \ \ \ dfs(pattern,[(q,tids\&qt)\ for\ q,qt\ in\ extensions[pos+1:]\ if\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ len(tids\&qt)>=minimum])\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ dfs(set(),list(vertical.items()));return\ found\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ eclat\_small(toy,2)==freq\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ EM\ cho\ GMM\ 1D:\ responsibility\ ->\ N\_k\ ->\ mean/variance/weight.\hfil}\par
+\noindent\hbox to \linewidth{\strut emx=np.array([-2.,-1.,1.,2.]);mu=np.array([-1.,1.]);var=np.ones(2);weight=np.array([.5,.\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ 5])\hfil}\par
+\noindent\hbox to \linewidth{\strut likelihood=weight[None,:]*np.exp(-.5*(emx[:,None]-mu)**2/var)/np.sqrt(2*np.pi*var)\hfil}\par
+\noindent\hbox to \linewidth{\strut responsibility=likelihood/likelihood.sum(axis=1,keepdims=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut Nk=responsibility.sum(axis=0);newmu=(responsibility*emx[:,None]).sum(axis=0)/Nk\hfil}\par
+\noindent\hbox to \linewidth{\strut newvar=(responsibility*(emx[:,None]-newmu)**2).sum(axis=0)/Nk\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(responsibility.sum(axis=1),1)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('EM\ updated',newmu,newvar,Nk/len(emx))\hfil}\par
+\noindent\hbox to \linewidth{\strut \#\ Fuzzy\ c-means\ m=2;\ xử\ lý\ điểm\ trùng\ tâm\ bằng\ quy\ tắc\ tường\ minh.\hfil}\par
+\noindent\hbox to \linewidth{\strut cent=initial.copy();fuzzy\_loss=[]\hfil}\par
+\noindent\hbox to \linewidth{\strut for\ iteration\ in\ range(30):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ distances=np.maximum(cdist(tiny,cent),1e-12)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ inv=distances**(-2);membership=inv/inv.sum(axis=1,keepdims=True)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ weights=membership**2\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ cent=(weights.T@tiny)/weights.sum(axis=0)[:,None]\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ fuzzy\_loss.append(np.sum(weights*cdist(tiny,cent)**2))\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ np.allclose(membership.sum(axis=1),1)\ and\ np.all(np.diff(fuzzy\_loss)<=1e-7)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Fuzzy\ centers',cent)\hfil}\par
+\noindent\hbox to \linewidth{\strut from\ sklearn.semi\_supervised\ import\ SelfTrainingClassifier\hfil}\par
+\noindent\hbox to \linewidth{\strut semi\_y=yw.iloc[iw].to\_numpy().copy();keep=np.random.default\_rng(SEED).random(len(semi\_y)\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ )<.35\hfil}\par
+\noindent\hbox to \linewidth{\strut semi\_y[\textasciitilde{}keep]=-1\hfil}\par
+\noindent\hbox to \linewidth{\strut semi=SelfTrainingClassifier(make\_pipeline(StandardScaler(),LogisticRegression(max\_iter=2\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ 000)),threshold=.9,max\_iter=10)\hfil}\par
+\noindent\hbox to \linewidth{\strut semi.fit(Xw.iloc[iw],semi\_y)\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Self-training\ illustrative\ wine\ holdout\ macro\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ F1',f1\_score(yw.iloc[jw],semi.predict(Xw.iloc[jw]),average='macro'))\hfil}\par

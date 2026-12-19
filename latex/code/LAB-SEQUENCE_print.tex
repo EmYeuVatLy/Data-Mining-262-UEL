@@ -1,0 +1,15 @@
+\noindent\hbox to \linewidth{\strut seqs=[list('ABAC'),list('ABC'),list('BAC'),list('AC')]\hfil}\par
+\noindent\hbox to \linewidth{\strut def\ subsequences(sequence,max\_length=3):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ patterns=set()\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ for\ k\ in\ range(1,min(max\_length,len(sequence))+1):\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ \ \ \ \ for\ idx\ in\ combinations(range(len(sequence)),k):patterns.add(tuple(sequence[i]\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ for\ i\ in\ idx))\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ return\ patterns\hfil}\par
+\noindent\hbox to \linewidth{\strut seqcount=Counter(p\ for\ s\ in\ seqs\ for\ p\ in\ subsequences(s))\hfil}\par
+\noindent\hbox to \linewidth{\strut table(pd.DataFrame([\{'pattern':'\ ->\ '.join(k),'sequence\_count':v,'support':v/len(seqs)\}\ \hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ for\ k,v\ in\ seqcount.items()\ if\ v>=2]).sort\_values(['sequence\_count','pattern'\hfil}\par
+\noindent\hbox to \linewidth{\strut \ \ \ \ [cont]\ ],ascending=[False,True]),'sequential\_patterns')\hfil}\par
+\noindent\hbox to \linewidth{\strut assert\ seqcount[('A','B')]==2\ and\ seqcount[('B','A')]==2\hfil}\par
+\noindent\hbox to \linewidth{\strut dna='ACGTACGTACGTTTACG';k=3\hfil}\par
+\noindent\hbox to \linewidth{\strut kmers=Counter(dna[i:i+k]\ for\ i\ in\ range(len(dna)-k+1))\hfil}\par
+\noindent\hbox to \linewidth{\strut print('Synthetic\ DNA\ k-mers',kmers.most\_common(4))\hfil}\par
