@@ -1,0 +1,28 @@
+[
+  {
+    "source": "exam_reference",
+    "stem": "So_tay_tra_cuu_thi_BMA4002",
+    "words": 7519,
+    "title": "SỔ TAY TRA CỨU KHI THI",
+    "pages": 14,
+    "main_sections": 19,
+    "algorithm_subsections": 0,
+    "latex_problems": [],
+    "outside_safe_page": [],
+    "near_blank_pages": [],
+    "rendered_pages": 14
+  },
+  {
+    "source": "algorithm_summary",
+    "stem": "Tong_ket_thuat_toan_BMA4002",
+    "words": 9221,
+    "title": "TỔNG KẾT THUẬT TOÁN KHAI PHÁ DỮ LIỆU",
+    "pages": 14,
+    "main_sections": 7,
+    "algorithm_subsections": 46,
+    "latex_problems": [],
+    "outside_safe_page": [],
+    "near_blank_pages": [],
+    "rendered_pages": 14
+  }
+]

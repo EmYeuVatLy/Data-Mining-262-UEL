@@ -14,6 +14,21 @@ Tài liệu học tập tiếng Việt tự biên soạn, đối chiếu đề c
 - [Mã nguồn LaTeX](latex/main.tex) và [cách build](latex/README.md).
 - [Hướng dẫn Colab](colab/README.md), [hướng dẫn dữ liệu](data/README_DATA.md), [báo cáo kiểm tra](validation/README.md).
 
+## Hai bản tóm tắt: PDF và nguồn LaTeX
+
+|Tài liệu|Nội dung|PDF|Nguồn LaTeX|
+|---|---|---|---|
+|Sổ tay tra cứu khi thi — 14 trang|19 chủ đề: công thức, điều kiện, bước giải và lỗi dễ nhầm|[Xem](pdf/So_tay_tra_cuu_thi_BMA4002.pdf) · [Tải PDF](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/pdf/So_tay_tra_cuu_thi_BMA4002.pdf)|[main.tex](short_guides/exam_reference/main.tex) · [Tải .tex](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/short_guides/exam_reference/main.tex)|
+|Tổng kết thuật toán — 14 trang|46 mục chuyên đề: nguyên lý, tham số, ứng dụng và giới hạn|[Xem](pdf/Tong_ket_thuat_toan_BMA4002.pdf) · [Tải PDF](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/pdf/Tong_ket_thuat_toan_BMA4002.pdf)|[main.tex](short_guides/algorithm_summary/main.tex) · [Tải .tex](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/short_guides/algorithm_summary/main.tex)|
+
+[**Tải trọn bộ hai bản: PDF + LaTeX + README (.zip)**](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/downloads/Bo_tom_tat_BMA4002.zip)
+
+- [Hướng dẫn biên dịch LaTeX](short_guides/README.md). Mỗi `main.tex` tự chứa; dùng XeLaTeX, không cần ảnh ngoài.
+- [Ma trận đối chiếu nội dung](short_guides/coverage_short_guides.csv) và [hồ sơ kiểm tra](short_guides/validation/REVIEW.md).
+- [**Mở notebook tổng hợp trên Google Colab**](https://colab.research.google.com/github/EmYeuVatLy/Data-Mining-262-UEL/blob/main/colab/Data_Mining_Master_Colab.ipynb): 33 bài thực hành, 100 cell, có sẵn output và 10 biểu đồ. Runtime CPU → Run all; dữ liệu công khai được tải theo commit cố định.
+
+Hai bản ngắn bổ sung cho giáo trình đầy đủ và notebook, không thay thế các lời giải dài hoặc triển khai thuật toán. Với link tải trực tiếp, nếu trình duyệt mở bản xem trước, dùng nút tải xuống của trình xem để lưu tệp.
+
 ## Học theo trình tự
 
 1. Đọc KDD, đơn vị quan sát, xác suất, thống kê, khoảng cách và Python.

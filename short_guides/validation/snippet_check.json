@@ -1,0 +1,12 @@
+{
+  "pipeline_snippet": "pass",
+  "samples_train": 8,
+  "samples_test": 2,
+  "checks": [
+    "numeric missing imputed from train",
+    "unseen category accepted",
+    "prediction shape correct"
+  ],
+  "new_experiments": false,
+  "math_examples": "Same counts/formulas as full package audit; no new empirical results claimed."
+}

@@ -1,0 +1,36 @@
+﻿topic,source,exam_section,algorithm_section,coverage
+KDD; các loại dữ liệu; chức năng; hệ thống; ứng dụng; thách thức,S01:1-44; S03:1-36; S08:38-75,2,2.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Thống kê mô tả; thang đo; trực quan,S04:3-13; S08:76-101,3,7.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Pearson; Spearman; khoảng cách; Jaccard; Gower,S04:14-17; S08:102-119,3,7.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Copula Gaussian; Clayton; Gumbel; phụ thuộc đuôi,S04:18-23,4,7.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Entropy; cross-entropy; KL; thị phần,S04:24-32,4,7.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Làm sạch; missing; IQR; z-score; trùng; tích hợp,S05:3-19; S08:120-135,5,2.2,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Feature selection; PCA; SVD; rời rạc hóa; sampling; wavelet,S05:20-30; S08:136-161,6,2.4-2.5,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Warehouse; star/snowflake; ETL; ROLAP/MOLAP; measures,S02:5-6; S05:31-46; S08:162-202,7,2.6,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+AOI; hierarchy; characterization; discrimination,S02:6; S08:203-223,7,2.6,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Cube lattice; full/iceberg; BUC; MultiWay; Star-Cubing,S08:224-277,7,2.7,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Apriori; support; confidence; lift; leverage; conviction,S02:6; S08:280-315,8,3.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+FP-growth; FP-tree; conditional base; Eclat,S08:285-300,8,3.2-3.3,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Closed; maximal; multilevel; multidimensional; constraint patterns,S08:316-361,8,3.3,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Cây; entropy; Gini; gain; pruning; ID3/C4.5/CART,S06:12-28; S08:367-386,9,4.1,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Bayes; Gaussian; Multinomial; Bernoulli; smoothing,S06:29-37; S08:387-391,10,4.2,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Rule covering; associative classification; CBA/CMAR/CPAR,S06:38-45; S08:392-400;452-458,9,3.4;4.4,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Bayesian belief networks; factorization; inference,S06:60-66; S08:430-434,10,4.3,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Backpropagation; MLP; activation; gradient check,S06:67-71; S08:435-444,11,4.8,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+SVM; margin; kernel; C; gamma,S06:72-76; S08:445-451,11,4.7,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+kNN; lazy learning; distances,S06:77-80; S08:459-462,11,4.5,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Bagging; forest; boosting; SGD; logistic,S06:55-59; S08:414-421,11,4.6;4.9-4.10,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Semi-supervised; active; transfer,S08:463-479,11,7.2,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Hồi quy tuyến tính/bội/phi tuyến; regularization; bias-variance,S02:7; repository:07 Regression,13,4.11,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+CV; tuning; nested; metric; calibration; thresholds,S06:46-54; S08:401-413,12,4.12,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Phân hoạch; k-means; kmedoids/PAM; CLARA/CLARANS,S07:3-10; S08:480-493,14,5.1-5.2,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Phân cấp; linkage; BIRCH; CHAMELEON,S07:11-13; S08:494-507,14,5.3-5.4,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+DBSCAN; OPTICS; density reachability,S07:14-16; S08:508-515,15,5.5-5.6,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Grid; STING; CLIQUE; đánh giá clustering,S07:17-20; S08:516-531,15,5.7;5.10,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+GMM; EM; fuzzy; high-dimensional; subspace,S07:21-24; S08:534-558,15,5.8-5.9,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Graph clustering; constraints; must/cannot link; obstacles,S07:25-27; S08:559-577,15,5.10,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Global/contextual/collective outlier; statistical; proximity; subspace,S07:28-30; S08:580-620,16,6.1-6.4,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Time series; stream; sequential patterns,S02:7; S07:31; S08:622-629,17,6.5-6.6,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Text; web; graph; network; multimedia; bio; recommendation,S02:7-8; S07:32-38; S08:622-654,17,6.7-6.9,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Fairness; privacy; drift; explanation; reproducibility,S01:34-44; S08:655-665,17,7.3,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
+Python; NumPy; pandas; Matplotlib; Seaborn; SciPy; APIs,repository:01-10,18,Mục 2-6 theo API/LAB,Định nghĩa/nguyên lý và điều kiện đã tóm tắt; xem bản đầy đủ để có triển khai/chi tiết
