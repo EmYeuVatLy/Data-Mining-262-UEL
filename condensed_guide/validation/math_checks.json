@@ -1,0 +1,390 @@
+[
+  {
+    "name": "conditional Bayes 1 percent",
+    "actual": 0.15384615384615383,
+    "expected": 0.153846153846,
+    "passed": true
+  },
+  {
+    "name": "Bayes new prior",
+    "actual": 0.6666666666666666,
+    "expected": 0.6666666666666666,
+    "passed": true
+  },
+  {
+    "name": "sample variance",
+    "actual": 9.666666666666666,
+    "expected": 9.666666666666666,
+    "passed": true
+  },
+  {
+    "name": "mean imputation observed variance",
+    "actual": 66.66666666666667,
+    "expected": 66.66666666666667,
+    "passed": true
+  },
+  {
+    "name": "mean imputation new variance",
+    "actual": 50.0,
+    "expected": 50,
+    "passed": true
+  },
+  {
+    "name": "MinMax outside train bounds",
+    "actual": 1.5,
+    "expected": 1.5,
+    "passed": true
+  },
+  {
+    "name": "group weighted average",
+    "actual": 400.0,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "name": "Gower",
+    "actual": 0.75,
+    "expected": 0.75,
+    "passed": true
+  },
+  {
+    "name": "binary matching",
+    "actual": 0.5,
+    "expected": 0.5,
+    "passed": true
+  },
+  {
+    "name": "Jaccard",
+    "actual": 0.3333333333333333,
+    "expected": 0.3333333333333333,
+    "passed": true
+  },
+  {
+    "name": "entropy P",
+    "actual": 1.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "name": "cross entropy",
+    "actual": 1.736965594166206,
+    "expected": 1.736965594,
+    "passed": true
+  },
+  {
+    "name": "Clayton theta 2",
+    "actual": 0.7071067811865476,
+    "expected": 0.707106781187,
+    "passed": true
+  },
+  {
+    "name": "Gumbel theta 2",
+    "actual": 0.5857864376269049,
+    "expected": 0.585786437627,
+    "passed": true
+  },
+  {
+    "name": "GD first weights",
+    "actual": [
+      0.4000000000000001,
+      0.9333333333333335
+    ],
+    "expected": [
+      0.4,
+      0.9333333333333333
+    ],
+    "passed": true
+  },
+  {
+    "name": "GD new loss",
+    "actual": 1.881481481481481,
+    "expected": 1.88148148,
+    "passed": true
+  },
+  {
+    "name": "PCA eigenvalues",
+    "actual": [
+      0.0,
+      2.0
+    ],
+    "expected": [
+      0,
+      2
+    ],
+    "passed": true
+  },
+  {
+    "name": "PCA exact reconstruction",
+    "actual": [
+      [
+        -0.9999999999999998,
+        -0.9999999999999998
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.9999999999999998,
+        0.9999999999999998
+      ]
+    ],
+    "expected": [
+      [
+        -1.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "name": "basket lift",
+    "actual": 0.9375,
+    "expected": 0.9375,
+    "passed": true
+  },
+  {
+    "name": "basket leverage",
+    "actual": -0.04000000000000015,
+    "expected": -0.04,
+    "passed": true
+  },
+  {
+    "name": "lift after adding empty baskets",
+    "actual": 19.6875,
+    "expected": 19.6875,
+    "passed": true
+  },
+  {
+    "name": "tree A Gini improvement",
+    "actual": 0.125,
+    "expected": 0.125,
+    "passed": true
+  },
+  {
+    "name": "tree A entropy gain",
+    "actual": 0.18872187554086717,
+    "expected": 0.188721875541,
+    "passed": true
+  },
+  {
+    "name": "tree B Gini improvement",
+    "actual": 0.16666666666666669,
+    "expected": 0.16666666666666666,
+    "passed": true
+  },
+  {
+    "name": "Bernoulli posterior",
+    "actual": 0.857142857142857,
+    "expected": 0.8571428571428571,
+    "passed": true
+  },
+  {
+    "name": "Bayes net joint",
+    "actual": 0.18000000000000002,
+    "expected": 0.18,
+    "passed": true
+  },
+  {
+    "name": "Bayes net posterior",
+    "actual": 0.8333333333333334,
+    "expected": 0.8333333333333334,
+    "passed": true
+  },
+  {
+    "name": "backprop new probability",
+    "actual": 0.5373473081123774,
+    "expected": 0.537347308112,
+    "passed": true
+  },
+  {
+    "name": "backprop new BCE",
+    "actual": 0.6211106372685584,
+    "expected": 0.621110637269,
+    "passed": true
+  },
+  {
+    "name": "AdaBoost coefficient",
+    "actual": 0.5493061443340549,
+    "expected": 0.549306144334,
+    "passed": true
+  },
+  {
+    "name": "OLS coefficients",
+    "actual": [
+      0.6666666666666663,
+      0.5000000000000002
+    ],
+    "expected": [
+      0.6666666666666666,
+      0.5
+    ],
+    "passed": true
+  },
+  {
+    "name": "OLS MAE",
+    "actual": 0.22222222222222224,
+    "expected": 0.2222222222222222,
+    "passed": true
+  },
+  {
+    "name": "OLS RMSE",
+    "actual": 0.23570226039551584,
+    "expected": 0.23570226039551584,
+    "passed": true
+  },
+  {
+    "name": "OLS R2",
+    "actual": 0.75,
+    "expected": 0.75,
+    "passed": true
+  },
+  {
+    "name": "regression baseline MAE",
+    "actual": 175.0,
+    "expected": 175,
+    "passed": true
+  },
+  {
+    "name": "regression baseline RMSE",
+    "actual": 215.05813167606567,
+    "expected": 215.058131676,
+    "passed": true
+  },
+  {
+    "name": "F1 confusion",
+    "actual": 0.7272727272727273,
+    "expected": 0.7272727272727273,
+    "passed": true
+  },
+  {
+    "name": "balanced accuracy",
+    "actual": 0.821969696969697,
+    "expected": 0.82196969697,
+    "passed": true
+  },
+  {
+    "name": "kmeans new centers",
+    "actual": [
+      [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      [
+        8.666666666666666,
+        8.666666666666666
+      ]
+    ],
+    "expected": [
+      [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      [
+        8.666666666666666,
+        8.666666666666666
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "name": "kmeans SSE",
+    "actual": 10.666666666666668,
+    "expected": 10.666666666666666,
+    "passed": true
+  },
+  {
+    "name": "PAM new cost",
+    "actual": 4,
+    "expected": 4,
+    "passed": true
+  },
+  {
+    "name": "EM new mean",
+    "actual": -1.3448246580536993,
+    "expected": -1.344825,
+    "passed": true
+  },
+  {
+    "name": "EM new variance",
+    "actual": 0.6914466390907508,
+    "expected": 0.691447,
+    "passed": true
+  },
+  {
+    "name": "fuzzy m2 membership",
+    "actual": 0.8,
+    "expected": 0.8,
+    "passed": true
+  },
+  {
+    "name": "CF radius squared",
+    "actual": 2.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "name": "LOF example",
+    "actual": 2.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "name": "time lag rolling",
+    "actual": [
+      11.0,
+      13.0,
+      15.0
+    ],
+    "expected": [
+      11,
+      13,
+      15
+    ],
+    "passed": true
+  },
+  {
+    "name": "essay support",
+    "actual": 0.5,
+    "expected": 0.5,
+    "passed": true
+  },
+  {
+    "name": "essay confidence",
+    "actual": 0.75,
+    "expected": 0.75,
+    "passed": true
+  },
+  {
+    "name": "essay lift",
+    "actual": 1.125,
+    "expected": 1.125,
+    "passed": true
+  },
+  {
+    "name": "essay tree entropy gain",
+    "actual": 0.4591479170272448,
+    "expected": 0.459147917027,
+    "passed": true
+  },
+  {
+    "name": "essay tree Gini gain",
+    "actual": 0.2222222222222222,
+    "expected": 0.2222222222222222,
+    "passed": true
+  },
+  {
+    "name": "pipeline split rows",
+    "actual": 178,
+    "expected": 178,
+    "passed": true
+  }
+]

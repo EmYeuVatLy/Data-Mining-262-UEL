@@ -1,5 +1,8 @@
 # Hai bản tóm tắt bổ sung BMA4002 / EMA4002
 
+> Để ôn đầy đủ theo chủ đề, dùng [bản hợp nhất 59 trang](../condensed_guide/README.md). Hai bản trong thư mục này dành cho tra nhanh.
+
+
 ## Chọn bản cần đọc
 
 - [Sổ tay tra cứu khi thi](../pdf/So_tay_tra_cuu_thi_BMA4002.pdf): cô đọng theo 19 chủ đề, ưu tiên công thức, điều kiện áp dụng, các bước giải, ví dụ số ngắn và những lỗi dễ nhầm. Có mẫu trình bày trắc nghiệm và tự luận, một mẫu pipeline Python ngắn; không in lại toàn bộ notebook.

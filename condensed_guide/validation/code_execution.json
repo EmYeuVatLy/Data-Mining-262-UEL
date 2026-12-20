@@ -1,0 +1,16 @@
+[
+  {
+    "file": "01_pipeline.py",
+    "passed": true,
+    "cv_macro_f1": 0.9855805902716658,
+    "test_macro_f1": 1.0
+  },
+  {
+    "file": "02_support.py",
+    "passed": true
+  },
+  {
+    "file": "03_dbscan.py",
+    "passed": true
+  }
+]

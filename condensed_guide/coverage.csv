@@ -1,0 +1,36 @@
+﻿topic,condensed_chapter,full_book_chapter,source_pdf_pages,lab
+KDD; các loại dữ liệu; chức năng; hệ thống; ứng dụng; thách thức,1,2,S01:1-44; S03:1-36; S08:38-75,LAB-KDD
+Thống kê mô tả; thang đo; trực quan,3,4,S04:3-13; S08:76-101,LAB-PYTHON
+Pearson; Spearman; khoảng cách; Jaccard; Gower,3,4,S04:14-17; S08:102-119,LAB-DIST
+Copula Gaussian; Clayton; Gumbel; phụ thuộc đuôi,3,4,S04:18-23,LAB-COPULA
+Entropy; cross-entropy; KL; thị phần,3,4,S04:24-32,LAB-COPULA
+Làm sạch; missing; IQR; z-score; trùng; tích hợp,5,6,S05:3-19; S08:120-135,LAB-PREP
+Feature selection; PCA; SVD; rời rạc hóa; sampling; wavelet,5,6,S05:20-30; S08:136-161,LAB-PCA
+Warehouse; star/snowflake; ETL; ROLAP/MOLAP; measures,6,7,S02:5-6; S05:31-46; S08:162-202,LAB-OLAP
+AOI; hierarchy; characterization; discrimination,6,7,S02:6; S08:203-223,LAB-AOI
+Cube lattice; full/iceberg; BUC; MultiWay; Star-Cubing,6,7,S08:224-277,LAB-ADVANCED
+Apriori; support; confidence; lift; leverage; conviction,7,8,S02:6; S08:280-315,LAB-APR
+FP-growth; FP-tree; conditional base; Eclat,7,8,S08:285-300,LAB-FP;LAB-ADVANCED
+Closed; maximal; multilevel; multidimensional; constraint patterns,7,8,S08:316-361,LAB-APR
+Cây; entropy; Gini; gain; pruning; ID3/C4.5/CART,8,9,S06:12-28; S08:367-386,LAB-TREE
+Bayes; Gaussian; Multinomial; Bernoulli; smoothing,8,9,S06:29-37; S08:387-391,LAB-BAYES
+Rule covering; associative classification; CBA/CMAR/CPAR,8,9,S06:38-45; S08:392-400;452-458,LAB-RULE
+Bayesian belief networks; factorization; inference,8,9,S06:60-66; S08:430-434,LAB-BAYES
+Backpropagation; MLP; activation; gradient check,9,10,S06:67-71; S08:435-444,LAB-MLP
+SVM; margin; kernel; C; gamma,9,10,S06:72-76; S08:445-451,LAB-CLASS
+kNN; lazy learning; distances,9,10,S06:77-80; S08:459-462,LAB-CLASS
+Bagging; forest; boosting; SGD; logistic,9,10,S06:55-59; S08:414-421,LAB-CLASS
+Semi-supervised; active; transfer,9,10,S08:463-479,LAB-ADVANCED
+Hồi quy tuyến tính/bội/phi tuyến; regularization; bias-variance,10,11,S02:7; repository:07 Regression,LAB-REG;LAB-POLY
+CV; tuning; nested; metric; calibration; thresholds,11,12,S06:46-54; S08:401-413,LAB-EVAL
+Phân hoạch; k-means; kmedoids/PAM; CLARA/CLARANS,12,13,S07:3-10; S08:480-493,LAB-KMEANS;LAB-MEDOID
+Phân cấp; linkage; BIRCH; CHAMELEON,12,13,S07:11-13; S08:494-507,LAB-CLUSTER
+DBSCAN; OPTICS; density reachability,12,13,S07:14-16; S08:508-515,LAB-DBSCAN
+Grid; STING; CLIQUE; đánh giá clustering,13,14,S07:17-20; S08:516-531,LAB-GRID
+GMM; EM; fuzzy; high-dimensional; subspace,13,14,S07:21-24; S08:534-558,LAB-CLUSTER;LAB-ADVANCED
+Graph clustering; constraints; must/cannot link; obstacles,13,14,S07:25-27; S08:559-577,LAB-GRID;LAB-GRAPH
+Global/contextual/collective outlier; statistical; proximity; subspace,14,15,S07:28-30; S08:580-620,LAB-OUTLIER
+Time series; stream; sequential patterns,15,16,S02:7; S07:31; S08:622-629,LAB-TIME;LAB-SEQUENCE
+Text; web; graph; network; multimedia; bio; recommendation,15,16,S02:7-8; S07:32-38; S08:622-654,LAB-GRAPH;LAB-SPAM
+Fairness; privacy; drift; explanation; reproducibility,16,17,S01:34-44; S08:655-665,LAB-RESP
+Python; NumPy; pandas; Matplotlib; Seaborn; SciPy; APIs,17,5,repository:01-10,LAB-PYTHON

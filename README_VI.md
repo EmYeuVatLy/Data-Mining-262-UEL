@@ -14,7 +14,19 @@ Tài liệu học tập tiếng Việt tự biên soạn, đối chiếu đề c
 - [Mã nguồn LaTeX](latex/main.tex) và [cách build](latex/README.md).
 - [Hướng dẫn Colab](colab/README.md), [hướng dẫn dữ liệu](data/README_DATA.md), [báo cáo kiểm tra](validation/README.md).
 
-## Hai bản tóm tắt: PDF và nguồn LaTeX
+## Bản ôn tập hợp nhất — 59 trang (nên dùng để ôn)
+
+19 chương, đủ 35 nhóm nội dung của bản tổng ôn; giữ giải thích, công thức, bước thuật toán, ví dụ tính tay và cách đọc code. Có 8 câu trắc nghiệm phân tích từng phương án, 3 bài tự luận giải đầy đủ và ma trận đối chiếu nguồn.
+
+|PDF|Nguồn LaTeX|Bộ tải xuống|Thực hành|
+|---|---|---|---|
+|[Xem](pdf/Tong_on_co_dong_day_du_BMA4002.pdf) · [Tải PDF](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/pdf/Tong_on_co_dong_day_du_BMA4002.pdf)|[main.tex](condensed_guide/latex/main.tex) · [Tải .tex](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/condensed_guide/latex/main.tex)|[PDF + LaTeX + README (.zip)](https://raw.githubusercontent.com/EmYeuVatLy/Data-Mining-262-UEL/main/downloads/Tong_on_hop_nhat_BMA4002_PDF_LaTeX.zip)|[Mở Colab](https://colab.research.google.com/github/EmYeuVatLy/Data-Mining-262-UEL/blob/main/colab/Data_Mining_Master_Colab.ipynb)|
+
+[Hướng dẫn sử dụng/biên dịch](condensed_guide/README.md) · [Ma trận nội dung](condensed_guide/coverage.csv) · [Kiểm tra nội dung và định dạng](condensed_guide/validation/REVIEW.md).
+
+Đây là bản hợp nhất thay cho việc dùng riêng hai sổ tay để ôn toàn bộ. Bản 109 trang tiếp tục cung cấp mã thực hành dài, kết quả thực nghiệm và ba đề mẫu; hai sổ tay bên dưới dành cho tra nhanh.
+
+## Hai bản tra nhanh bổ trợ: PDF và nguồn LaTeX
 
 |Tài liệu|Nội dung|PDF|Nguồn LaTeX|
 |---|---|---|---|

@@ -1,0 +1,13 @@
+# Cách dùng bản ôn tập hợp nhất {.unnumbered}
+
+Bản này được biên tập từ *Tổng ôn Khai phá dữ liệu BMA4002* bản 109 trang, có đối chiếu đề cương, các slide đã cung cấp và giáo trình Han, Kamber, Pei. Mục tiêu là giảm khối lượng phải đọc nhưng vẫn giữ nội dung cần để hiểu khái niệm, giải bài tính, theo dõi thuật toán và đọc code. Các phần mã thực hành dài và kết quả chạy chi tiết được dẫn sang notebook; phần lý thuyết và điều kiện áp dụng vẫn nằm trong tài liệu này.
+
+So với hai sổ tay 14 trang, bản hợp nhất giải thích thêm các bước trung gian, mẫu số, quy ước và cách kết luận. Đọc một chủ đề theo thứ tự: hiểu bài toán và đầu ra; đọc định nghĩa/công thức; làm lại ví dụ bằng tay; kiểm tra giả định và lỗi dễ mắc; sau đó mở LAB tương ứng nếu cần thực hành. Các phần mở rộng như copula, nested CV, calibration, drift và dữ liệu phức tạp được giữ để nối nội dung học phần với cách dùng thực tế.
+
+**Ký hiệu.** n là số đối tượng, d là số đặc trưng; $X\in\mathbb R^{n\times d}$ có mỗi hàng là một đối tượng; y là nhãn hoặc đại lượng mục tiêu; $\hat y$ là dự đoán. k có thể là số cụm hoặc số láng giềng tùy ngữ cảnh. Tập huấn luyện học tham số, tập thẩm định chọn quy trình, tập kiểm tra đánh giá cuối. Từ *train*, *validation*, *test* trong mã tương ứng ba vai trò này. Logarithm dùng cơ số 2 cho entropy theo bit; trong loss và mật độ dùng ln nếu không nêu khác.
+
+**Phạm vi nguồn.** Bản tự biên soạn phục vụ học tập, không phải giáo trình chính thức của UEL và không thay toàn bộ sách nguồn. Chương trong đề cương khác cách đánh số của slide; vì vậy Chương 19 đối chiếu theo chủ đề. Sách có tên tệp mốc 2011, trang copyright ghi 2012, trong khi đề cương ghi 2023 cho ấn bản thứ ba; ở đây ghi rõ ấn bản đang dùng và giữ chú thích đó trong tham khảo. Ví dụ nhỏ do tài liệu xây dựng chỉ để giải thích cơ chế.
+
+**Thực hành.** Notebook tổng hợp có 33 LAB, kèm dữ liệu học tập từ repository Di Wu tại commit `3104f0c`. Các mã LAB trong sách là điểm tra cứu, không có nghĩa mọi biến thể được nhắc đến đều có cài đặt đầy đủ. Dữ liệu công khai chưa được xác minh độc lập về tính đại diện hoặc toàn bộ nguồn thu thập ban đầu. Ví dụ thuật toán không tự tạo bằng chứng nhân quả hoặc kết luận nghiệp vụ.
+
+[Mở notebook trên Google Colab](https://colab.research.google.com/github/EmYeuVatLy/Data-Mining-262-UEL/blob/main/colab/Data_Mining_Master_Colab.ipynb). Dùng Runtime CPU và chạy theo thứ tự từ LAB-SETUP. Notebook hiện có output từ lần kiểm tra bằng kernel sạch trên Windows; điều này được phân biệt với kiểm tra trực tiếp trên runtime Colab. Các ví dụ mã ngắn riêng của bản này được lưu trong thư mục `code` để chạy và đối chiếu.
