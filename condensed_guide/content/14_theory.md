@@ -14,7 +14,7 @@ kNN distance lấy khoảng cách tới láng giềng thứ k hoặc trung bình
 
 ## Isolation Forest và One-Class SVM
 
-Isolation Forest chia ngẫu nhiên đặc trưng và split value; điểm dễ cô lập có path ngắn. Điểm đánh giá chuẩn hóa theo chiều dài đường đi kỳ vọng trong cây ngẫu nhiên, không đo xác suất gian lận. Subsample giúp giảm chi phí và hiệu ứng che lấp lẫn nhau giữa các ngoại lệ (masking). `contamination` chọn ngưỡng theo giả định; đặt 5% rồi thấy xấp xỉ 5% flagged không là phát hiện một tỷ lệ bất thường thật.
+Isolation Forest chọn ngẫu nhiên đặc trưng và ngưỡng tách; điểm dễ cô lập có đường đi ngắn. Điểm bất thường được chuẩn hóa theo độ dài đường đi tham chiếu, không phải xác suất gian lận. Lấy mẫu con giúp giảm chi phí và hạn chế việc các ngoại lệ che lấp lẫn nhau (masking). `contamination` đặt ngưỡng theo giả định; chọn 5% rồi thu được gần 5% cảnh báo không chứng minh tỷ lệ bất thường thật bằng 5%.
 
 One-Class SVM tìm miền bao phủ dữ liệu theo kernel, nu liên quan giới hạn tỷ lệ lỗi trên tập huấn luyện và support vectors theo điều kiện tối ưu, không đồng nhất chính xác với mọi tỷ lệ điểm ngoại lệ dự đoán. Thang đo/gamma quyết định hình dạng miền. Khi số chiều lớn, phép chiếu ngẫu nhiên hoặc phát hiện ngoại lệ trong không gian con có thể hữu ích, nhưng tạo thêm cơ hội chọn mẫu tình cờ; cần giải thích được đặc trưng nào tạo bất thường.
 

@@ -29,7 +29,7 @@ Không có phương pháp tốt nhất độc lập với dữ liệu và tiêu 
 
 ## Cách đối chiếu với bản đầy đủ và notebook
 
-Bản này giữ toàn bộ 35 nhóm nội dung trong ma trận của tài liệu 109 trang. Những phần đã rút khỏi phần in là danh sách mã của 33 LAB, các bảng/hình đầu ra thực nghiệm dài và ba đề thi mẫu đầy đủ. Các chủ đề lý thuyết được giữ lại; bài tính và lời giải trong bản này được chọn để đọc độc lập. Chương 18 có bộ câu hỏi mới, còn ba đề cũ vẫn ở bản đầy đủ.
+Bản này giữ 35 nhóm nội dung tổng quát của tài liệu 109 trang và bổ sung các mục thiếu sau khi đối chiếu trực tiếp với slide/giáo trình. Những phần được dẫn sang bản đầy đủ hoặc notebook là mã của 33 LAB, các bảng/hình thực nghiệm dài và ba đề thi mẫu cũ. Các bài tính trong bản này được chọn để đọc độc lập; Chương 18 có thêm bộ câu hỏi và lời giải theo hình thức đánh giá.
 
 Các phương pháp lịch sử như MultiWay, Star-Cubing, CHAMELEON, STING, CLIQUE, CBA, CMAR và CPAR được trình bày về mục tiêu, cơ chế và giới hạn. Mức bao phủ này không có nghĩa notebook đã cài mọi thuật toán gốc. Khi cần mã đầy đủ, tìm LAB theo `coverage.csv` và chạy notebook tổng hợp; khi cần chứng minh hoặc chi tiết của biến thể, đọc tiếp đúng chương trong sách nguồn.
 

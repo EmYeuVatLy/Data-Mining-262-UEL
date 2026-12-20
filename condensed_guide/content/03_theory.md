@@ -2,7 +2,7 @@
 
 ## Thang đo quyết định phép tính có nghĩa
 
-Nominal chỉ biểu thị khác nhau, ví dụ mã vùng; ordinal có thứ tự nhưng khoảng cách chưa được định lượng, ví dụ hài lòng thấp/vừa/cao; interval có chênh lệch bằng nhau nhưng zero quy ước; ratio có zero thực và tỷ số có ý nghĩa. Mã bưu chính đọc thành int không làm nó thành đại lượng liên tục. Mã lớp 0,1,2 không ngụ ý khoảng cách lớp 0-2 gấp đôi 0-1.
+Thang định danh (nominal) chỉ phân biệt các nhóm, như mã vùng. Thang thứ bậc (ordinal) có thứ tự nhưng chưa định lượng khoảng cách, như hài lòng thấp/vừa/cao. Thang khoảng (interval) có khoảng chênh lệch bằng nhau nhưng mốc 0 quy ước; thang tỷ lệ (ratio) có mốc 0 thực và phép so tỷ số có ý nghĩa. Đọc mã bưu chính thành số nguyên không làm nó thành đại lượng liên tục; mã lớp 0,1,2 cũng không có nghĩa khoảng cách lớp 0–2 gấp đôi khoảng cách 0–1.
 
 Phân loại theo cấu trúc khác thang đo: cross-section là nhiều đối tượng trong một lát; time series là chuỗi một đối tượng qua thời gian; panel là nhiều đối tượng lặp. Nguồn sơ cấp/thứ cấp nói cách thu thập, không quyết định dữ liệu sạch hay đáng tin. Cần kiểm toán coverage, đơn vị, khung lấy mẫu, cơ chế thiếu dữ liệu và thời điểm cập nhật.
 

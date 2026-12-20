@@ -24,7 +24,7 @@ LAB-CLASS so RBF-SVM với logistic/kNN trên wine, giữ nguyên phép chia d�
 
 Một hidden layer: $Z_1=XW_1+b_1$, $H=\tanh Z_1$, $Z_2=HW_2+b_2$, $P=\sigma Z_2$. Với BCE trung bình, $\Delta_2=(P-Y)/n$. Sau đó $\nabla W_2=H^T\Delta_2$, $\nabla b_2=\sum_i\Delta_{2i}$; $\Delta_1=(\Delta_2W_2^T)\odot(1-H^2)$, $\nabla W_1=X^T\Delta_1$. Đây là chain rule đi ngược đồ thị tính toán, không là một cách tùy ý “truyền lỗi”.
 
-LAB-MLP dùng mạng 2-3-1 học XOR. Mô hình tuyến tính không tách XOR trong không gian gốc; hidden phi tuyến cho biểu diễn mới. Có 6 trọng số W1, 3 bias hidden, 3 trọng số W2 và 1 bias output, tổng 13 tham số. Sai phân kiểm tra từng tham số trước tập huấn luyện; lưu loss theo iteration. 100% trên bốn điểm tập huấn luyện chỉ chứng minh ví dụ cơ chế học được, không đo tổng quát hóa.
+LAB-MLP dùng mạng 2–3–1 học XOR. Mô hình tuyến tính không tách được XOR trong không gian gốc; lớp ẩn phi tuyến tạo biểu diễn mới. Có 6 trọng số W1, 3 bias lớp ẩn, 3 trọng số W2 và 1 bias đầu ra, tổng 13 tham số. Sai phân được dùng để kiểm tra gradient theo từng tham số trước khi huấn luyện; loss được lưu qua các bước cập nhật. Kết quả đúng cả bốn điểm học chứng minh cơ chế hoạt động trên ví dụ này, chưa đo khả năng tổng quát hóa.
 
 ReLU giảm một số vấn đề saturation nhưng có dead units; sigmoid/tanh bão hòa cho gradient nhỏ; khởi tạo và chuẩn hóa giúp tối ưu. Batch size, learning rate, số lớp, độ rộng lớp và điều chuẩn tương tác. Early stopping cần tập thẩm định riêng, không dùng tập kiểm tra. MLP của scikit-learn trong LAB-CLASS dùng solver lbfgs trên mẫu nhỏ, khác vòng lặp gradient descent tự cài; hai ví dụ bổ sung chứ không giả cùng optimizer.
 

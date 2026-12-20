@@ -42,7 +42,7 @@ def convert(md):
     def mcq_block(match):
         return ('\\par\\medskip\\noindent\\begin{minipage}{\\linewidth}\n'
                 +match.group(1).strip()+'\n\\end{minipage}\\par\\medskip\n')
-    tex=re.sub(r'(\\textbf\{Câu \d+\.\}[\s\S]*?)(?=\\textbf\{Câu \d+\.\}|\\section\{Tự luận)',mcq_block,tex)
+    tex=re.sub(r'(\\textbf\{Câu \d+\.\}[\s\S]*?)(?=\\textbf\{Câu \d+\.\}|\\(?:section|chapter)\{)',mcq_block,tex)
     return tex
 
 def esc(s):
@@ -68,12 +68,18 @@ for index,key in enumerate(code_blocks,1):
     code_blocks[key]=imports[key]+'\n\n'+code_blocks[key]
     (BASE/'code'/f'{index:02d}_{key.lower()}.py').write_text(code_blocks[key]+'\n',encoding='utf-8',newline='\n')
 
+notations=json.loads((BASE/'notation_by_chapter.json').read_text(encoding='utf-8'))
 mds = []
 for f in sorted((BASE/'content').glob('*.md')):
     number = int(f.name[:2])
     md = f.read_text(encoding='utf-8').strip()
     addition = BASE/'additions'/f'{number:02d}.md'
     if addition.exists(): md += '\n\n'+addition.read_text(encoding='utf-8').strip()
+    reviewed = BASE/'review_additions'/f'{number:02d}.md'
+    if reviewed.exists(): md += '\n\n'+reviewed.read_text(encoding='utf-8').strip()
+    if str(number) in notations:
+        title,rest=md.split('\n',1)
+        md=title+'\n\n'+notations[str(number)]+'\n'+rest
     for key,value in code_blocks.items():
         md = md.replace(f'<!-- CODE:{key} -->', '```python\n'+value+'\n```')
     assert '<!-- CODE:' not in md
@@ -199,7 +205,7 @@ Giữ các nhóm kiến thức của bản tổng ôn 109 trang; giải thích c
 {\small \url{https://github.com/EmYeuVatLy/Data-Mining-262-UEL}\par}
 \end{titlepage}
 '''
-tex=PREAMBLE+convert((BASE/'preface.md').read_text(encoding='utf-8'))
+tex=PREAMBLE+convert((BASE/'preface.md').read_text(encoding='utf-8')+'\n\n'+(BASE/'notation.md').read_text(encoding='utf-8'))
 tex+=r'\tableofcontents'+'\n'+r'\mainmatter'+'\n'
 tex+=convert(body_md)+coverage_tex
 tex+=r'\backmatter'+'\n'+bib_file.read_text(encoding='utf-8')+'\n'+r'\end{document}'+'\n'
@@ -211,7 +217,7 @@ if '--compile' in sys.argv:
         (VALID/f'latex_pass_{i}.txt').write_text(p.stdout+'\n'+p.stderr,encoding='utf-8')
         if p.returncode:
             print(p.stdout[-5500:]);raise SystemExit(p.returncode)
-    target=ROOT/'pdf/Tong_on_co_dong_day_du_BMA4002.pdf'
+    target=ROOT/'pdf/Tong_on_co_dong_day_du_BMA4002_Ra_soat_v2.pdf'
     shutil.copy2(LATEX/'main.pdf',target)
     print('Built:',target)
 print('Chapters:',len(mds),'coverage topics:',len(rows),'words:',len(body_md.split()))

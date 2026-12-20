@@ -1,9 +1,10 @@
 {
   "source_entry": "Tong_on_hop_nhat_BMA4002/condensed_guide/latex/main.tex",
-  "source_sha256": "c72c9aaa1a5f2f120f64b5e9aea29c11f1d408dde2915298e6038471f8e5788d",
+  "source_sha256": "c4937eec9a6e3625f7258a91b4809514a56dce5da2d07460b242ff377d78a71a",
   "passes": 3,
-  "pages": 59,
+  "pages": 75,
   "same_text_as_delivered_pdf": true,
   "standalone_source": true,
+  "readme_local_links_valid": true,
   "latex_problems": []
 }

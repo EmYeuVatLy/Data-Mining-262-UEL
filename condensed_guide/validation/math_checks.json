@@ -382,6 +382,406 @@
     "passed": true
   },
   {
+    "name": "review Saigon lines per order",
+    "actual": 1.9067566776578933,
+    "expected": 1.9068,
+    "passed": true
+  },
+  {
+    "name": "review moment skewness",
+    "actual": 0.0,
+    "expected": 0,
+    "passed": true
+  },
+  {
+    "name": "review Pearson kurtosis",
+    "actual": 1.5,
+    "expected": 1.5,
+    "passed": true
+  },
+  {
+    "name": "review excess kurtosis",
+    "actual": -1.5,
+    "expected": -1.5,
+    "passed": true
+  },
+  {
+    "name": "review Pearson worked correlation",
+    "actual": 0.4999999999999999,
+    "expected": 0.5,
+    "passed": true
+  },
+  {
+    "name": "review Spearman worked correlation",
+    "actual": 0.5,
+    "expected": 0.5,
+    "passed": true
+  },
+  {
+    "name": "review chi-square expected counts",
+    "actual": [
+      [
+        20.0,
+        20.0
+      ],
+      [
+        20.0,
+        20.0
+      ]
+    ],
+    "expected": [
+      [
+        20,
+        20
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "name": "review Pearson chi-square",
+    "actual": 20.0,
+    "expected": 20,
+    "passed": true
+  },
+  {
+    "name": "review chi-square degrees freedom",
+    "actual": 1,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "name": "review Cramer V",
+    "actual": 0.5,
+    "expected": 0.5,
+    "passed": true
+  },
+  {
+    "name": "review Clayton CDF midpoint",
+    "actual": 0.37796447300922725,
+    "expected": 0.377964473009,
+    "passed": true
+  },
+  {
+    "name": "review Gumbel CDF midpoint",
+    "actual": 0.3752142272464818,
+    "expected": 0.375214227247,
+    "passed": true
+  },
+  {
+    "name": "review KL example",
+    "actual": 0.7369655941662061,
+    "expected": 0.736965594166,
+    "passed": true
+  },
+  {
+    "name": "review four-firm entropy",
+    "actual": 2.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "name": "review four-firm HHI",
+    "actual": 0.25,
+    "expected": 0.25,
+    "passed": true
+  },
+  {
+    "name": "review decimal scaling",
+    "actual": -0.0986,
+    "expected": -0.0986,
+    "passed": true
+  },
+  {
+    "name": "review IQR linear quartiles",
+    "actual": [
+      2.75,
+      6.25
+    ],
+    "expected": [
+      2.75,
+      6.25
+    ],
+    "passed": true
+  },
+  {
+    "name": "review IQR linear fences",
+    "actual": [
+      -2.5,
+      11.5
+    ],
+    "expected": [
+      -2.5,
+      11.5
+    ],
+    "passed": true
+  },
+  {
+    "name": "review IQR half-median fences",
+    "actual": [
+      -3.5,
+      12.5
+    ],
+    "expected": [
+      -3.5,
+      12.5
+    ],
+    "passed": true
+  },
+  {
+    "name": "review negative rule support",
+    "actual": 0.20000000000000007,
+    "expected": 0.2,
+    "passed": true
+  },
+  {
+    "name": "review negative rule confidence",
+    "actual": 0.25,
+    "expected": 0.25,
+    "passed": true
+  },
+  {
+    "name": "review gain ratio",
+    "actual": 0.3836885465963443,
+    "expected": 0.383689,
+    "passed": true
+  },
+  {
+    "name": "review printed tree Gini",
+    "actual": 0.05259313367421467,
+    "expected": 0.052593133674,
+    "passed": true
+  },
+  {
+    "name": "review printed tree entropy",
+    "actual": 0.1792560669283215,
+    "expected": 0.179256066928,
+    "passed": true
+  },
+  {
+    "name": "review slide NB unnormalized yes",
+    "actual": 0.02821869488536155,
+    "expected": 0.028219,
+    "passed": true
+  },
+  {
+    "name": "review slide NB unnormalized no",
+    "actual": 0.006857142857142858,
+    "expected": 0.006857,
+    "passed": true
+  },
+  {
+    "name": "review slide NB posterior",
+    "actual": 0.8045052292839903,
+    "expected": 0.804505,
+    "passed": true
+  },
+  {
+    "name": "review weighted kNN A",
+    "actual": 1.2878787878787878,
+    "expected": 1.287878787879,
+    "passed": true
+  },
+  {
+    "name": "review weighted kNN B",
+    "actual": 1.25,
+    "expected": 1.25,
+    "passed": true
+  },
+  {
+    "name": "review logistic log three",
+    "actual": 0.75,
+    "expected": 0.75,
+    "passed": true
+  },
+  {
+    "name": "review one-vs-one C4",
+    "actual": 6.0,
+    "expected": 6,
+    "passed": true
+  },
+  {
+    "name": "review quantile loss under",
+    "actual": 1.8,
+    "expected": 1.8,
+    "passed": true
+  },
+  {
+    "name": "review quantile loss over",
+    "actual": 0.19999999999999996,
+    "expected": 0.2,
+    "passed": true
+  },
+  {
+    "name": "review Poisson expected counts",
+    "actual": [
+      2.0,
+      2.9999999999999996
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "passed": true
+  },
+  {
+    "name": "review Tobit censoring",
+    "actual": [
+      0.0,
+      0.5,
+      2.0
+    ],
+    "expected": [
+      0.0,
+      0.5,
+      2.0
+    ],
+    "passed": true
+  },
+  {
+    "name": "review Huber small",
+    "actual": 0.125,
+    "expected": 0.125,
+    "passed": true
+  },
+  {
+    "name": "review Huber large",
+    "actual": 2.5,
+    "expected": 2.5,
+    "passed": true
+  },
+  {
+    "name": "review within FE slope",
+    "actual": 2.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "name": "review FE intercepts",
+    "actual": [
+      1.0,
+      5.0
+    ],
+    "expected": [
+      1,
+      5
+    ],
+    "passed": true
+  },
+  {
+    "name": "review F2",
+    "actual": 0.6896551724137931,
+    "expected": 0.689655172414,
+    "passed": true
+  },
+  {
+    "name": "review silhouette first point",
+    "actual": 0.7777777777777778,
+    "expected": 0.7777777777777778,
+    "passed": true
+  },
+  {
+    "name": "review Davies-Bouldin",
+    "actual": 0.25,
+    "expected": 0.25,
+    "passed": true
+  },
+  {
+    "name": "review Calinski-Harabasz",
+    "actual": 32.0,
+    "expected": 32,
+    "passed": true
+  },
+  {
+    "name": "review ARI invariant permutation",
+    "actual": 1.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "name": "review GMM parameter count",
+    "actual": 11.0,
+    "expected": 11,
+    "passed": true
+  },
+  {
+    "name": "review AIC",
+    "actual": 262.0,
+    "expected": 262,
+    "passed": true
+  },
+  {
+    "name": "review BIC",
+    "actual": 290.656872045869,
+    "expected": 290.656872045869,
+    "passed": true
+  },
+  {
+    "name": "review EM numerator mean",
+    "actual": -2.6896493161073987,
+    "expected": -2.689649316107,
+    "passed": true
+  },
+  {
+    "name": "review EM numerator variance",
+    "actual": 1.3828932781815015,
+    "expected": 1.382893278182,
+    "passed": true
+  },
+  {
+    "name": "review LOF all points",
+    "actual": [
+      0.87500000000625,
+      1.333333333311111,
+      0.87500000000625,
+      4.958333333096528
+    ],
+    "expected": [
+      0.875,
+      1.3333333333333333,
+      0.875,
+      4.958333333333333
+    ],
+    "passed": true
+  },
+  {
+    "name": "review isolation c2",
+    "actual": 1.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "name": "review spectral eigenvalues",
+    "actual": [
+      0.0,
+      0.0,
+      2.0,
+      2.0
+    ],
+    "expected": [
+      0,
+      0,
+      2,
+      2
+    ],
+    "passed": true
+  },
+  {
+    "name": "review spectral disconnected pairs",
+    "actual": 1.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "name": "review slide quiz lift",
+    "actual": 0.9782608695652174,
+    "expected": 0.978260869565,
+    "passed": true
+  },
+  {
     "name": "pipeline split rows",
     "actual": 178,
     "expected": 178,

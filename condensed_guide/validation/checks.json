@@ -1,17 +1,20 @@
 {
-  "pages": 59,
+  "pages": 75,
   "chapters": 19,
-  "bookmarks": 139,
+  "bookmarks": 172,
   "coverage_topics": 35,
-  "multiple_choice_questions": 8,
+  "multiple_choice_questions": 12,
   "essay_questions": 3,
   "printed_code_examples_executed": 3,
-  "math_checks": 53,
-  "rendered_pages": 59,
+  "source_slide_pages_reviewed": 276,
+  "book_main_theory_sections_mapped": 70,
+  "math_checks": 107,
+  "rendered_pages": 75,
   "latex_problems": [],
   "outside_safe_page": [],
   "near_blank_pages": [],
   "invalid_internal_links": [],
+  "page_number_problems": [],
   "fonts_without_embedded_data": [],
   "toc": [
     [
@@ -20,694 +23,859 @@
       2
     ],
     [
+      2,
+      "Cách đọc ký hiệu trước khi thay số",
+      3
+    ],
+    [
       1,
       "Bản chất khai phá dữ liệu và cách đặt bài toán",
-      4
+      5
     ],
     [
       2,
       "KDD, khai phá và giá trị của mẫu",
-      4
+      5
     ],
     [
       2,
       "CRISP-DM và hợp đồng phân tích",
-      4
+      5
     ],
     [
       2,
       "Các loại dữ liệu và hệ thống",
-      4
+      5
     ],
     [
       2,
       "Ví dụ và tự kiểm tra",
-      5
+      6
     ],
     [
       2,
       "Phân biệt các chức năng qua cùng một tình huống",
-      5
+      6
+    ],
+    [
+      2,
+      "Bổ sung bản đồ lĩnh vực và cách đọc các ví dụ trong slide",
+      7
     ],
     [
       1,
       "Xác suất, đại số tuyến tính và tối ưu",
-      6
+      8
     ],
     [
       2,
       "Xác suất có điều kiện và định lý Bayes",
-      6
+      8
     ],
     [
       2,
       "Kỳ vọng, phương sai và hiệp phương sai",
-      6
+      8
     ],
     [
       2,
       "Vector, ma trận và phép chiếu",
-      6
+      8
     ],
     [
       2,
       "Gradient descent và điều chuẩn",
-      7
+      9
     ],
     [
       2,
       "Theo dõi một bước tối ưu bằng bảng tính",
-      7
+      9
     ],
     [
       1,
       "Hiểu dữ liệu, thống kê và phụ thuộc",
-      8
+      10
     ],
     [
       2,
       "Thang đo quyết định phép tính có nghĩa",
-      8
+      10
     ],
     [
       2,
       "Thống kê mô tả và trực quan hóa",
-      8
+      10
     ],
     [
       2,
       "Khoảng cách và độ tương đồng",
-      8
+      10
     ],
     [
       2,
       "Entropy, cross-entropy và KL",
-      9
+      11
     ],
     [
       2,
       "Copula và phụ thuộc đuôi",
-      9
+      11
     ],
     [
       2,
       "Bổ sung các thống kê và khoảng cách thường dùng trong bài thi",
-      9
+      11
+    ],
+    [
+      2,
+      "Độ lệch, kurtosis và các biểu đồ còn lại trong slide",
+      12
+    ],
+    [
+      2,
+      "Tính Pearson, Spearman và kiểm định liên hệ theo từng bước",
+      13
+    ],
+    [
+      2,
+      "Đọc copula và entropy mà không nhầm đại lượng",
+      13
     ],
     [
       1,
       "Python và hệ thư viện cho khai phá dữ liệu",
-      11
+      14
     ],
     [
       2,
       "Hệ thống kiểu, hàm và vector hóa",
-      11
+      14
     ],
     [
       2,
       "Đọc dữ liệu, groupby, merge và pivot",
-      11
+      14
     ],
     [
       2,
       "Vai trò từng thư viện",
-      11
+      14
     ],
     [
       2,
       "Ví dụ đọc mảng và bảng trước khi đọc mô hình",
-      12
+      15
     ],
     [
       1,
       "Tiền xử lý và giảm chiều",
-      13
+      16
     ],
     [
       2,
       "Chất lượng dữ liệu là tính phù hợp cho mục tiêu",
-      13
+      16
     ],
     [
       2,
       "Ngoại lệ, nhiễu và tích hợp",
-      13
+      16
     ],
     [
       2,
       "Biến đổi, mã hóa và rời rạc hóa",
-      13
+      16
     ],
     [
       2,
       "Lựa chọn đặc trưng, PCA và SVD",
-      14
+      17
     ],
     [
       2,
       "Quy trình tiền xử lý và ví dụ PCA đầy đủ",
-      14
-    ],
-    [
-      1,
-      "Kho dữ liệu, cube và tổng quát hóa",
-      16
-    ],
-    [
-      2,
-      "Kho dữ liệu và mô hình đa chiều",
-      16
-    ],
-    [
-      2,
-      "Các thao tác OLAP và triển khai",
-      16
-    ],
-    [
-      2,
-      "BUC, MultiWay, Star-Cubing và query nâng cao",
-      16
-    ],
-    [
-      2,
-      "Attribute-oriented induction và so sánh lớp",
       17
     ],
     [
       2,
-      "Kiến trúc ba tầng và triển khai kho dữ liệu",
-      17
-    ],
-    [
-      2,
-      "Ví dụ cube: không bỏ sót các mức tổng hợp",
-      17
-    ],
-    [
-      2,
-      "Ví dụ AOI: trọng số đặc trưng hóa và so sánh lớp",
+      "Các quy tắc biến đổi cần tính được và kiểm tra được",
       18
     ],
     [
       1,
-      "Tập mục thường xuyên, luật kết hợp và mẫu nâng cao",
+      "Kho dữ liệu, cube và tổng quát hóa",
       19
+    ],
+    [
+      2,
+      "Kho dữ liệu và mô hình đa chiều",
+      19
+    ],
+    [
+      2,
+      "Các thao tác OLAP và triển khai",
+      19
+    ],
+    [
+      2,
+      "BUC, MultiWay, Star-Cubing và query nâng cao",
+      20
+    ],
+    [
+      2,
+      "Attribute-oriented induction và so sánh lớp",
+      20
+    ],
+    [
+      2,
+      "Kiến trúc ba tầng và triển khai kho dữ liệu",
+      20
+    ],
+    [
+      2,
+      "Ví dụ cube: không bỏ sót các mức tổng hợp",
+      20
+    ],
+    [
+      2,
+      "Ví dụ AOI: trọng số đặc trưng hóa và so sánh lớp",
+      21
+    ],
+    [
+      2,
+      "Thiết kế logic, vật lý và quá trình nạp kho",
+      21
+    ],
+    [
+      2,
+      "Phân biệt hai cách phân loại measure và các cube mở rộng",
+      21
+    ],
+    [
+      1,
+      "Tập mục thường xuyên, luật kết hợp và mẫu nâng cao",
+      23
     ],
     [
       2,
       "Định nghĩa và các phép đo",
-      19
+      23
     ],
     [
       2,
       "Apriori: sinh và tỉa ứng viên",
-      19
+      23
     ],
     [
       2,
       "FP-growth: nén tiền tố và cây điều kiện",
-      19
+      23
     ],
     [
       2,
       "Tập đóng, tập tối đại, Eclat và khai phá có ràng buộc",
-      20
+      24
     ],
     [
       2,
       "Ví dụ từng bước: Apriori và FP-growth",
-      20
+      24
+    ],
+    [
+      2,
+      "Mẫu hiếm, mẫu âm và các phép đo bổ sung trong giáo trình",
+      25
+    ],
+    [
+      2,
+      "Tối ưu tìm mẫu và phân biệt các hướng khai phá nâng cao",
+      26
     ],
     [
       1,
       "Phân loại: cây, Bayes và hệ luật",
-      22
+      27
     ],
     [
       2,
       "Mục tiêu và mô hình đối chứng",
-      22
+      27
     ],
     [
       2,
       "Cây quyết định và phép chia",
-      22
+      27
     ],
     [
       2,
       "Naive Bayes và các phân phối",
-      22
+      27
     ],
     [
       2,
       "Bayesian belief networks",
-      23
+      28
     ],
     [
       2,
       "Rule-based và associative classification",
-      23
+      28
     ],
     [
       2,
       "Ví dụ chọn phép chia cây có trọng số",
-      23
+      28
     ],
     [
       2,
       "Ví dụ Naive Bayes: cả xuất hiện lẫn vắng mặt",
-      24
+      29
     ],
     [
       2,
       "Cách sử dụng luật phân loại",
-      24
+      29
+    ],
+    [
+      2,
+      "Đọc ký hiệu ở nút cây và tính gain ratio",
+      29
+    ],
+    [
+      2,
+      "Naive Bayes với thuộc tính phân loại: đối chiếu ví dụ trong slide",
+      30
+    ],
+    [
+      2,
+      "Hệ luật, cắt tỉa và khả năng mở rộng",
+      30
     ],
     [
       1,
       "Phân loại nâng cao và ensemble",
-      25
+      31
     ],
     [
       2,
       "k-nearest neighbors",
-      25
+      31
     ],
     [
       2,
       "Logistic regression và SGD",
-      25
+      31
     ],
     [
       2,
       "Support vector machines",
-      25
+      31
     ],
     [
       2,
       "Mạng nơ-ron và lan truyền ngược",
-      26
+      32
     ],
     [
       2,
       "Bagging, random forest và boosting",
-      26
+      32
     ],
     [
       2,
       "Semi-supervised, active và transfer learning",
-      26
+      32
     ],
     [
       2,
       "Một bước lan truyền ngược bằng số",
-      26
+      33
     ],
     [
       2,
       "SVM, boosting và lựa chọn mô hình",
-      27
-    ],
-    [
-      1,
-      "Hồi quy và dự báo",
-      28
-    ],
-    [
-      2,
-      "Mô hình, giả định và ý nghĩa của hệ số",
-      28
-    ],
-    [
-      2,
-      "Loss, độ đo và mô hình đối chứng",
-      28
-    ],
-    [
-      2,
-      "Dự báo theo thời gian và prediction interval",
-      28
-    ],
-    [
-      2,
-      "Hồi quy tuyến tính đơn: từ dữ liệu đến kết luận",
-      29
-    ],
-    [
-      1,
-      "Đánh giá, chọn mô hình và giới hạn thống kê",
-      30
-    ],
-    [
-      2,
-      "Thiết kế cách chia tập trước khi chọn chỉ số",
-      30
-    ],
-    [
-      2,
-      "Confusion matrix và độ đo phân loại",
-      30
-    ],
-    [
-      2,
-      "Ngưỡng, calibration và chi phí",
-      30
-    ],
-    [
-      2,
-      "Biến thiên, bootstrap và multiple comparisons",
-      31
-    ],
-    [
-      2,
-      "Ma trận nhầm lẫn và suy luận về ngưỡng",
-      31
-    ],
-    [
-      2,
-      "Trình tự kiểm định chéo và chọn siêu tham số",
-      31
-    ],
-    [
-      1,
-      "Phân cụm từ phân hoạch đến mật độ",
-      32
-    ],
-    [
-      2,
-      "Mục tiêu không giám sát và độ tương đồng",
-      32
-    ],
-    [
-      2,
-      "k-medoids, PAM, CLARA và CLARANS",
-      32
-    ],
-    [
-      2,
-      "Phân cấp, BIRCH và CHAMELEON",
-      32
-    ],
-    [
-      2,
-      "DBSCAN và OPTICS",
       33
     ],
     [
       2,
-      "Đánh giá và độ ổn định",
-      33
+      "Ký hiệu mạng, hàm kích hoạt và các bước học cần phân biệt",
+      34
     ],
     [
       2,
-      "Ba cách phân cụm qua các bước tính cụ thể",
-      33
+      "Cụ thể hóa kNN, kernel và logistic",
+      34
     ],
     [
       2,
-      "DBSCAN: bảng lân cận, lõi, biên và nhiễu",
+      "Các phương pháp nâng cao khác được nêu trong giáo trình",
       34
     ],
     [
       1,
-      "Phân cụm nâng cao: mô hình, lưới và ràng buộc",
+      "Hồi quy và dự báo",
       35
+    ],
+    [
+      2,
+      "Mô hình, giả định và ý nghĩa của hệ số",
+      35
+    ],
+    [
+      2,
+      "Loss, độ đo và mô hình đối chứng",
+      35
+    ],
+    [
+      2,
+      "Dự báo theo thời gian và prediction interval",
+      35
+    ],
+    [
+      2,
+      "Hồi quy tuyến tính đơn: từ dữ liệu đến kết luận",
+      36
+    ],
+    [
+      2,
+      "Các dạng hồi quy trong slide Chương 1",
+      36
+    ],
+    [
+      2,
+      "Hồi quy dữ liệu bảng và chuỗi thời gian",
+      37
+    ],
+    [
+      1,
+      "Đánh giá, chọn mô hình và giới hạn thống kê",
+      38
+    ],
+    [
+      2,
+      "Thiết kế cách chia tập trước khi chọn chỉ số",
+      38
+    ],
+    [
+      2,
+      "Confusion matrix và độ đo phân loại",
+      38
+    ],
+    [
+      2,
+      "Ngưỡng, calibration và chi phí",
+      38
+    ],
+    [
+      2,
+      "Biến thiên, bootstrap và multiple comparisons",
+      39
+    ],
+    [
+      2,
+      "Ma trận nhầm lẫn và suy luận về ngưỡng",
+      39
+    ],
+    [
+      2,
+      "Trình tự kiểm định chéo và chọn siêu tham số",
+      39
+    ],
+    [
+      2,
+      "Các độ đo và quy trình so sánh còn thiếu",
+      40
+    ],
+    [
+      1,
+      "Phân cụm từ phân hoạch đến mật độ",
+      41
+    ],
+    [
+      2,
+      "Mục tiêu không giám sát và độ tương đồng",
+      41
+    ],
+    [
+      2,
+      "k-medoids, PAM, CLARA và CLARANS",
+      41
+    ],
+    [
+      2,
+      "Phân cấp, BIRCH và CHAMELEON",
+      41
+    ],
+    [
+      2,
+      "DBSCAN và OPTICS",
+      42
+    ],
+    [
+      2,
+      "Đánh giá và độ ổn định",
+      42
+    ],
+    [
+      2,
+      "Ba cách phân cụm qua các bước tính cụ thể",
+      42
+    ],
+    [
+      2,
+      "DBSCAN: bảng lân cận, lõi, biên và nhiễu",
+      43
+    ],
+    [
+      2,
+      "Định nghĩa chặt các bước gán cụm và thước đo",
+      44
+    ],
+    [
+      2,
+      "Kiểm tra xu hướng phân cụm và DENCLUE",
+      44
+    ],
+    [
+      1,
+      "Phân cụm nâng cao: mô hình, lưới và ràng buộc",
+      45
     ],
     [
       2,
       "GMM và thuật toán EM",
-      35
+      45
     ],
     [
       2,
       "STING, CLIQUE và subspace",
-      35
+      45
     ],
     [
       2,
       "Ràng buộc và đồ thị",
-      35
+      45
     ],
     [
       2,
       "Một vòng EM và công thức fuzzy c-means",
-      36
+      46
     ],
     [
       2,
       "CF-tree, lưới và ràng buộc: điều gì được lưu lại?",
-      36
+      46
+    ],
+    [
+      2,
+      "Hoàn chỉnh công thức EM và cách đọc AIC/BIC",
+      47
+    ],
+    [
+      2,
+      "Biclustering, spectral và các phép giảm chiều trong slide",
+      47
     ],
     [
       1,
       "Phát hiện ngoại lệ",
-      37
+      48
     ],
     [
       2,
       "Loại ngoại lệ và nguồn bằng chứng",
-      37
+      48
     ],
     [
       2,
       "Phương pháp thống kê và proximity",
-      37
+      48
     ],
     [
       2,
       "Isolation Forest và One-Class SVM",
-      37
+      48
     ],
     [
       2,
       "Đánh giá khi thiếu nhãn",
-      37
+      49
     ],
     [
       2,
       "Công thức LOF và cách đọc điểm bất thường",
-      38
+      49
+    ],
+    [
+      2,
+      "Ví dụ LOF có đủ khoảng cách và mật độ trung gian",
+      49
+    ],
+    [
+      2,
+      "Đủ các họ phương pháp ngoại lệ trong slide và sách",
+      50
     ],
     [
       1,
       "Chuỗi, văn bản, đồ thị và dữ liệu phức tạp",
-      39
+      51
     ],
     [
       2,
       "Chuỗi thời gian, dòng dữ liệu và sequential patterns",
-      39
+      51
     ],
     [
       2,
       "Văn bản và web",
-      39
+      51
     ],
     [
       2,
       "Graph, recommendation và không gian",
-      39
+      51
     ],
     [
       2,
       "Đa phương tiện, sinh học và pattern phức tạp",
-      40
+      52
     ],
     [
       2,
       "Ví dụ mẫu tuần tự và TF-IDF",
-      40
+      52
     ],
     [
       2,
       "Từ đặc trưng thời gian đến bài toán ứng dụng",
-      40
+      52
+    ],
+    [
+      2,
+      "Các hướng khai phá dữ liệu phức tạp cần nhận diện",
+      53
+    ],
+    [
+      2,
+      "Ứng dụng và các quan điểm nền tảng trong chương cuối giáo trình",
+      53
     ],
     [
       1,
       "Thực hành có trách nhiệm và báo cáo dự án",
-      42
+      55
     ],
     [
       2,
       "Giải thích mô hình và suy luận",
-      42
+      55
     ],
     [
       2,
       "Fairness, quyền riêng tư và drift",
-      42
+      55
     ],
     [
       2,
       "Báo cáo dự án có thể kiểm tra",
-      42
+      55
     ],
     [
       2,
       "Khung trình bày một kết quả học thuật",
-      43
+      56
+    ],
+    [
+      2,
+      "Diễn giải các tiêu chí công bằng và drift bằng mẫu số rõ ràng",
+      56
+    ],
+    [
+      2,
+      "Quyền riêng tư, quy mô và việc khai phá được tích hợp trong sản phẩm",
+      56
     ],
     [
       1,
       "Đọc code, thư viện và quy trình thực hành",
-      44
+      58
     ],
     [
       2,
       "Cách đọc một lời gọi hàm",
-      44
+      58
     ],
     [
       2,
       "NumPy: tạo mảng, shape và broadcasting",
-      44
+      58
     ],
     [
       2,
       "NumPy: chỉ số, bản sao và phép kiểm tra",
-      44
+      58
     ],
     [
       2,
       "NumPy: đại số tuyến tính và số thực",
-      45
+      59
     ],
     [
       2,
       "pandas: đọc, schema và kiểu dữ liệu",
-      45
+      59
     ],
     [
       2,
       "pandas: chọn hàng và căn chỉnh index",
-      45
+      59
     ],
     [
       2,
       "pandas: nhóm, tổng hợp và tỷ trọng",
-      45
+      59
     ],
     [
       2,
       "pandas và SQLite: nối bảng đúng grain",
-      46
+      60
     ],
     [
       2,
       "SciPy: khoảng cách và kiểm định",
-      46
+      60
     ],
     [
       2,
       "Matplotlib và Seaborn: đối tượng hình và trục",
-      46
+      60
     ],
     [
       2,
       "scikit-learn: estimator, Pipeline và ColumnTransformer",
-      47
+      61
     ],
     [
       2,
       "Imputer, scaler và binning",
-      47
+      61
     ],
     [
       2,
       "Splitter, GridSearchCV và cross_val_score",
-      47
+      61
     ],
     [
       2,
       "Metric và đối tượng Display",
-      48
+      62
     ],
     [
       2,
       "TF-IDF, Naive Bayes và mô hình tuyến tính",
-      48
+      62
     ],
     [
       2,
       "Cây, forest, boosting và MLP",
-      48
+      62
     ],
     [
       2,
       "PCA và các phương pháp phân cụm",
-      49
+      63
     ],
     [
       2,
       "mlxtend: giao dịch, frequent patterns và rules",
-      49
+      63
     ],
     [
       2,
       "NetworkX, nguồn dữ liệu và lưu kết quả",
-      49
+      63
     ],
     [
       2,
       "Đọc một pipeline hoàn chỉnh",
-      50
+      64
     ],
     [
       2,
       "Đếm support độc lập để kiểm tra kết quả thư viện",
-      50
+      64
     ],
     [
       2,
       "Đối chiếu DBSCAN với bảng lân cận",
-      51
+      65
     ],
     [
       1,
       "Bài ôn tập và lời giải theo hình thức đánh giá",
-      52
+      66
     ],
     [
       2,
       "Trắc nghiệm: câu hỏi, đáp án và từng phương án",
-      52
+      66
     ],
     [
       2,
       "Tự luận 1: khai phá luật có đủ bước",
-      54
+      68
     ],
     [
       2,
       "Tự luận 2: chọn phép chia cây và đánh giá đúng phạm vi",
-      54
+      68
     ],
     [
       2,
       "Tự luận 3: sửa một quy trình dự báo có rò rỉ",
-      54
+      68
+    ],
+    [
+      2,
+      "Kiểm tra nhanh theo slide giới thiệu",
+      69
+    ],
+    [
+      2,
+      "Vận dụng các câu hỏi mở trong slide",
+      70
     ],
     [
       1,
       "Bản đồ ôn tập, thuật ngữ và đối chiếu nguồn",
-      56
+      71
     ],
     [
       2,
       "Chọn phương pháp từ câu hỏi",
-      56
+      71
     ],
     [
       2,
       "Thuật ngữ cần dùng nhất quán",
-      56
+      71
     ],
     [
       2,
       "Cách đối chiếu với bản đầy đủ và notebook",
-      57
+      72
+    ],
+    [
+      2,
+      "Kết quả đối chiếu và cách hiểu mức đầy đủ",
+      72
+    ],
+    [
+      2,
+      "Các cách diễn đạt trong nguồn cần đọc có điều kiện",
+      72
     ]
   ]
 }

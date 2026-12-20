@@ -1,0 +1,77 @@
+{
+  "note": "Da doi chieu voi cac PDF hien co. Khac thu tu trich xuat va ky tu dieu khien cua cong cu khong phai thay doi noi dung; da doc cong thuc theo PDF.",
+  "sources": [
+    {
+      "id": "S01",
+      "name": "BMA4002_Chuong1_Giới thiệu Khai phá dữ liệu (1).pdf",
+      "pages": 44,
+      "sha256": "fe572756ec6b31952b6df5e5ba90bdde6a8287ee2ebb7dd8a9ab53e3b5f3ab6e",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S02",
+      "name": "BMA4002_Data mining 082026 - Signed (2).pdf",
+      "pages": 18,
+      "sha256": "cb34a2d30e9ee0e5788a3134fb8fc4ce83b207dcce3544c9a64187b7e59bf2a1",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S03",
+      "name": "CHUONG 1 - DATA MINING.pdf",
+      "pages": 36,
+      "sha256": "c21e46f8841479e757fd97d0c49a2aef27e421ca86a49a4793313587a2ddd291",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S04",
+      "name": "CHUONG 2 - DATA MINING.pdf",
+      "pages": 32,
+      "sha256": "5ffb6dd481c535b1e7f42662ee3bea417ecf8cdea09f554a460228247a3b6219",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": false,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S05",
+      "name": "CHUONG 3 - DATA MINING.pdf",
+      "pages": 46,
+      "sha256": "418d80d538978c4cf3eac841e1741e2bbbd57b1d5ed5f2314f379861c09eb362",
+      "same_extraction_order": true,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S06",
+      "name": "CHUONG 4 - DATA MINING.pdf",
+      "pages": 80,
+      "sha256": "eccaab836e823276d65fcd4540ad751c49a061d09680e20ebbe67c28e30004c9",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S07",
+      "name": "CHUONG 5 - DATA MINING.pdf",
+      "pages": 38,
+      "sha256": "8017eb61233dca4659ee0a6514e328d43ec624d11a6668e2f22d38ac00ffa8d4",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": true,
+      "same_visible_character_counts": true
+    },
+    {
+      "id": "S08",
+      "name": "The-Morgan-Kaufmann-Series-in-Data-Management-Systems-Jiawei-Han-Micheline-Kamber-Jian-Pei-Data-Mining.-Concepts-and-Techniques-3rd-Edition-Morgan-Kaufmann-2011.pdf",
+      "pages": 740,
+      "sha256": "464f5386b70d41cacefbb488ea6d32221bc23252eb797dc4f6451ee3ad806457",
+      "same_extraction_order": false,
+      "same_non_whitespace_character_counts": false,
+      "same_visible_character_counts": true
+    }
+  ]
+}

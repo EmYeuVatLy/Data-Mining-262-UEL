@@ -74,6 +74,8 @@ check('essay support',3/6,.5);check('essay confidence',3/4,.75)
 check('essay lift',(3/4)/(4/6),1.125)
 check('essay tree entropy gain',H([2/3,1/3])*.5,.459147917027)
 check('essay tree Gini gain',4/9-(3/6)*(4/9),2/9)
+from audit_condensed_review_math import run_checks
+run_checks(check)
 (VALID/'math_checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding='utf-8')
 
 # Run each exact printed block independently, including its imports.
@@ -89,7 +91,7 @@ for f in sorted((BASE/'code').glob('[0-9][0-9]_*.py')):
 (VALID/'code_execution.json').write_text(json.dumps(executed,indent=2),encoding='utf-8')
 (VALID/'math_checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding='utf-8')
 
-pdf=ROOT/'pdf/Tong_on_co_dong_day_du_BMA4002.pdf'
+pdf=ROOT/'pdf/Tong_on_co_dong_day_du_BMA4002_Ra_soat_v2.pdf'
 doc=pymupdf.open(pdf)
 log=(BASE/'latex/main.log').read_text(encoding='utf-8',errors='replace')
 issues=[line for line in log.splitlines() if any(w in line for w in ['Overfull','Missing character','undefined','multiply defined']) or ('Warning' in line and 'Rerun' in line)]
@@ -119,22 +121,35 @@ for start in range(0,len(doc),16):
     for j,im in enumerate(thumbnails[start:start+16]):sheet.paste(im,((j%4)*270,(j//4)*380))
     sheet.save(VALID/f'contact_{start//16+1:02d}.jpg',quality=90)
 toc=doc.get_toc(); numbered=[x for x in toc if x[0]==1 and x[1]!='Cách dùng bản ôn tập hợp nhất']
+main_start=numbered[0][2]-1
+page_number_problems=[]
+for i in range(main_start,len(doc)):
+    page=doc[i]
+    footer=[span['text'] for block in page.get_text('dict')['blocks'] for line in block.get('lines',[]) for span in line['spans']
+            if span['bbox'][1]>page.rect.height-42 and span['bbox'][0]>page.rect.width*.40 and span['bbox'][2]<page.rect.width*.60]
+    if ''.join(footer).strip()!=str(i-main_start+1):page_number_problems.append({'pdf_page':i+1,'footer':footer})
 with (BASE/'coverage.csv').open(encoding='utf-8-sig',newline='') as f:coverage=list(csv.DictReader(f))
 assert len(coverage)==35 and len(numbered)==19
 assert len(executed)==3
 md=(BASE/'combined.md').read_text(encoding='utf-8')
-assert len(re.findall(r'\*\*Câu \d+\.',md))==8
+assert len(re.findall(r'\*\*Câu \d+\.',md))==12
 assert md.count('## Tự luận ')==3
-assert md.count('**Đáp án ')==8
+assert md.count('**Đáp án ')==12
+audit=json.loads((VALID/'source_audit_summary.json').read_text(encoding='utf-8'))
+assert audit['slide_pages']==276 and audit['book_main_theory_sections']==70
+assert not audit['course_topics_unmapped']
 report={'pages':len(doc),'chapters':19,'bookmarks':len(toc),'coverage_topics':35,
-        'multiple_choice_questions':8,'essay_questions':3,'printed_code_examples_executed':3,
+        'multiple_choice_questions':12,'essay_questions':3,'printed_code_examples_executed':3,
+        'source_slide_pages_reviewed':276,'book_main_theory_sections_mapped':70,
         'math_checks':len(checks),'rendered_pages':len(thumbnails),'latex_problems':issues,
         'outside_safe_page':outside,'near_blank_pages':near_blank,'invalid_internal_links':invalid_links,
+        'page_number_problems':page_number_problems,
         'fonts_without_embedded_data':list(unembedded),'toc':toc}
 (VALID/'checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 assert not issues,issues
 assert not outside,outside
 assert not near_blank,near_blank
 assert not invalid_links,invalid_links
+assert not page_number_problems,page_number_problems
 assert not unembedded,unembedded
 print(json.dumps({k:v for k,v in report.items() if k!='toc'},ensure_ascii=False,indent=2))

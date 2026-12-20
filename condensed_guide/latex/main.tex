@@ -62,9 +62,9 @@ Giữ các nhóm kiến thức của bản tổng ôn 109 trang; giải thích c
 \chapter*{Cách dùng bản ôn tập hợp nhất}\label{cuxe1ch-duxf9ng-bux1ea3n-uxf4n-tux1eadp-hux1ee3p-nhux1ea5t}
 \addcontentsline{toc}{chapter}{Cách dùng bản ôn tập hợp nhất}
 
-Bản này được biên tập từ \emph{Tổng ôn Khai phá dữ liệu BMA4002} bản 109 trang, có đối chiếu đề cương, các slide đã cung cấp và giáo trình Han, Kamber, Pei. Mục tiêu là giảm khối lượng phải đọc nhưng vẫn giữ nội dung cần để hiểu khái niệm, giải bài tính, theo dõi thuật toán và đọc code. Các phần mã thực hành dài và kết quả chạy chi tiết được dẫn sang notebook; phần lý thuyết và điều kiện áp dụng vẫn nằm trong tài liệu này.
+Bản này phát triển từ \emph{Tổng ôn Khai phá dữ liệu BMA4002} và bản hợp nhất 59 trang, được rà soát lại theo đề cương, sáu tệp slide và 13 chương nội dung của giáo trình Han, Kamber, Pei. Mục tiêu là giữ phần cần để hiểu khái niệm, giải bài tính, theo dõi thuật toán và đọc code. Các phần mã thực hành dài và kết quả chạy chi tiết được dẫn sang notebook. Bản rà soát tăng dung lượng để bổ sung những mục còn thiếu trong bản 59 trang; số trang không được giữ cố định bằng cách lược nội dung môn học.
 
-So với hai sổ tay 14 trang, bản hợp nhất giải thích thêm các bước trung gian, mẫu số, quy ước và cách kết luận. Đọc một chủ đề theo thứ tự: hiểu bài toán và đầu ra; đọc định nghĩa/công thức; làm lại ví dụ bằng tay; kiểm tra giả định và lỗi dễ mắc; sau đó mở LAB tương ứng nếu cần thực hành. Các phần mở rộng như copula, nested CV, calibration, drift và dữ liệu phức tạp được giữ để nối nội dung học phần với cách dùng thực tế.
+Các mục bổ sung gồm thống kê hình dáng và biểu đồ, kiểm định liên hệ, thiết kế kho dữ liệu, mẫu hiếm/âm, các họ hồi quy trong slide, đánh giá phân cụm, DENCLUE, spectral/biclustering và ví dụ LOF có đầy đủ bước tính. Phần ký hiệu chung và ký hiệu theo chương giúp theo dõi công thức. Đọc theo thứ tự bài toán, định nghĩa, ví dụ, điều kiện và cách kết luận; sau đó mở LAB tương ứng nếu cần thực hành. Bảng đối chiếu chi tiết được lưu cùng nguồn để kiểm tra nội dung theo từng slide và mục giáo trình.
 
 \textbf{Ký hiệu.} n là số đối tượng, d là số đặc trưng; \(X\in\mathbb R^{n\times d}\) có mỗi hàng là một đối tượng; y là nhãn hoặc đại lượng mục tiêu; \(\hat y\) là dự đoán. k có thể là số cụm hoặc số láng giềng tùy ngữ cảnh. Tập huấn luyện học tham số, tập thẩm định chọn quy trình, tập kiểm tra đánh giá cuối. Từ \emph{train}, \emph{validation}, \emph{test} trong mã tương ứng ba vai trò này. Logarithm dùng cơ số 2 cho entropy theo bit; trong loss và mật độ dùng ln nếu không nêu khác.
 
@@ -73,6 +73,40 @@ So với hai sổ tay 14 trang, bản hợp nhất giải thích thêm các bư�
 \textbf{Thực hành.} Notebook tổng hợp có 33 LAB, kèm dữ liệu học tập từ repository Di Wu tại commit \texttt{3104f0c}. Các mã LAB trong sách là điểm tra cứu, không có nghĩa mọi biến thể được nhắc đến đều có cài đặt đầy đủ. Dữ liệu công khai chưa được xác minh độc lập về tính đại diện hoặc toàn bộ nguồn thu thập ban đầu. Ví dụ thuật toán không tự tạo bằng chứng nhân quả hoặc kết luận nghiệp vụ.
 
 \href{https://colab.research.google.com/github/EmYeuVatLy/Data-Mining-262-UEL/blob/main/colab/Data_Mining_Master_Colab.ipynb}{Mở notebook trên Google Colab}. Dùng Runtime CPU và chạy theo thứ tự từ LAB-SETUP. Notebook hiện có output từ lần kiểm tra bằng kernel sạch trên Windows; điều này được phân biệt với kiểm tra trực tiếp trên runtime Colab. Các ví dụ mã ngắn riêng của bản này được lưu trong thư mục \texttt{code} để chạy và đối chiếu.
+
+\section*{Cách đọc ký hiệu trước khi thay số}\label{cuxe1ch-ux111ux1ecdc-kuxfd-hiux1ec7u-trux1b0ux1edbc-khi-thay-sux1ed1}
+\addcontentsline{toc}{section}{Cách đọc ký hiệu trước khi thay số}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ký hiệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nghĩa và cách dùng
+\end{minipage} \\
+\midrule\noalign{}
+
+\(x_i\), \(x_{ij}\) & Đối tượng thứ i; hoặc giá trị đặc trưng j của đối tượng i, tùy công thức đã nêu \\
+\(\bar x\), \(\hat y\), \(\tilde x\) & Trung bình; giá trị ước lượng/dự đoán; giá trị đã biến đổi như trừ trung bình \\
+\(\sum_i a_i\), \(\prod_i a_i\) & Cộng hoặc nhân các hạng theo chỉ số i trong miền đã xác định \\
+\(\in\), \(\subseteq\), \(\cup\), \(\cap\), \(|A|\) & Thuộc; tập con; hợp; giao; số phần tử của tập A \\
+\(X^T\), \(\|x\|_2\), \(\odot\) & Chuyển vị; chuẩn Euclidean; nhân từng phần tử, khác tích ma trận \\
+\(\arg\min\), \(\arg\max\) & Giá trị/nhãn của đối số làm hàm nhỏ/lớn nhất, khác giá trị min/max của chính hàm \\
+\(\partial L/\partial w_j\), \(\nabla L\) & Đạo hàm theo một tham số; vector các đạo hàm theo toàn bộ tham số \\
+\(P(A\mid B)\), \(E[X]\) & Xác suất của A khi biết B; kỳ vọng của biến X theo phân phối đang xét \\
+
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+}
+
+Chữ hoa/thường có thể mang ý nghĩa khác: copula C là hàm phân phối, c là mật độ; X là ma trận dữ liệu, x là một đối tượng hoặc giá trị. Ký hiệu được tái sử dụng giữa chương phải đọc theo định nghĩa tại chỗ: k trong kNN khác k số cụm, H entropy khác ma trận nút ẩn và số điều hòa. Với vector, phép bình phương thường nằm trong chuẩn hoặc theo từng phần tử khi đã chỉ rõ; không tự hiểu một công thức vô hướng thành phép nhân ma trận tùy ý.
+
+Khi giải bài, trước hết ghi dữ kiện, đơn vị và quy ước; xác định mẫu số; thay số vào đúng công thức; giữ đủ chữ số ở bước trung gian rồi mới làm tròn kết quả; kết luận bằng lời theo phạm vi dữ liệu. Khi đọc mã, kiểm tra shape, thứ tự hàng/cột và trạng thái đã fit bên cạnh công thức. Hai thư viện dùng tên tương tự có thể khác quy ước mẫu số, log hoặc ngưỡng.
 \tableofcontents
 \mainmatter
 \chapter{Bản chất khai phá dữ liệu và cách đặt bài toán}\label{bux1ea3n-chux1ea5t-khai-phuxe1-dux1eef-liux1ec7u-vuxe0-cuxe1ch-ux111ux1eb7t-buxe0i-touxe1n}
@@ -141,7 +175,25 @@ Trong KDD, chuỗi xử lý điển hình là \textbf{làm sạch → tích hợ
 
 Một hệ khai phá thường có nguồn dữ liệu, bộ phục vụ cơ sở dữ liệu/kho dữ liệu, cơ sở tri thức miền, bộ máy khai phá, bộ đánh giá mẫu và giao diện người dùng. Cơ sở tri thức có thể chứa phân cấp sản phẩm và ngưỡng quan tâm; bộ đánh giá dùng chúng để sàng lọc kết quả. Kiến trúc này giải thích vì sao thuật toán chỉ là một thành phần của hệ thống.
 
+\section{Bổ sung bản đồ lĩnh vực và cách đọc các ví dụ trong slide}\label{bux1ed5-sung-bux1ea3n-ux111ux1ed3-lux129nh-vux1ef1c-vuxe0-cuxe1ch-ux111ux1ecdc-cuxe1c-vuxed-dux1ee5-trong-slide}
+
+Theo góc nhìn lịch sử trong slide giới thiệu, tri thức khoa học được hình thành qua thực nghiệm, lý thuyết, mô phỏng tính toán và nghiên cứu dựa trên dữ liệu. Đây là cách khái quát sự phát triển, không có nghĩa phương pháp sau thay thế phương pháp trước. Công nghệ lưu trữ, mô hình quan hệ, kho dữ liệu, web và xử lý phân tán tạo điều kiện cho khai phá ở quy mô lớn; một dự án khai phá nhỏ vẫn có thể làm trực tiếp trên dữ liệu phù hợp mà không cần xây kho dữ liệu trước.
+
+Theo đề cương, CLO1 yêu cầu giải thích khái niệm/quy trình; CLO2 vận dụng phương pháp; CLO3 dùng công cụ; CLO4 phân tích, đánh giá và lựa chọn; CLO5 làm việc nhóm, báo cáo và thuyết trình dự án. Vì vậy học thuộc định nghĩa chỉ đáp ứng một phần: cần tính được ví dụ, chạy và giải thích code, bảo vệ thiết kế đánh giá và trình bày kết luận bằng bằng chứng.
+
+Trong hệ thống trí tuệ doanh nghiệp (BI), nguồn dữ liệu được tích hợp và chuẩn bị để phục vụ truy vấn, báo cáo, khám phá, mô hình hóa, trực quan và ra quyết định. Khai phá tạo bằng chứng cho quyết định; người sử dụng vẫn phải cân nhắc mục tiêu, chi phí và bối cảnh. Công cụ tìm kiếm sử dụng truy xuất để trả tài liệu theo truy vấn, đồng thời có thể dùng khai phá để học xếp hạng hoặc cá nhân hóa. Vì vậy cần phân biệt \textbf{tác vụ đang xét}, thay vì gắn một nhãn duy nhất cho toàn bộ sản phẩm.
+
+Dữ liệu có cấu trúc thường có schema rõ; bán cấu trúc như JSON/XML có cấu trúc linh hoạt thể hiện bằng trường hoặc thẻ; phi cấu trúc như văn bản tự do, ảnh và âm thanh cần bước biểu diễn phù hợp. Một email có phần header có cấu trúc và nội dung văn bản tự do. Thuộc tính rời rạc có miền đếm được, thuộc tính liên tục được mô hình hóa trên một khoảng; việc làm tròn khi lưu không tự đổi bản chất đại lượng đo. Không đồng nhất cách lưu dữ liệu với thang đo của biến.
+
+Python/R là nhóm công cụ lập trình; Weka, Orange và KNIME là ví dụ giao diện quy trình; các hệ doanh nghiệp và BI hỗ trợ quản lý, triển khai hoặc báo cáo theo năng lực riêng. TensorFlow/PyTorch phục vụ mạng nơ-ron và tính đạo hàm tự động; NumPy/scikit-learn thích hợp để học cơ chế và các mô hình bảng. Tên công cụ không chứng minh chất lượng phân tích. Khi lựa chọn cần xét khả năng tái lập, dữ liệu, quy mô, tích hợp và chi phí thực tế.
+
+\textbf{Ví dụ Saigon Bean trong slide S01.} Slide mô tả chuỗi giả định có 97.727 dòng hàng và 51.253 đơn. Số mặt hàng/dòng hàng trung bình trên một đơn được minh họa bằng \(97\,727/51\,253\approx1.9068\); đây chưa phải số loại sản phẩm phân biệt mỗi giỏ nếu một mặt hàng có nhiều dòng. Hai con số không thay cho dữ liệu gốc và không được dùng để nhận rằng notebook đã chạy bộ dữ liệu Saigon Bean. Muốn tìm combo phải gom theo mã đơn; muốn phân nhóm cửa hàng cần tổng hợp theo cửa hàng và thời điểm; muốn dự báo rời bỏ cần lịch sử khách cùng định nghĩa nhãn tương lai.
+
+Giải bài phân biệt tác vụ của slide: tổng doanh thu một cửa hàng theo kỳ là truy vấn/tổng hợp; bảng doanh thu theo quận và quý là báo cáo đa chiều; tìm tổ hợp hàng cần khám phá hoặc cửa hàng có đường bán khác thường là khai phá. Nếu chỉ đếm một cặp hàng đã chỉ định, phép đếm tự nó vẫn là một truy vấn có sẵn. Hai người dùng cùng thuật toán có thể khác kết quả vì khác đơn vị quan sát, cách xử lý thiếu, biểu diễn, tham số hoặc seed. Cần mô tả những lựa chọn đó trước khi cho rằng một người tính sai.
+
 \chapter{Xác suất, đại số tuyến tính và tối ưu}\label{xuxe1c-suux1ea5t-ux111ux1ea1i-sux1ed1-tuyux1ebfn-tuxednh-vuxe0-tux1ed1i-ux1b0u}
+
+\textbf{Ký hiệu trong chương.} n là số quan sát, d là số đặc trưng; X có n hàng và d cột. Vector w chứa các hệ số, b là hệ số chặn; khi đưa cột 1 vào X thì b có thể được gộp vào w. L là hàm mất mát, \(\eta>0\) là tốc độ học, \(\alpha\) là mức phạt theo quy ước mục tiêu. \(\mu,\sigma^2\) chỉ trung bình và phương sai quần thể; \(\bar x,s^2\) thường dùng cho các đại lượng tính từ mẫu. S là ma trận hiệp phương sai; \(\lambda\) là trị riêng, \(\Sigma\) trong SVD là ma trận các giá trị kỳ dị, không phải dấu tổng \(\sum\).
 
 \section{Xác suất có điều kiện và định lý Bayes}\label{xuxe1c-suux1ea5t-cuxf3-ux111iux1ec1u-kiux1ec7n-vuxe0-ux111ux1ecbnh-luxfd-bayes}
 
@@ -199,9 +251,11 @@ Do đó \(\partial L/\partial b=-12/3=-4\) và \(\partial L/\partial w=-28/3\). 
 
 \chapter{Hiểu dữ liệu, thống kê và phụ thuộc}\label{hiux1ec3u-dux1eef-liux1ec7u-thux1ed1ng-kuxea-vuxe0-phux1ee5-thuux1ed9c}
 
+\textbf{Ký hiệu trong chương.} n là số cặp quan sát, r là tương quan Pearson; \(\rho\) có thể chỉ Spearman hoặc tham số Gaussian copula theo từng mục. Trong Minkowski, p là bậc chuẩn với p≥1; trong entropy, \(p_i\) lại là xác suất nhóm i và các xác suất cộng bằng 1. P,Q là hai phân phối khi tính cross-entropy/KL. \(F_X,F_Y\) là hàm phân phối biên, C là copula, c là mật độ copula, \(\theta\) là tham số họ copula. Q1,Q3 là các tứ phân vị, không phải phân phối Q.
+
 \section{Thang đo quyết định phép tính có nghĩa}\label{thang-ux111o-quyux1ebft-ux111ux1ecbnh-phuxe9p-tuxednh-cuxf3-nghux129a}
 
-Nominal chỉ biểu thị khác nhau, ví dụ mã vùng; ordinal có thứ tự nhưng khoảng cách chưa được định lượng, ví dụ hài lòng thấp/vừa/cao; interval có chênh lệch bằng nhau nhưng zero quy ước; ratio có zero thực và tỷ số có ý nghĩa. Mã bưu chính đọc thành int không làm nó thành đại lượng liên tục. Mã lớp 0,1,2 không ngụ ý khoảng cách lớp 0-2 gấp đôi 0-1.
+Thang định danh (nominal) chỉ phân biệt các nhóm, như mã vùng. Thang thứ bậc (ordinal) có thứ tự nhưng chưa định lượng khoảng cách, như hài lòng thấp/vừa/cao. Thang khoảng (interval) có khoảng chênh lệch bằng nhau nhưng mốc 0 quy ước; thang tỷ lệ (ratio) có mốc 0 thực và phép so tỷ số có ý nghĩa. Đọc mã bưu chính thành số nguyên không làm nó thành đại lượng liên tục; mã lớp 0,1,2 cũng không có nghĩa khoảng cách lớp 0--2 gấp đôi khoảng cách 0--1.
 
 Phân loại theo cấu trúc khác thang đo: cross-section là nhiều đối tượng trong một lát; time series là chuỗi một đối tượng qua thời gian; panel là nhiều đối tượng lặp. Nguồn sơ cấp/thứ cấp nói cách thu thập, không quyết định dữ liệu sạch hay đáng tin. Cần kiểm toán coverage, đơn vị, khung lấy mẫu, cơ chế thiếu dữ liệu và thời điểm cập nhật.
 
@@ -254,6 +308,62 @@ Mahalanobis có dạng \(\sqrt{(x-y)^TS^{-1}(x-y)}\). Nếu hai cột có tươn
 Hai hệ số phụ thuộc đuôi có định nghĩa \[\lambda_L=\lim_{u\downarrow0}P(U\leq u\mid V\leq u),\qquad
 \lambda_U=\lim_{u\uparrow1}P(U>u\mid V>u).\] Ở đây U,V có biên đều trên (0,1). Chúng mô tả hành vi ở giới hạn đuôi, khác xác suất đồng vượt một ngưỡng hữu hạn. Vì vậy Gaussian copula có hệ số đuôi bằng 0 trong trường hợp không suy biến vẫn có thể tạo nhiều lần cùng vượt một ngưỡng cụ thể.
 
+\section{Độ lệch, kurtosis và các biểu đồ còn lại trong slide}\label{ux111ux1ed9-lux1ec7ch-kurtosis-vuxe0-cuxe1c-biux1ec3u-ux111ux1ed3-cuxf2n-lux1ea1i-trong-slide}
+
+Đặt \(m_r=n^{-1}\sum_i(x_i-\bar x)^r\) là moment trung tâm bậc r của mẫu theo mẫu số n.~Khi \(m_2>0\), độ lệch moment là \(g_1=m_3/m_2^{3/2}\); kurtosis Pearson là \(b_2=m_4/m_2^2\), còn excess kurtosis là \(g_2=b_2-3\). Đây là quy ước moment; các ước lượng có hiệu chỉnh cỡ mẫu có thể cho số khác. Phân phối chuẩn có kurtosis Pearson bằng 3 và excess bằng 0. Độ lệch dương thường biểu thị đuôi dài về phía giá trị lớn; kurtosis liên quan mức nặng của đuôi và ngoại lệ, không chỉ độ nhọn ở đỉnh.
+
+Với mẫu (1,2,3), \(\bar x=2\), \(m_2=2/3\), \(m_3=0\), \(m_4=2/3\). Suy ra \(g_1=0\), \(b_2=1.5\), \(g_2=-1.5\). Mẫu nhỏ có độ lệch bằng 0 chưa chứng minh phân phối gốc chuẩn. Jarque--Bera dùng \(JB=n[g_1^2+g_2^2/4]/6\), so xấp xỉ chi-bình phương hai bậc tự do trong điều kiện thích hợp; không áp kết luận tiệm cận đáng tin cho ví dụ chỉ có ba điểm.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Biểu đồ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cách đọc và mục đích
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Điều cần tránh
+\end{minipage} \\
+\midrule\noalign{}
+
+Cột/tròn & So tần số, tỷ trọng các nhóm cùng mẫu số & Không dùng histogram thay biểu đồ cột cho mã phân loại \\
+Đường/spaghetti & Một đường theo thời gian cho mỗi thực thể & Không nối các thực thể khác nhau thành một chuỗi thời gian \\
+Scatter theo nhóm/ma trận scatter & So quan hệ từng cặp và sự khác nhau giữa nhóm & Không kết luận nhân quả hoặc đa cộng tuyến chỉ từ một hình \\
+Heatmap tương quan & Đọc dấu và độ lớn theo chú giải màu & Màu đậm không luôn là tương quan dương hoặc mạnh \\
+Phần dư theo dự đoán & Nhìn độ cong, độ phân tán, điểm nổi bật & Phân tán quanh 0 chưa chứng minh mọi giả định đều đúng \\
+Quantile/Q--Q & So vị trí phân vị hoặc hai hệ phân vị & Đường thẳng trên Q--Q phụ thuộc phân phối tham chiếu \\
+
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+}
+
+Biểu đồ phần dư dùng \(e_i=y_i-\hat y_i\). Dạng phễu gợi phương sai thay đổi; dạng cong gợi phần trung bình chưa được mô hình hóa đầy đủ; phải kiểm tra thêm trước kết luận. Sách còn giới thiệu trực quan theo pixel, phép chiếu hình học như trục song song, biểu tượng như hình sao và phân cấp như treemap. Đây là các cách bố trí thông tin nhiều chiều; trực quan hóa tương tác kết hợp lọc, đổi mức chi tiết và xem mô hình giúp người học kiểm tra mẫu.
+
+\section{Tính Pearson, Spearman và kiểm định liên hệ theo từng bước}\label{tuxednh-pearson-spearman-vuxe0-kiux1ec3m-ux111ux1ecbnh-liuxean-hux1ec7-theo-tux1eebng-bux1b0ux1edbc}
+
+Với x=(1,2,3), y=(1,3,2), hai trung bình đều bằng 2. Tổng tích độ lệch bằng \((-1)(-1)+0(1)+1(0)=1\); hai tổng bình phương độ lệch đều bằng 2. Pearson vì vậy bằng \(1/\sqrt{2\times2}=0.5\). Các hạng của x là (1,2,3), của y là (1,3,2), hiệu hạng (0,-1,1), tổng bình phương hiệu bằng 2; Spearman bằng \(1-6(2)/[3(3^2-1)]=0.5\). Khi có hạng trùng, xếp hạng trung bình rồi tính Pearson trên hạng; không dùng nguyên công thức không có ties.
+
+Với hai biến phân loại, bảng liên hợp có số đếm quan sát \(O_{ab}\) tại hàng a, cột b. Dưới giả thuyết độc lập, số đếm kỳ vọng là \(E_{ab}=n_{a+}n_{+b}/n\), với \(n_{a+}\) là tổng hàng, \(n_{+b}\) là tổng cột. Thống kê Pearson là \[\chi^2=\sum_{a=1}^{R}\sum_{b=1}^{C}\frac{(O_{ab}-E_{ab})^2}{E_{ab}},\qquad df=(R-1)(C-1).\] R,C ở đây là số hàng và số cột, khác ký hiệu copula C. Số đếm phải đến từ đơn vị quan sát độc lập theo thiết kế. Xấp xỉ chi-bình phương có thể kém khi các ô kỳ vọng quá nhỏ; kiểm định chính xác hoặc mô phỏng phù hợp có thể cần thiết. Không diễn giải một p-value nhỏ thành hai biến trùng nghĩa hoặc một biến gây biến kia.
+
+Ví dụ bảng quan sát là \(\begin{bmatrix}30&10\\10&30\end{bmatrix}\). Tổng hàng/cột đều 40, n=80, nên mỗi ô kỳ vọng bằng \(40\times40/80=20\). Mỗi đóng góp bằng \(10^2/20=5\), cộng bốn ô được \(\chi^2=20\), df=1. Ví dụ này dùng Pearson \textbf{không hiệu chỉnh liên tục}; một số phần mềm mặc định hiệu chỉnh Yates ở bảng 2×2 nên có thể cho số khác. Cramér \(V=\sqrt{\chi^2/[n\min(R-1,C-1)]}=0.5\) tóm tắt cường độ liên hệ theo quy ước này; nó không chỉ hướng liên hệ.
+
+\section{Đọc copula và entropy mà không nhầm đại lượng}\label{ux111ux1ecdc-copula-vuxe0-entropy-muxe0-khuxf4ng-nhux1ea7m-ux111ux1ea1i-lux1b0ux1ee3ng}
+
+Trong công thức Sklar, \(F_X(x)=P(X\leq x)\) và \(F_Y(y)=P(Y\leq y)\) là CDF biên; u,v là \textbf{giá trị CDF}, không phải giá trị x,y gốc. \(\Phi\) là CDF chuẩn tắc, \(\Phi^{-1}\) là hàm phân vị, \(\Phi_\rho\) là CDF chuẩn hai biến có tham số tương quan \(\rho\). Khi các đạo hàm tồn tại, mật độ copula là \(c(u,v)=\partial^2C(u,v)/(\partial u\partial v)\); chữ thường c khác chữ hoa C.
+
+Tại u=v=1/2, Gaussian copula với \(\rho=0\) cho \(C=uv=1/4\). Clayton với \(\theta=2\) cho \(C=(4+4-1)^{-1/2}=1/\sqrt7\approx0.377964\). Gumbel với \(\theta=2\) cho \(C=\exp[-\sqrt{2(\ln2)^2}]=2^{-\sqrt2}\approx0.375214\). Đó là xác suất \textbf{đồng thời dưới hai phân vị giữa} theo mỗi mô hình, không phải mật độ hay hệ số phụ thuộc đuôi. Ước lượng hợp lý cực đại dùng tổng log mật độ tại dữ liệu; phải kiểm tra biên, miền tham số và độ phù hợp, thay vì chọn họ chỉ theo câu chuyện ứng dụng.
+
+Đối với thị phần \(s_j\geq0\), tổng \(s_j=1\), entropy thị phần là \(-\sum_j s_j\log_2s_j\), còn \(HHI=\sum_j s_j^2\). Bốn doanh nghiệp chia đều có H=2 bit và HHI=0.25; một doanh nghiệp chiếm toàn bộ có H=0 và HHI=1. Nếu thị phần viết theo phần trăm thì HHI có thang 0--10.000. Đây là các phép đo phân bố thị phần; tính cạnh tranh còn phụ thuộc rào cản và hành vi thị trường.
+
+Với \(D_{KL}(P\|Q)\), P là phân phối lấy kỳ vọng, Q là phân phối dùng để xấp xỉ P. Công thức không đổi vì cách nói ``từ P đến Q'' hay ``từ Q đến P''; hãy xác định trực tiếp vai trò P,Q. Với P=(0.5,0.5), Q=(0.9,0.1), hai đóng góp KL là \(0.5\log_2(0.5/0.9)\) và \(0.5\log_2(0.5/0.1)\), tổng khoảng 0.736966 bit. Một đóng góp riêng có thể âm trong khi tổng KL luôn không âm.
+
+Với hai vector không âm, Tanimoto tổng quát có thể viết \(s_T(x,y)=x^Ty/(\|x\|^2+\|y\|^2-x^Ty)\) khi mẫu số dương. Nếu x,y nhị phân, công thức trở thành Jaccard. Cosine chỉ dùng tích vô hướng chia tích độ dài nên không trùng Tanimoto nói chung. Các phép đo chỉ có ý nghĩa sau khi xử lý vector 0, miền giá trị và đặc điểm thuộc tính phù hợp.
+
 \chapter{Python và hệ thư viện cho khai phá dữ liệu}\label{python-vuxe0-hux1ec7-thux1b0-viux1ec7n-cho-khai-phuxe1-dux1eef-liux1ec7u}
 
 \section{Hệ thống kiểu, hàm và vector hóa}\label{hux1ec7-thux1ed1ng-kiux1ec3u-huxe0m-vuxe0-vector-huxf3a}
@@ -289,6 +399,8 @@ Nếu \texttt{y} có shape (3,1) còn \texttt{pred} có shape (3,), phép trừ 
 Giả sử đơn A có hai dòng doanh thu 100 và 200, đơn B có một dòng 900. \texttt{Sales.mean()} cho 400 trên một dòng hàng; \texttt{groupby(\textquotesingle{}Order\_ID\textquotesingle{}).Sales.sum().mean()} cho 600 trên một đơn. Hai kết quả đều được tính đúng bằng phần mềm nhưng trả lời hai câu hỏi khác nhau. Đây là lý do phải viết đơn vị phân tích trước khi chọn hàm tổng hợp.
 
 \chapter{Tiền xử lý và giảm chiều}\label{tiux1ec1n-xux1eed-luxfd-vuxe0-giux1ea3m-chiux1ec1u}
+
+\textbf{Ký hiệu trong chương.} \(\mu_{train},\sigma_{train}\) và min/max train là các đại lượng học trên phần huấn luyện. Trong PCA, \(X_c\) là dữ liệu đã trừ trung bình, S là hiệp phương sai, v là một hướng đơn vị, \(V_k\) chứa k hướng chính, Z là tọa độ chiếu và \(\hat X\) là tái tạo. \(\lambda_j\) là phương sai theo hướng chính j; \(\sigma_j\) trong SVD là giá trị kỳ dị, không phải độ lệch chuẩn của cột j. IQR và MAD được định nghĩa riêng trước khi dùng.
 
 \section{Chất lượng dữ liệu là tính phù hợp cho mục tiêu}\label{chux1ea5t-lux1b0ux1ee3ng-dux1eef-liux1ec7u-luxe0-tuxednh-phuxf9-hux1ee3p-cho-mux1ee5c-tiuxeau}
 
@@ -351,7 +463,25 @@ Tỷ lệ phương sai giải thích của thành phần đầu là \(2/(2+0)=1\
 
 Với làm trơn theo bin, phải nêu cả cách chia bin và quy tắc thay giá trị. Chẳng hạn bin (2,4,9) có mean=5, median=4 và biên (2,9); làm trơn theo trung bình cho (5,5,5), theo trung vị cho (4,4,4), theo biên gần nhất cho (2,2,9). Đây là ba phép biến đổi khác nhau, đều có thể làm mất cấu trúc cục bộ.
 
+\section{Các quy tắc biến đổi cần tính được và kiểm tra được}\label{cuxe1c-quy-tux1eafc-biux1ebfn-ux111ux1ed5i-cux1ea7n-tuxednh-ux111ux1b0ux1ee3c-vuxe0-kiux1ec3m-tra-ux111ux1b0ux1ee3c}
+
+Min--max tổng quát đưa x về khoảng {[}a,b{]} bằng \(x'=a+(x-m)(b-a)/(M-m)\), với m,M là min,max học từ train, M\textgreater m. Chuẩn hóa z-score dùng \(x'=(x-\mu)/\sigma\), với \(\sigma>0\). Chuẩn hóa theo dịch dấu thập phân dùng \(x'=x/10^q\), chọn số nguyên q nhỏ nhất để trị tuyệt đối lớn nhất sau đổi nhỏ hơn 1. Ví dụ max trị tuyệt đối bằng 986 thì q=3; giá trị -98.6 trở thành -0.0986. Các phép này thay thang đo, không bảo đảm phân phối chuẩn.
+
+MAD là median của \(|x_i-\operatorname{median}(x)|\). Một quy ước robust z-score là \(z_i^*=0.67449[x_i-\operatorname{median}(x)]/MAD\) khi MAD\textgreater0; hệ số 0.67449 gắn với phân phối chuẩn tham chiếu. Khi MAD=0 không tự chia cho một số rất nhỏ rồi coi cảnh báo là có ý nghĩa. Trong bài dự đoán, các ngưỡng học từ dữ liệu cần được ước lượng trên train.
+
+Ví dụ IQR với dữ liệu đã sắp (1,2,3,4,5,6,7,20): dùng \textbf{trung vị của mỗi nửa mẫu} thì Q1=2.5, Q3=6.5, IQR=4; hàng rào là -3.5 và 12.5, nên 20 được gắn cờ. Nếu dùng nội suy phân vị tuyến tính kiểu mặc định của một số thư viện, Q1=2.75, Q3=6.25, IQR=3.5; hàng rào là -2.5 và 11.5. Hai cách đều gắn cờ 20 ở ví dụ này nhưng số ngưỡng khác nhau. Khi làm bài phải ghi quy ước; gắn cờ chưa quyết định xóa.
+
+Chia khoảng đều cho miền {[}0,12{]} với ba bin có bề rộng 4. Có thể quy định {[}0,4), {[}4,8), {[}8,12{]} để không mất giá trị lớn nhất; điểm 4 thuộc bin thứ hai. Chia tần suất đều cố giữ số quan sát gần nhau nhưng các giá trị bằng nhau có thể làm số bin hoặc cỡ bin khác yêu cầu. Rời rạc hóa có giám sát có thể dùng entropy của nhãn ở các ngưỡng; ChiMerge bắt đầu từ các khoảng nhỏ rồi gộp các khoảng kề có phân bố lớp tương tự theo chi-bình phương. Ngưỡng chọn từ nhãn phải học trong train/CV.
+
+Phân cấp khái niệm định danh có thể lấy từ schema hoặc tri thức miền như thành phố→tỉnh→quốc gia. Thứ tự số giá trị phân biệt là một gợi ý, không đủ chứng minh quan hệ phân cấp: nhiều mã bưu chính hơn tỉnh không tự cho biết mã nào thuộc tỉnh nào. Các phân cấp có thể có nhiều đường tổng quát hóa; cần quy tắc tránh đếm trùng.
+
+Lấy mẫu ngẫu nhiên đơn cho mỗi đơn vị xác suất chọn như nhau theo thiết kế; lấy mẫu phân tầng phân bổ mẫu trong các nhóm đã xác định, có thể theo tỷ lệ hoặc cố ý tăng nhóm hiếm. Khi tăng nhóm hiếm để ước lượng toàn quần thể, cần trọng số phù hợp. Lấy mẫu theo cụm chọn nhóm đơn vị, khác lấy mẫu phân tầng. Nén lossless khôi phục đúng biểu diễn gốc; biến đổi Haar chỉ gây mất mát khi bỏ hoặc lượng tử hóa hệ số. Giữ toàn bộ hệ số Haar là một biến đổi khả nghịch, không mặc nhiên là nén có mất mát.
+
+Trong giảm dữ liệu tham số, hồi quy biểu diễn quan hệ số bằng các hệ số; mô hình log-linear của bảng nhiều chiều biểu diễn log số đếm kỳ vọng qua các hiệu ứng và tương tác. Tên log-linear này khác mô hình hồi quy \(\log y\) theo x. Histogram lưu số đếm theo bin, tổng hợp cube giữ độ đo theo nhóm, còn đại diện cụm cần kèm trọng số nếu dùng để xấp xỉ tổng thể. Mỗi cách làm mất các chi tiết khác nhau và phải được kiểm tra theo nhiệm vụ khai phá.
+
 \chapter{Kho dữ liệu, cube và tổng quát hóa}\label{kho-dux1eef-liux1ec7u-cube-vuxe0-tux1ed5ng-quuxe1t-huxf3a}
+
+\textbf{Ký hiệu trong chương.} d là số chiều phân tích, không phải số cột bất kỳ trong bảng; \(l_j\) là số mức được chọn ở chiều j khi đếm cuboid, có tính mức ALL theo quy ước. Dấu * trong ví dụ cube biểu thị đã tổng hợp chiều đó. n là số đơn vị đúng grain đang đếm; SUM/COUNT phải tính trên cùng phạm vi. t-weight lấy mẫu số trong lớp mục tiêu, d-weight lấy mẫu số qua các lớp tại cùng mô tả.
 
 \section{Kho dữ liệu và mô hình đa chiều}\label{kho-dux1eef-liux1ec7u-vuxe0-muxf4-huxecnh-ux111a-chiux1ec1u}
 
@@ -420,7 +550,29 @@ Sau khi tổng quát hóa thành vùng, lớp khách quay lại có 30 khách B�
 
 AOI giữ một bộ đếm khi gộp các tuple đã tổng quát, nhờ đó tổng trọng số không đổi. Phân cấp khái niệm, ngưỡng số giá trị thuộc tính và ngưỡng số tuple quyết định độ khái quát. Khi phân tích mức liên quan của thuộc tính để mô tả lớp, có thể so entropy trước và sau chia theo thuộc tính; thuộc tính làm giảm entropy lớn hơn mang nhiều thông tin phân biệt hơn theo tiêu chí đó.
 
+\section{Thiết kế logic, vật lý và quá trình nạp kho}\label{thiux1ebft-kux1ebf-logic-vux1eadt-luxfd-vuxe0-quuxe1-truxecnh-nux1ea1p-kho}
+
+Thiết kế kho bắt đầu từ quy trình kinh doanh và quyết định cần hỗ trợ. Tiếp đó xác định mức chi tiết một hàng, các chiều và các độ đo; kiểm tra khả năng tổng hợp theo từng chiều trước khi chọn bảng sao hay bông tuyết. Có thể nhìn bài toán từ bốn phía: nhu cầu quản lý, dữ liệu nguồn, cấu trúc kho và câu hỏi phân tích. Một hệ mô tả tốt quan hệ bảng nhưng không trả đúng câu hỏi nghiệp vụ vẫn chưa đạt yêu cầu thiết kế.
+
+\textbf{Thiết kế logic} xác định bảng, khóa, quan hệ, mức chi tiết và các chiều tương thích. \textbf{Thiết kế vật lý} chọn lưu trữ, phân vùng, chỉ mục và các bảng tổng hợp vật hóa theo khối lượng truy vấn. \textbf{Thiết kế ETL} xác định cách trích xuất, kiểm tra, đổi mã/đơn vị, quản lý khóa thay thế, nạp tăng dần, xử lý dòng đến muộn và đối soát. Khu vực staging tách dữ liệu nguồn tạm khỏi dữ liệu đã được chuẩn hóa trong kho; EDW phục vụ toàn doanh nghiệp, data mart tập trung theo chủ đề/bộ phận, virtual warehouse chủ yếu cung cấp các view trên dữ liệu nguồn với mức vật hóa được chọn.
+
+Nạp kho cần có khả năng chạy lại mà không nhân đôi dữ liệu, nhận diện lần nạp và kiểm tra số dòng/tổng measure. Dữ liệu đã nạp vẫn có thể được sửa theo quy trình kiểm soát hoặc bổ sung phiên bản lịch sử. Tính nonvolatile nói về việc không để các giao dịch vận hành thông thường tùy tiện cập nhật kho, không phải cấm tuyệt đối mọi sửa/xóa dữ liệu.
+
+Bitmap index biểu diễn mỗi giá trị bằng dãy bit đánh dấu các dòng phù hợp; kết hợp điều kiện bằng phép AND/OR trên bit giúp lọc một số truy vấn phân tích. Join index lưu thông tin liên hệ giữa các dòng/bảng để giảm lặp phép nối. Phân vùng theo thời gian có thể bỏ qua vùng không liên quan; vật hóa một cuboid phù hợp có thể tránh tổng hợp lại chi tiết. Hiệu quả phụ thuộc engine, số giá trị phân biệt, độ thưa, cập nhật và workload; không thể bảo đảm mô hình sao luôn nhanh hơn mô hình bông tuyết ở mọi hệ thống.
+
+\section{Phân biệt hai cách phân loại measure và các cube mở rộng}\label{phuxe2n-biux1ec7t-hai-cuxe1ch-phuxe2n-loux1ea1i-measure-vuxe0-cuxe1c-cube-mux1edf-rux1ed9ng}
+
+Tính cộng được hỏi có thể cộng qua \textbf{chiều nào}: additive, semi-additive, non-additive. Phân loại tính toán hỏi cần giữ \textbf{thông tin nào} để tổng hợp: distributive như SUM/COUNT/MIN/MAX có thể kết hợp kết quả từng phần bằng phép cùng loại; algebraic như AVG cần một số hữu hạn thành phần SUM và COUNT; holistic như median chính xác nói chung không thể khôi phục từ một bản tóm tắt có kích thước cố định độc lập số quan sát. Hai hệ phân loại không thay thế nhau.
+
+Base cuboid là mức chi tiết nhất, apex là tổng hợp toàn bộ. Khi mỗi chiều chỉ có mức chi tiết và ALL, lattice có \(2^d\) cuboid; nếu có nhiều cấp thì dùng tích số mức. Closed cube lưu các ô đại diện không thể chuyên biệt hóa thêm mà vẫn giữ cùng độ đo theo định nghĩa đóng đang dùng; nó không đồng nghĩa iceberg cube lọc theo ngưỡng. Cube shell chỉ vật hóa các cuboid có số chiều giới hạn, còn shell fragment tiền tính các nhóm chiều để ghép trả lời truy vấn nhiều chiều.
+
+Prediction cube lưu cấu trúc phục vụ dự đoán theo các lát/cấp dữ liệu; multifeature cube hỗ trợ nhiều phép tổng hợp có liên hệ ở các mức chi tiết khác nhau. Khi khám phá ngoại lệ trong cube, SelfExp đánh giá ô đang nhìn, InExp tóm tắt mức ngoại lệ ở các ô chi tiết bên dưới, PathExp gợi đường đi sâu theo một chiều. Chúng dựa vào sai lệch so mô hình kỳ vọng và độ chuẩn hóa, không chỉ so số tuyệt đối lớn nhất. Starnet biểu diễn các chiều và các cấp phân cấp quanh một điểm trung tâm để người dùng xác định đường tổng hợp/truy vấn; nó là mô hình truy vấn, không phải thêm một loại schema lưu trữ.
+
+Để triển khai AOI hiệu quả, dùng bảng ánh xạ giá trị→mức khái niệm, tổng quát rồi gộp các tuple trùng bằng số đếm, chỉ nâng mức thuộc tính vi phạm ngưỡng. Khi đã bỏ mức chi tiết và không giữ dữ liệu gốc hoặc cube tương ứng, không thể drill-down để tái tạo chính xác chi tiết đã mất. Phân tích thuộc tính liên quan có thể dùng information gain để ưu tiên các thuộc tính phân biệt lớp, nhưng ngưỡng và mức khái niệm phải nhất quán giữa lớp mục tiêu và lớp đối chiếu.
+
 \chapter{Tập mục thường xuyên, luật kết hợp và mẫu nâng cao}\label{tux1eadp-mux1ee5c-thux1b0ux1eddng-xuyuxean-luux1eadt-kux1ebft-hux1ee3p-vuxe0-mux1eabu-nuxe2ng-cao}
+
+\textbf{Ký hiệu trong chương.} Một giao dịch t là tập item; n là số giao dịch, X/A/B/L là các tập mục theo mục đang xét. \(s(X)\) là tỷ lệ giao dịch chứa X; số đếm bằng \(n\,s(X)\). AB viết ngắn cho \(A\cup B\), không phải nhân hai số. \(C_k,L_k\) lần lượt là tập ứng viên và tập thường xuyên có k mục; T(X) là tập mã giao dịch chứa X. Vế trái/vế phải luật không giao nhau, đều không rỗng; ngưỡng support tương đối khác ngưỡng đếm tuyệt đối.
 
 \section{Định nghĩa và các phép đo}\label{ux111ux1ecbnh-nghux129a-vuxe0-cuxe1c-phuxe9p-ux111o}
 
@@ -500,7 +652,27 @@ Khi sinh luật từ một tập thường xuyên L, với mỗi vế phải H k
 
 Nếu thêm 100 giỏ rỗng vào ví dụ năm giỏ, số đếm A, B, AB không đổi. Confidence A→B vẫn bằng 3/4, nhưng support AB thành 3/105 và lift thành \((3/4)/(4/105)=19.6875\). Do đó confidence bất biến khi thêm các giao dịch không chứa item nào đang xét, còn lift thì không. Tính nhạy với các giao dịch này cần được cân nhắc khi so luật giữa các cơ sở dữ liệu có cơ cấu giỏ khác nhau. Một luật đạt ngưỡng trên tập khai phá vẫn nên được kiểm tra độ ổn định ở thời kỳ hoặc tập dữ liệu khác.
 
+\section{Mẫu hiếm, mẫu âm và các phép đo bổ sung trong giáo trình}\label{mux1eabu-hiux1ebfm-mux1eabu-uxe2m-vuxe0-cuxe1c-phuxe9p-ux111o-bux1ed5-sung-trong-giuxe1o-truxecnh}
+
+Mẫu hiếm có support thấp theo ngưỡng đang xét nhưng vẫn có thể quan trọng, chẳng hạn tổ hợp lỗi ít gặp. Giảm ngưỡng chung để tìm tất cả mẫu hiếm thường gây bùng nổ đầu ra; có thể dùng ngưỡng theo item hoặc ràng buộc miền. Mẫu liên hệ âm theo lift có \(s(AB)<s(A)s(B)\), khác một luật chứa phủ định như A→không B. Sự vắng mặt phải được định nghĩa trên cùng cơ sở giao dịch và khung mặt hàng; không thấy bản ghi chưa chắc là không có sự kiện.
+
+Nếu A,B là hai tập mục và ``không B'' nghĩa là giao dịch không chứa đủ tập B, xác suất thực nghiệm của sự kiện chứa A nhưng không B bằng \(P(A,\neg B)=s(A)-s(A\cup B)\). Do đó confidence của A→không B bằng \(1-\operatorname{conf}(A\to B)\). Trong ví dụ năm giỏ, số giỏ có A nhưng không B là một, nên support luật này bằng 1/5 và confidence bằng 1/4. Không suy rằng luật phủ định có ích chỉ từ việc B vốn rất hiếm.
+
+Với \(c_{AB}=s(AB)/s(A)\) và \(c_{BA}=s(AB)/s(B)\), all-confidence bằng \(\min(c_{AB},c_{BA})\), max-confidence bằng \(\max(c_{AB},c_{BA})\), Kulczynski bằng trung bình hai đại lượng, còn cosine bằng \(\sqrt{c_{AB}c_{BA}}\). Trong ví dụ cả hai confidence đều 0.75 nên bốn phép đo cùng bằng 0.75. Nếu hai chiều mất cân bằng, chúng có thể khác mạnh. Các phép đo này bất biến khi thêm giao dịch không chứa A hay B; lift và chi-bình phương nhìn chung không có tính bất biến đó.
+
+Imbalance ratio cho hai tập mục được viết \[IR(A,B)=\frac{|s(A)-s(B)|}{s(A)+s(B)-s(AB)},\] khi mẫu số dương. IR gần 0 thể hiện tần suất hai vế gần nhau; IR lớn cho thấy hai xác suất có điều kiện có thể rất khác. Không chọn một phép đo chỉ vì giá trị số lớn; cần hiểu nó phản ứng với tỷ lệ nền và mẫu số ra sao.
+
+\section{Tối ưu tìm mẫu và phân biệt các hướng khai phá nâng cao}\label{tux1ed1i-ux1b0u-tuxecm-mux1eabu-vuxe0-phuxe2n-biux1ec7t-cuxe1c-hux1b0ux1edbng-khai-phuxe1-nuxe2ng-cao}
+
+Apriori có thể giảm chi phí bằng bảng băm ứng viên, bỏ giao dịch không còn đóng góp cho mức sau, chia dữ liệu thành các phần, lấy mẫu có kiểm chứng hoặc đếm động. Với partitioning ở cùng ngưỡng support tương đối, mọi tập thường xuyên toàn cục phải thường xuyên trong ít nhất một phần; hợp ứng viên từ các phần rồi quét toàn bộ để xác nhận. Lấy mẫu chỉ cho kết quả gần đúng nếu không có bước kiểm tra hoặc điều kiện bảo đảm bổ sung.
+
+Một metarule quy định hình dạng luật, chẳng hạn vế trái chứa nhóm tuổi và loại nghề, vế phải là loại sản phẩm. Ràng buộc dữ liệu xác định tập bản ghi; ràng buộc chiều/cấp xác định mức trừu tượng; ràng buộc độ thú vị đặt ngưỡng support/confidence hoặc tiêu chí khác. Tỉa không gian mẫu loại các ứng viên không thể đạt, còn tỉa không gian dữ liệu bỏ bản ghi/item không còn góp cho truy vấn. Đẩy ràng buộc vào sớm phải giữ tính đúng đắn của kết quả.
+
+Luật định lượng có thể tạo khoảng trên biến số hoặc so thống kê có điều kiện của một nhóm; lựa chọn biên phải được kiểm tra độ ổn định. Khai phá đa mức có thể cho mẫu ``đồ uống→bánh'' phổ biến nhưng các cặp sản phẩm cụ thể hiếm hơn; support giữa các cấp không nên dùng lẫn. Pattern-fusion ghép các mẫu lõi để tìm các mẫu rất dài mà không liệt kê hết mọi tập con. Khai phá xấp xỉ/nén phải công bố loại thông tin bị mất; top-k có xét dư thừa cố giữ các mẫu bổ sung thông tin cho nhau, không chỉ lấy k dòng có support lớn nhất. Chú giải ngữ nghĩa mẫu nối mẫu với đối tượng/ngữ cảnh để diễn giải và tìm kiếm; đây là bước sử dụng tri thức miền sau hoặc trong khai phá.
+
 \chapter{Phân loại: cây, Bayes và hệ luật}\label{phuxe2n-loux1ea1i-cuxe2y-bayes-vuxe0-hux1ec7-luux1eadt}
+
+\textbf{Ký hiệu trong chương.} D là tập mẫu ở một nút cây, \(D_v\) là phần tới nhánh v; \(p_c\) là tỷ lệ lớp c tại nút. Trong Bayes, c là một nhãn lớp, \(N_c\) là số mẫu lớp đó, \(N_{jc}\) là số mẫu có đặc trưng j hiện diện trong lớp c; \(\alpha>0\) là hệ số làm trơn theo công thức đang dùng. \(Pa_j\) là tập biến cha của biến j trong DAG; CPT là bảng xác suất điều kiện theo các cấu hình biến cha. Ký hiệu lớp c không liên quan mật độ copula c ở Chương 3.
 
 \section{Mục tiêu và mô hình đối chứng}\label{mux1ee5c-tiuxeau-vuxe0-muxf4-huxecnh-ux111ux1ed1i-chux1ee9ng}
 
@@ -585,7 +757,51 @@ Trong mạng Bayes dạng C→X và C→Y, giả sử \(P(C=1)=0.4\), \(P(X=1\mi
 
 Một bộ luật có thể gồm: nếu có ``free'' và không ``meeting'' thì spam; nếu có ``meeting'' thì ham; mặc định ham. Nếu hai luật cùng khớp nhưng trái nhãn, phải biết bộ phân loại dùng luật đầu tiên, bỏ phiếu hay trọng số. CBA xây bộ phân loại từ luật kết hợp có nhãn ở vế phải; CMAR phối hợp nhiều luật và đánh giá liên hệ; CPAR kết hợp tìm kiếm kiểu tham lam với ý tưởng sinh nhiều luật dự đoán. Chỉ sinh các luật đủ support/confidence chưa hoàn tất quá trình tạo bộ phân loại.
 
+\section{Đọc ký hiệu ở nút cây và tính gain ratio}\label{ux111ux1ecdc-kuxfd-hiux1ec7u-ux1edf-nuxfat-cuxe2y-vuxe0-tuxednh-gain-ratio}
+
+Trong ký hiệu của slide, D là tập mẫu tại nút, \(C_j\) là lớp thứ j và \(p_j=|D\cap C_j|/|D|\). Phép thử thuộc tính A chia D thành các tập \(D_v\). Entropy sau chia là \(\operatorname{Info}_A(D)=\sum_v(|D_v|/|D|)H(D_v)\); gain bằng \(H(D)-\operatorname{Info}_A(D)\). Trọng số là tỷ lệ mẫu tới từng nhánh, không phải tỷ lệ số nhánh. Gini dùng cùng phép lấy trung bình có trọng số nhưng thay entropy bằng \(1-\sum_jp_j^2\).
+
+Trong ví dụ phép chia B ở mục trước, hai nhánh có cỡ 2 và 6 trên tổng 8, nên split information bằng \(H(1/4,3/4)\approx0.811278\). Entropy sau chia là \((1/4)0+(3/4)H(1/3,2/3)\approx0.688722\), gain≈0.311278 và gain ratio≈0.383689. Chỉ thay mẫu số số nhánh hoặc chia gain cho entropy lớp cha đều sai định nghĩa.
+
+Với thuộc tính liên tục, có thể sắp các giá trị khác nhau, xét các ngưỡng giữa hai giá trị kế tiếp, tính tiêu chí có trọng số và chọn ngưỡng tốt nhất theo thuật toán. Ví dụ các giá trị 1,2,4 cho các ngưỡng ứng viên 1.5 và 3. Cây nhị phân có thể dùng lại cùng thuộc tính ở nút sau với ngưỡng khác; ``không còn thuộc tính để chia'' không có nghĩa mọi thuộc tính liên tục đã được dùng một lần thì bắt buộc dừng.
+
+Một nút vẽ \texttt{samples=37,\ value={[}0,36,1{]}} trong ví dụ slide có 37 mẫu với số đếm lớp tương ứng. Tỷ lệ (0,36/37,1/37) cho Gini \(1-(36/37)^2-(1/37)^2\approx0.052593\) và entropy≈0.179256 bit. \texttt{class} là nhãn được chọn theo quy tắc mô hình. Ở đầu ra phần mềm khác, value có thể được chuẩn hóa hoặc gắn trọng số; cần đọc quy ước, không nhận mặc định nó luôn là số đếm thô.
+
+\section{Naive Bayes với thuộc tính phân loại: đối chiếu ví dụ trong slide}\label{naive-bayes-vux1edbi-thuux1ed9c-tuxednh-phuxe2n-loux1ea1i-ux111ux1ed1i-chiux1ebfu-vuxed-dux1ee5-trong-slide}
+
+Slide S06 trang 34--36 dùng 14 hồ sơ, lớp mua có 9 và không mua có 5. Với hồ sơ mới có tuổi youth, thu nhập medium, student=yes và credit=fair, các tần số có điều kiện được cho như sau:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+Đại lượng & Lớp mua & Lớp không mua \\
+\midrule\noalign{}
+
+Tiên nghiệm & 9/14 & 5/14 \\
+Tuổi youth & 2/9 & 3/5 \\
+Thu nhập medium & 4/9 & 2/5 \\
+Student=yes & 6/9 & 1/5 \\
+Credit=fair & 6/9 & 2/5 \\
+
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+}
+
+Giả định độc lập \textbf{khi biết lớp} cho điểm lớp mua \(q_1=(9/14)(2/9)(4/9)(6/9)(6/9)\approx0.028219\) và điểm không mua \(q_0=(5/14)(3/5)(2/5)(1/5)(2/5)\approx0.006857\). Vì \(q_1>q_0\), dự đoán lớp mua. Nếu cần hậu nghiệm theo mô hình, chuẩn hóa \(q_1/(q_1+q_0)\approx0.804505\). Hai q là điểm xác suất đồng thời chưa chuẩn hóa theo hồ sơ, không phải hai xác suất hậu nghiệm có tổng bằng 1. Ví dụ chưa làm trơn; nếu gặp số đếm 0 thì phải nêu cách ước lượng/làm trơn mới.
+
+\section{Hệ luật, cắt tỉa và khả năng mở rộng}\label{hux1ec7-luux1eadt-cux1eaft-tux1ec9a-vuxe0-khux1ea3-nux103ng-mux1edf-rux1ed9ng}
+
+Với luật R dự đoán lớp c, coverage có thể báo là số mẫu thỏa tiền đề hoặc tỷ lệ số đó trên toàn tập. Accuracy của luật bằng số mẫu đúng lớp c trong số mẫu được luật bao phủ. Một luật bao phủ ba mẫu và đúng cả ba có accuracy=1 nhưng chưa đáng tin như một luật có nhiều bằng chứng; phải xét support và đánh giá ngoài tập sinh luật.
+
+Sequential covering chọn lớp, bắt đầu với điều kiện rỗng, thêm điều kiện để cải thiện chất lượng, cắt tỉa luật trên dữ liệu thích hợp, rồi loại/giảm trọng số các mẫu đã được giải thích theo quy tắc của thuật toán và lặp. Việc loại mọi mẫu được bao phủ và việc chỉ loại mẫu dương là hai thiết kế khác nhau. FOIL gain đánh giá mức tăng độ thuần lớp có xét số mẫu dương còn được giữ; CN2/RIPPER khác nhau về tìm kiếm và cắt tỉa. Luật lấy từ các đường gốc--lá của cùng một cây thường loại trừ nhau trước khi giản lược; bỏ điều kiện khi pruning có thể tạo chồng lấp.
+
+Khi dữ liệu không vừa RAM, RainForest dùng các thống kê đếm thuộc tính--giá trị--lớp (AVC), BOAT dùng các mẫu bootstrap cùng kiểm chứng để giảm số lượt đọc dữ liệu. Khai phá trực quan có thể cho người dùng chọn phép chia qua phân bố lớp rồi kiểm tra lại bằng dữ liệu độc lập. Những chiến lược này nhắm chi phí và sự tương tác, không đổi định nghĩa entropy hay cho phép chọn cây theo test.
+
 \chapter{Phân loại nâng cao và ensemble}\label{phuxe2n-loux1ea1i-nuxe2ng-cao-vuxe0-ensemble}
+
+\textbf{Ký hiệu trong chương.} k trong kNN là số láng giềng; C trong SVM là mức phạt vi phạm, \(\gamma\) là tham số độ rộng kernel RBF. SVM dùng y\ensuremath{\in}\{−1,1\} trong hinge loss, logistic/BCE dùng y\ensuremath{\in}\{0,1\}. \(W_l,b_l\) là trọng số và bias lớp l; \(Z_l\) là đầu vào trước kích hoạt, H là ma trận kích hoạt lớp ẩn, P là ma trận xác suất đầu ra, \(\Delta_l\) là đạo hàm theo \(Z_l\). Trong AdaBoost, t là vòng học, \(\epsilon_t\) là tỷ lệ lỗi có trọng số, \(\alpha_t\) là trọng số learner, khác tốc độ học \(\eta\).
 
 \section{k-nearest neighbors}\label{k-nearest-neighbors}
 
@@ -611,7 +827,7 @@ LAB-CLASS so RBF-SVM với logistic/kNN trên wine, giữ nguyên phép chia d�
 
 Một hidden layer: \(Z_1=XW_1+b_1\), \(H=\tanh Z_1\), \(Z_2=HW_2+b_2\), \(P=\sigma Z_2\). Với BCE trung bình, \(\Delta_2=(P-Y)/n\). Sau đó \(\nabla W_2=H^T\Delta_2\), \(\nabla b_2=\sum_i\Delta_{2i}\); \(\Delta_1=(\Delta_2W_2^T)\odot(1-H^2)\), \(\nabla W_1=X^T\Delta_1\). Đây là chain rule đi ngược đồ thị tính toán, không là một cách tùy ý ``truyền lỗi''.
 
-LAB-MLP dùng mạng 2-3-1 học XOR. Mô hình tuyến tính không tách XOR trong không gian gốc; hidden phi tuyến cho biểu diễn mới. Có 6 trọng số W1, 3 bias hidden, 3 trọng số W2 và 1 bias output, tổng 13 tham số. Sai phân kiểm tra từng tham số trước tập huấn luyện; lưu loss theo iteration. 100\% trên bốn điểm tập huấn luyện chỉ chứng minh ví dụ cơ chế học được, không đo tổng quát hóa.
+LAB-MLP dùng mạng 2--3--1 học XOR. Mô hình tuyến tính không tách được XOR trong không gian gốc; lớp ẩn phi tuyến tạo biểu diễn mới. Có 6 trọng số W1, 3 bias lớp ẩn, 3 trọng số W2 và 1 bias đầu ra, tổng 13 tham số. Sai phân được dùng để kiểm tra gradient theo từng tham số trước khi huấn luyện; loss được lưu qua các bước cập nhật. Kết quả đúng cả bốn điểm học chứng minh cơ chế hoạt động trên ví dụ này, chưa đo khả năng tổng quát hóa.
 
 ReLU giảm một số vấn đề saturation nhưng có dead units; sigmoid/tanh bão hòa cho gradient nhỏ; khởi tạo và chuẩn hóa giúp tối ưu. Batch size, learning rate, số lớp, độ rộng lớp và điều chuẩn tương tác. Early stopping cần tập thẩm định riêng, không dùng tập kiểm tra. MLP của scikit-learn trong LAB-CLASS dùng solver lbfgs trên mẫu nhỏ, khác vòng lặp gradient descent tự cài; hai ví dụ bổ sung chứ không giả cùng optimizer.
 
@@ -677,13 +893,39 @@ Sự đánh đổi bias--variance mô tả sai số do mô hình quá cứng và
 
 Một mẫu bootstrap cỡ n lấy có hoàn lại n lần từ n dòng gốc; vì có lặp, nó thường không chứa mọi dòng gốc. Xác suất một dòng không được chọn là \((1-1/n)^n\), tiến tới \(e^{-1}\approx0.368\). Đó là cơ sở của out-of-bag khi lấy mẫu theo dòng độc lập phù hợp; nếu dữ liệu có nhóm hoặc thời gian thì phải cân nhắc đơn vị lấy mẫu. Random forest bổ sung ngẫu nhiên đặc trưng để giảm sự giống nhau giữa các cây, từ đó tăng lợi ích của việc tổng hợp.
 
+\section{Ký hiệu mạng, hàm kích hoạt và các bước học cần phân biệt}\label{kuxfd-hiux1ec7u-mux1ea1ng-huxe0m-kuxedch-houx1ea1t-vuxe0-cuxe1c-bux1b0ux1edbc-hux1ecdc-cux1ea7n-phuxe2n-biux1ec7t}
+
+Với n mẫu, d đặc trưng, h nút ẩn và một đầu ra: X có shape (n,d), \(W_1\) là (d,h), \(b_1\) là (1,h), H là (n,h), \(W_2\) là (h,1), \(b_2\) là (1,1), P và Y là (n,1). Các bias được cộng theo broadcasting. \(\odot\) chỉ nhân từng phần tử, khác nhân ma trận. \(\Delta_l\) là đạo hàm loss theo giá trị trước hàm kích hoạt ở lớp l; nó không phải phần dư theo mọi quy ước.
+
+Sigmoid \(\sigma(z)=1/(1+e^{-z})\) có đạo hàm \(\sigma(z)[1-\sigma(z)]\); tanh có đạo hàm \(1-\tanh^2z\); ReLU \(\max(0,z)\) có đạo hàm 1 khi z\textgreater0 và 0 khi z\textless0, cần quy ước tại 0. Softmax cho lớp c là \(p_c=e^{z_c}/\sum_je^{z_j}\); khi tính số nên trừ max logit trước phép mũ. BCE dùng y\ensuremath{\in}\{0,1\}: \(L=-n^{-1}\sum_i[y_i\ln p_i+(1-y_i)\ln(1-p_i)]\). Kết hợp sigmoid và BCE cho gradient logit \((P-Y)/n\) như đã dùng.
+
+Một epoch là một lượt qua toàn bộ tập huấn luyện; một bước cập nhật có thể chỉ dùng một minibatch. Nếu có 100 mẫu, batch size=20 và mỗi mẫu được dùng một lần thì một epoch có năm bước cập nhật. Backprop tính gradient bằng quy tắc dây chuyền; bộ tối ưu dùng gradient để cập nhật. Loss không được bảo đảm giảm ở mọi bước SGD hoặc với tốc độ học quá lớn. Early stopping chọn điểm dừng bằng dữ liệu thẩm định; các tham số cuối vẫn cần đánh giá trên test độc lập.
+
+\section{Cụ thể hóa kNN, kernel và logistic}\label{cux1ee5-thux1ec3-huxf3a-knn-kernel-vuxe0-logistic}
+
+Cho điểm cần phân loại x=3.2 và tập (1,A),(2,A),(4,B),(9,B). Khoảng cách lần lượt 2.2,1.2,0.8,5.8. Với k=3, ba láng giềng là 4,2,1 và đa số chọn A. Nếu dùng trọng số \(1/d\), tổng trọng số lớp A là \(1/1.2+1/2.2\approx1.287879\), lớp B là \(1/0.8=1.25\), vẫn chọn A nhưng rất sát. Khi khoảng cách bằng 0 phải có quy tắc riêng; thêm epsilon tùy ý có thể thay kết quả. kNN hồi quy dùng trung bình hoặc trung bình có trọng số của y các láng giềng, khác bỏ phiếu lớp.
+
+Kernel tuyến tính là \(K(x,z)=x^Tz\); đa thức là \((\gamma x^Tz+r)^q\) với cấu hình hợp lệ, q là bậc nguyên; RBF là \(\exp(-\gamma\|x-z\|^2)\). ``Ánh xạ lên chiều cao'' là trực giác, không phải mọi kernel đều cần tạo một ma trận đặc trưng hữu hạn một cách tường minh. Trong soft-margin SVM, support vector có thể nằm trên margin, trong margin hoặc bị phân loại sai; định nghĩa chỉ bằng ``điểm gần biên nhất'' chưa bao quát trường hợp này.
+
+Với logistic, \(\log[p/(1-p)]=b+w^Tx\). Khi tăng đặc trưng j một đơn vị và giữ các đặc trưng khác, odds nhân \(e^{w_j}\) theo mô hình; xác suất không tăng thêm một lượng cố định \(w_j\). Nếu logit=0 thì p=0.5; nếu logit=\(\ln3\) thì p=0.75. Hệ số và odds ratio vẫn cần điều kiện suy luận riêng nếu muốn diễn giải nhân quả.
+
+\section{Các phương pháp nâng cao khác được nêu trong giáo trình}\label{cuxe1c-phux1b0ux1a1ng-phuxe1p-nuxe2ng-cao-khuxe1c-ux111ux1b0ux1ee3c-nuxeau-trong-giuxe1o-truxecnh}
+
+Phân loại đa lớp có thể dùng mô hình nhiều lớp trực tiếp, one-vs-rest với C bộ phân loại hoặc one-vs-one với \(C(C-1)/2\) bộ. Với C=4, hai cách cần lần lượt 4 và 6 bộ. Đầu ra được phối hợp theo điểm/bỏ phiếu; các điểm từ nhiều mô hình không luôn cùng thang. ECOC gán mỗi lớp một mẫu đầu ra nhị phân và học các phân biệt tương ứng; dự đoán lớp theo mẫu gần nhất, nhằm tăng khả năng chịu lỗi của các bộ phân loại con. Đây là cách tổ chức bài toán phân loại, cần chọn và kiểm chứng thiết kế trên dữ liệu.
+
+Case-based reasoning tìm ca quá khứ tương tự, tái sử dụng và điều chỉnh lời giải, rồi lưu ca mới khi đã kiểm chứng. Genetic algorithms mã hóa lời giải/luật thành cá thể, đánh giá độ thích nghi, chọn lọc, lai ghép và đột biến; cần tiêu chí thẩm định để không tối ưu khả năng ghi nhớ. Rough sets nhóm các đối tượng không phân biệt được theo thuộc tính hiện có: xấp xỉ dưới gồm các nhóm chắc chắn nằm trong lớp, xấp xỉ trên gồm các nhóm có thể thuộc lớp; phần chênh là vùng chưa quyết định. Fuzzy rules dùng mức thuộc cho các khái niệm như thu nhập cao, kết hợp bằng phép AND/OR đã chọn rồi phối hợp kết luận. Mức thuộc không tự là xác suất.
+
+Phân loại dựa trên mẫu có thể dùng luật với nhãn ở vế phải hoặc biến mẫu thường xuyên thành đặc trưng cho một bộ phân loại khác. Hướng thứ hai cần chọn mẫu có sức phân biệt, không chỉ support lớn. Trong transfer learning, TrAdaBoost minh họa cách giảm ảnh hưởng các mẫu nguồn không phù hợp và tập trung vào dữ liệu đích; chuyển giao âm xảy ra khi dùng nguồn làm kết quả kém hơn phương án không chuyển giao. Học chủ động cần đánh giá cả chi phí gán nhãn lẫn chất lượng trên mẫu kiểm tra độc lập.
+
 \chapter{Hồi quy và dự báo}\label{hux1ed3i-quy-vuxe0-dux1ef1-buxe1o}
+
+\textbf{Ký hiệu trong chương.} y là đại lượng số cần dự đoán, \(\hat y\) là dự đoán; phần dư ở đây quy ước \(e=y-\hat y\). \(\beta\) hoặc w là hệ số, intercept là \(\beta_0\) hoặc b; \(\epsilon\) là sai số ngẫu nhiên của mô hình. RSS/SSE là tổng bình phương phần dư, MAE và RMSE có cùng đơn vị y. \(R^2\) dùng tổng bình phương quanh trung bình của tập đang chấm điểm. \(\tau\) là mức phân vị; \(\mu_i\) trong Poisson là kỳ vọng số đếm; c trong Tobit là mức kiểm duyệt; i,t trong dữ liệu bảng là thực thể và thời điểm.
 
 \section{Mô hình, giả định và ý nghĩa của hệ số}\label{muxf4-huxecnh-giux1ea3-ux111ux1ecbnh-vuxe0-uxfd-nghux129a-cux1ee7a-hux1ec7-sux1ed1}
 
 Hồi quy dự đoán đại lượng số. Với mô hình tuyến tính \(\hat y_i=b+\sum_jw_jx_{ij}\), phương pháp bình phương tối thiểu cực tiểu hóa tổng bình phương phần dư. Tuyến tính nghĩa là tuyến tính theo tham số; có thể dùng x² hoặc spline làm đặc trưng mà vẫn tuyến tính theo hệ số. Đa thức không tự trở thành một mô hình kinh tế phù hợp; ngoại suy ngoài miền quan sát có thể tăng nhanh vô lý.
 
-Để dự đoán, giả định quan trọng là quan hệ đủ ổn định giữa tập huấn luyện và môi trường dùng. Để suy luận hệ số bằng công thức cổ điển, cần thêm điều kiện về ngoại sinh, cấu trúc sai số, rank và cách lấy mẫu. Phương sai sai số thay đổi không làm tự động mọi dự đoán vô dụng, nhưng làm sai sai số chuẩn theo công thức cổ điển và ảnh hưởng hiệu quả. Phần dư không có trung bình 0 trên tập kiểm tra có thể chỉ drift hoặc mô hình thiếu hệ số chặn, không được kết luận một nguyên nhân duy nhất.
+Để dự đoán, cần quan hệ đủ ổn định giữa dữ liệu huấn luyện và môi trường sử dụng. Để suy luận về hệ số bằng công thức cổ điển, cần thêm điều kiện về ngoại sinh, cấu trúc sai số, hạng ma trận và lấy mẫu. Phương sai sai số thay đổi có thể làm sai công thức sai số chuẩn thông thường và giảm hiệu quả ước lượng, nhưng không tự làm mọi dự đoán vô dụng. Phần dư có trung bình khác 0 trên test có thể liên quan đến thay đổi phân phối, thiếu hệ số chặn hoặc đặc tả chưa phù hợp; cần kiểm tra thêm để xác định nguyên nhân.
 
 Đa cộng tuyến làm hệ số không ổn định: sqft\_above + sqft\_basement gần hoặc bằng sqft\_living trong dữ liệu nhà. Giữ cả ba có thể ít ảnh hưởng dự đoán đã điều chuẩn nhưng không diễn giải hệ số riêng như hiệu ứng giữ các thành phần khác không đổi nếu cấu trúc đại số không cho phép. VIF dựa vào hồi quy một đặc trưng theo các đặc trưng khác; VIF cao là tín hiệu chẩn đoán theo mục tiêu, không là quy tắc tự động xóa cột.
 
@@ -691,7 +933,7 @@ Hồi quy dự đoán đại lượng số. Với mô hình tuyến tính \(\hat
 
 MAE=\(n^{-1}\sum_i|y_i-\hat y_i|\) có cùng đơn vị y, ít nhạy cực trị hơn RMSE. RMSE=\(\sqrt{n^{-1}\sum_i(y_i-\hat y_i)^2}\) phạt mạnh lỗi lớn. \(R^2=1-\sum e_i^2/\sum(y_i-\bar y_{test})^2\) có thể âm trên tập kiểm tra nếu mô hình kém mô hình đối chứng dùng trung bình tập kiểm tra về mặt định nghĩa độ đo. Không nhầm mô hình đối chứng độ đo này với một mô hình được phép nhìn trung bình tập kiểm tra khi triển khai.
 
-Mô hình đối chứng median tập huấn luyện tối ưu MAE hằng số; mean tập huấn luyện tối ưu squared error hằng số. So MAE của mô hình với mô hình đối chứng phù hợp và kiểm tra lỗi theo nhóm giá/khu vực, không chỉ R². MAPE không định nghĩa tốt khi y=0 và thiên lệch theo mức giá; không dùng vì dễ diễn đạt phần trăm mà bỏ điều kiện. Mục tiêu đã lấy log cần xử lý sai lệch khi đổi ngược về thang gốc khi muốn kỳ vọng theo đơn vị gốc.
+Trong các dự đoán hằng số, trung vị của train tối thiểu hóa MAE trên train, trung bình của train tối thiểu hóa sai số bình phương trên train. Khi đánh giá, so với baseline đã học từ train và kiểm tra lỗi theo nhóm giá/khu vực. MAPE không xác định khi y=0 và có thể bị chi phối bởi các giá trị mục tiêu gần 0; không chọn chỉ vì dễ diễn đạt phần trăm. Khi lấy log mục tiêu rồi muốn ước lượng kỳ vọng theo đơn vị gốc, cần xử lý sai lệch do phép đổi ngược.
 
 \section{Dự báo theo thời gian và prediction interval}\label{dux1ef1-buxe1o-theo-thux1eddi-gian-vuxe0-prediction-interval}
 
@@ -714,7 +956,35 @@ Hồi quy đa thức bậc hai dùng các cột 1,x,x² và vẫn tuyến tính 
 
 Độ phức tạp phải được chọn cùng điều chuẩn. Khi độ nhiễu và cỡ mẫu cố định, mô hình khớp hoàn hảo tập học có thể dự báo kém hơn mô hình đơn giản. Kiểm tra phần dư theo thời gian, giá trị dự đoán và các nhóm quan trọng giúp phát hiện dạng sai số mà một chỉ số tổng hợp che khuất.
 
+\section{Các dạng hồi quy trong slide Chương 1}\label{cuxe1c-dux1ea1ng-hux1ed3i-quy-trong-slide-chux1b0ux1a1ng-1}
+
+Ký hiệu \(y_i\) là mục tiêu, \(x_{ij}\) là đặc trưng j của đối tượng i, \(\beta_j\) là hệ số, \(\epsilon_i\) là sai số ngẫu nhiên trong mô hình và \(e_i=y_i-\hat y_i\) là phần dư tính được sau fit. Sai số và phần dư có liên hệ nhưng không phải cùng một đối tượng. Với dữ liệu bảng dùng \(y_{it}\) cho thực thể i tại thời điểm t; chỉ số i,t không được thay bằng thứ tự dòng tùy ý.
+
+\textbf{Biến giả và dạng hàm.} Biến phân loại có M mức thường dùng M−1 biến giả khi mô hình có intercept và muốn tránh phụ thuộc tuyến tính hoàn hảo. Hệ số một mức là chênh lệch so mức tham chiếu khi giữ các biến khác theo mô hình. Với mô hình \(\ln y=\beta_0+\beta_1x+\epsilon\), tăng x một đơn vị làm giá trị theo thang log thay \(\beta_1\); hệ số nhân trên dự đoán theo thang gốc là \(e^{\beta_1}\) trước các vấn đề đổi ngược kỳ vọng. Mô hình \(\ln y=\beta_0+\beta_1\ln x+\epsilon\) có \(\beta_1\) là độ co giãn theo dạng hàm. Cần x,y\textgreater0 khi lấy log. Mô hình có x² là tuyến tính theo hệ số dù quan hệ y--x cong; không gọi mọi đa thức là hồi quy phi tuyến theo tham số.
+
+\textbf{Hồi quy phân vị.} Phân vị có điều kiện mức \(\tau\in(0,1)\) được học bằng loss pinball \(\rho_\tau(u)=u[\tau-\mathbf1(u<0)]\), trong đó \(u=y-\hat y\) và \(\mathbf1\) bằng 1 khi điều kiện đúng, bằng 0 khi sai. Với \(\tau=0.5\), loss bằng một nửa trị tuyệt đối phần dư nên nghiệm dự đoán hằng là trung vị. Với \(\tau=0.9\), dự đoán thấp 2 đơn vị có loss \(0.9(2)=1.8\); dự đoán cao 2 có loss \((-2)(0.9-1)=0.2\). Mô hình phạt dự đoán thấp mạnh hơn để học phía trên phân phối. Hai phân vị dự đoán có thể tạo khoảng, nhưng phải kiểm tra tỷ lệ bao phủ và hiện tượng các đường phân vị cắt nhau.
+
+\textbf{Poisson cho dữ liệu đếm.} Giả sử \(Y_i\mid x_i\sim\operatorname{Poisson}(\mu_i)\) và \(\ln\mu_i=\beta_0+x_i^T\beta\). Khi đó \(P(Y_i=y)=e^{-\mu_i}\mu_i^y/y!\) với y=0,1,\ldots; trung bình và phương sai có điều kiện đều bằng \(\mu_i\) theo mô hình. Nếu \(\beta_0=\ln2\) và một hệ số bằng \(\ln1.5\), khi đặc trưng đó tăng từ 0 lên 1 thì số đếm kỳ vọng tăng từ 2 lên 3. Với mức phơi nhiễm khác nhau, có thể dùng log exposure làm offset đã biết. Quá phân tán hoặc quá nhiều số 0 có thể khiến Poisson cơ bản không phù hợp; không dùng chỉ vì y được lưu dạng số nguyên.
+
+\textbf{Tobit cho kiểm duyệt.} Mô hình đơn giản có đại lượng tiềm ẩn \(y_i^*=x_i^T\beta+\epsilon_i\), nhưng quan sát \(y_i=\max(c,y_i^*)\) khi kiểm duyệt trái tại c.~Các giá trị dưới c đều được ghi ở c; phần này đóng góp xác suất khối chứ không phải mật độ tại từng giá trị bị che. Ví dụ c=0 và các giá trị tiềm ẩn (-1,0.5,2) cho quan sát (0,0.5,2). Đây khác cắt cụt mẫu, nơi các quan sát dưới c biến mất hẳn, và khác dữ liệu tự nhiên có nhiều số 0 do một quyết định tham gia riêng. Tobit cổ điển còn có các giả định về sai số cần được xem xét.
+
+\textbf{Hồi quy robust.} Huber loss dùng \(\rho_\delta(e)=e^2/2\) khi \(|e|\leq\delta\) và \(\delta(|e|-\delta/2)\) ở ngoài. Với \(\delta=1\), e=0.5 cho loss=0.125, e=3 cho loss=2.5 thay vì 4.5 của half-squared loss. Nó giảm ảnh hưởng của phần dư lớn nhưng không bảo đảm chống được mọi điểm có leverage cao. Hồi quy robust thay hàm mục tiêu; sai số chuẩn robust thay cách ước lượng bất định, thường giữ nguyên hệ số OLS. Hai nghĩa ``robust'' này không được dùng lẫn.
+
+\textbf{PCR.} Principal component regression học tâm/scaler và PCA trên train, chọn số thành phần bằng thẩm định, rồi hồi quy y theo các tọa độ chính. Khi dự đoán phải dùng đúng phép đổi đã học. Thành phần ít phương sai vẫn có thể chứa tín hiệu y, nên PCR không tự tối ưu dự đoán chỉ nhờ giữ phần lớn phương sai X. PCA, chọn số thành phần và hồi quy phải cùng nằm trong CV.
+
+\section{Hồi quy dữ liệu bảng và chuỗi thời gian}\label{hux1ed3i-quy-dux1eef-liux1ec7u-bux1ea3ng-vuxe0-chuux1ed7i-thux1eddi-gian}
+
+Pooled OLS dùng dạng \(y_{it}=\beta_0+x_{it}^T\beta+\epsilon_{it}\) mà không đưa hiệu ứng riêng thực thể vào phần trung bình. Fixed effects dùng \(y_{it}=a_i+x_{it}^T\beta+\epsilon_{it}\); trừ trung bình theo thực thể cho \(y_{it}-\bar y_i=(x_{it}-\bar x_i)^T\beta+(\epsilon_{it}-\bar\epsilon_i)\). Biến không đổi theo thời gian của một thực thể biến mất sau phép trừ này, nên không thể ước lượng riêng hệ số của nó bằng within estimator chỉ từ dữ liệu đó.
+
+Ví dụ thực thể A có x=(1,2), y=(3,5); B có x=(1,2), y=(7,9). Cả hai có x đã trừ trung bình bằng (-0.5,0.5) và y đã trừ trung bình bằng (-1,1). Hệ số within là \(\beta=\sum\tilde x\tilde y/\sum\tilde x^2=2/1=2\). Hiệu ứng riêng ước lượng từ \(\bar y_i-2\bar x_i\) cho A bằng 1 và B bằng 5. Ví dụ cho thấy chênh lệch mức giữa thực thể được tách khỏi biến thiên trong thực thể.
+
+Random effects viết \(a_i=\beta_0+u_i\) và đặt cấu trúc hiệp phương sai để học cả biến thiên giữa và trong thực thể; một giả định trọng tâm trong dạng cổ điển là \(E[u_i\mid X_i]=0\). FE cho phép hiệu ứng riêng tương quan với các biến giải thích nhưng không tự giải quyết mọi nội sinh thay đổi theo thời gian. Sai số trong cùng thực thể thường phụ thuộc, nên suy luận cần cách ước lượng bất định phù hợp. Hiệu ứng thời gian có thể bổ sung để kiểm soát cú sốc chung. Chọn mô hình theo mục tiêu và giả định, không chỉ theo R²; đánh giá dự đoán phải xét thực thể/thời kỳ mới như thiết kế ở Chương 11.
+
+Hồi quy chuỗi thời gian có thể dùng xu hướng, mùa vụ và độ trễ. Với \(y_t=\beta_0+\phi y_{t-1}+\epsilon_t\), dự báo một bước dùng y gần nhất đã biết; dự báo nhiều bước có thể phải dùng dự báo trước làm đầu vào. Tự tương quan và thay đổi chế độ ảnh hưởng sai số, kiểm định và khả năng ngoại suy. ARIMA, mô hình trạng thái, hồi quy sống sót và các GLM khác là các hướng mở rộng trong tổng quan phương pháp thống kê của giáo trình; không thể chọn chỉ từ tên mô hình mà bỏ phân phối mục tiêu, kiểm duyệt, thời điểm và thiết kế lấy mẫu.
+
 \chapter{Đánh giá, chọn mô hình và giới hạn thống kê}\label{ux111uxe1nh-giuxe1-chux1ecdn-muxf4-huxecnh-vuxe0-giux1edbi-hux1ea1n-thux1ed1ng-kuxea}
+
+\textbf{Ký hiệu trong chương.} TP/FP/FN/TN là các số đếm sau khi đã chọn lớp dương. Precision và recall có mẫu số khác nhau; P,R trong \(F_\beta\) viết tắt hai chỉ số này. p là xác suất dự báo lớp dương; \(C_{FP},C_{FN}\) là chi phí lỗi trong mô hình quyết định đã nêu. CV k phần chia dữ liệu, khác k láng giềng/cụm. Inner/outer là vòng lựa chọn/đánh giá của nested CV; train/validation/test là các vai trò, không tự được xác định chỉ bằng tỷ lệ chia.
 
 \section{Thiết kế cách chia tập trước khi chọn chỉ số}\label{thiux1ebft-kux1ebf-cuxe1ch-chia-tux1eadp-trux1b0ux1edbc-khi-chux1ecdn-chux1ec9-sux1ed1}
 
@@ -774,7 +1044,23 @@ Giả sử có 800 mẫu huấn luyện và 200 mẫu kiểm tra cuối, dự đ
 
 Trong chuỗi thời gian, phần huấn luyện phải đứng trước phần thẩm định, và khoảng cách giữa hai phần có thể cần tăng khi nhãn tích lũy trong một cửa sổ tương lai. Trong dữ liệu khách lặp, chia theo nhóm cần giữ toàn bộ một khách về cùng phía nếu mục tiêu là khách mới. Không có một thao tác shuffle nào tự giải quyết đồng thời hai cấu trúc này.
 
+\section{Các độ đo và quy trình so sánh còn thiếu}\label{cuxe1c-ux111ux1ed9-ux111o-vuxe0-quy-truxecnh-so-suxe1nh-cuxf2n-thiux1ebfu}
+
+Error rate bằng \((FP+FN)/n=1-\text{accuracy}\). Với lớp dương đã xác định, FPR=\(FP/(FP+TN)=1-\text{specificity}\), FNR=\(FN/(TP+FN)=1-\text{recall}\). Tổng quát \(F_\beta=(1+\beta^2)PR/(\beta^2P+R)\), trong đó P là precision, R là recall và \(\beta>0\) điều chỉnh trọng tâm: \(\beta>1\) nhấn recall, \(\beta<1\) nhấn precision. Ký hiệu P,R trong công thức này không phải hai phân phối trong KL.
+
+Với TP=8,FP=2,FN=4,TN=86 ở ví dụ trước, FPR=2/88≈0.022727, FNR=4/12=1/3. \(F_2=5TP/(5TP+4FN+FP)=40/58\approx0.689655\). F1 hoặc F2 không có tính tối ưu phổ quát cho mọi dữ liệu mất cân bằng; chọn độ đo theo chi phí, ngân sách và lớp quan tâm. Một mô hình có AUC=0.5 chưa có khả năng xếp hạng hơn mức ngẫu nhiên theo chỉ số đó, nhưng không từ riêng con số này kết luận mọi tính chất dự đoán đều ngẫu nhiên.
+
+Để tính ROC bằng tay, sắp điểm mô hình giảm dần, đi từ ngưỡng trên điểm lớn nhất xuống dưới điểm nhỏ nhất, tính TP/FP tích lũy rồi chia tổng dương/âm để được TPR/FPR. Những điểm bằng nhau phải được xử lý cùng ngưỡng. AUC có thể tính từ diện tích hình thang của đường ROC hoặc xác suất xếp hạng một dương cao hơn một âm, với tie được tính nửa trong quy ước phổ biến. Đường PR cũng đổi theo ngưỡng nhưng dùng precision và recall, nên thể hiện rõ sự thay đổi precision khi lớp dương hiếm.
+
+Random subsampling lặp các phép holdout khác nhau rồi tổng hợp; leave-one-out dùng n vòng, mỗi vòng giữ một mẫu. Chúng có chi phí và cấu trúc phụ thuộc khác nhau, không mặc định tốt hơn CV k phần. Bootstrap lấy có hoàn lại; ước lượng .632 trong sách phối hợp sai số trên tập học và sai số ngoài bootstrap theo trọng số 0.368 và 0.632 trong cơ chế cụ thể. Đó là một bộ ước lượng, không phải công thức áp cho bất kỳ hai con số train/test nào.
+
+Khi so hai mô hình trên cùng dữ liệu, nên so chênh lệch ghép cặp theo đơn vị độc lập hoặc theo thiết kế đánh giá. Các phần CV có train chồng lấp nên t-test coi mọi điểm CV độc lập có thể cho độ tin cậy quá mức. McNemar dùng các trường hợp hai bộ phân loại bất đồng trên cùng test và vẫn cần điều kiện lấy mẫu phù hợp; không dùng nó để sửa mô hình sau khi đã xem test. Cỡ hiệu ứng, bất định và chi phí đều cần được báo cùng p-value nếu làm kiểm định.
+
+Grid search duyệt các điểm trong lưới đã định; random search lấy mẫu các cấu hình từ miền/phân phối đã định. Tăng ngân sách tìm kiếm có thể tăng mức lạc quan của điểm tốt nhất trên cùng validation. Tất cả lựa chọn, kể cả đặc trưng, số chiều, ngưỡng và calibration, là một phần quy trình cần được đánh giá. SMOTE nội suy mẫu thiểu số trong không gian đặc trưng; phải thực hiện bên trong train của từng vòng, kiểm tra tính hợp lệ của biến phân loại và không làm thay tỷ lệ test bằng cách tạo mẫu nhân tạo trước chia tập.
+
 \chapter{Phân cụm từ phân hoạch đến mật độ}\label{phuxe2n-cux1ee5m-tux1eeb-phuxe2n-houx1ea1ch-ux111ux1ebfn-mux1eadt-ux111ux1ed9}
+
+\textbf{Ký hiệu trong chương.} k là số cụm khi phân hoạch, \(C_j\) là tập điểm của cụm j, \(z_i\) là nhãn gán, \(\mu_j\) là centroid; medoid là một quan sát trong dữ liệu. \(d(x,y)\) là độ bất tương đồng được chọn, J/SSE là hàm mục tiêu k-means. Trong DBSCAN, eps là bán kính và min\_samples là số điểm tối thiểu với quy ước tính cả điểm xét; \(N_\epsilon(p)\) là tập lân cận của p.~Trong CF, N là số điểm, LS là tổng vector, SS là tổng bình phương chuẩn. a(i),b(i) là hai khoảng cách trung bình của silhouette, không phải hai điểm.
 
 \section{Mục tiêu không giám sát và độ tương đồng}\label{mux1ee5c-tiuxeau-khuxf4ng-giuxe1m-suxe1t-vuxe0-ux111ux1ed9-tux1b0ux1a1ng-ux111ux1ed3ng}
 
@@ -871,7 +1157,27 @@ Hai điểm lõi 0.1 và 0.2 nối nhau nên cùng cụm và nhận hai điểm 
 
 Core distance trong OPTICS là khoảng cách đủ để chứa min\_samples điểm; reachability của một điểm từ một điểm lõi trước đó lấy giá trị lớn hơn giữa core distance của điểm lõi và khoảng cách hai điểm. Sắp thứ tự theo reachability giúp nhìn các vùng đặc và thưa ở nhiều mức, sau đó mới trích cụm bằng quy tắc đã chọn.
 
+\section{Định nghĩa chặt các bước gán cụm và thước đo}\label{ux111ux1ecbnh-nghux129a-chux1eb7t-cuxe1c-bux1b0ux1edbc-guxe1n-cux1ee5m-vuxe0-thux1b0ux1edbc-ux111o}
+
+Trong k-means, \(z_i\in\{1,\ldots,k\}\) là nhãn cụm của điểm i, \(\mu_j\) là vector tâm cụm j. Bước gán tính \(z_i=\arg\min_j\|x_i-\mu_j\|^2\); bước cập nhật tính \(\mu_j=|C_j|^{-1}\sum_{i\in C_j}x_i\) khi cụm không rỗng. J/SSE cộng \textbf{bình phương} khoảng cách; dùng khoảng cách không bình phương thì trung bình không còn là nghiệm tối ưu tổng quát. Chọn nhiều lần khởi tạo cần so cùng objective sau hội tụ; thời gian dừng, độ thay đổi tâm và thay đổi nhãn là các tiêu chuẩn dừng liên quan nhưng khác nhau.
+
+Với phân cấp, single linkage là \(\min_{x\in A,y\in B}d(x,y)\), complete là max của các cặp, average là \(\sum_{x\in A,y\in B}d(x,y)/(|A||B|)\). Các cách này khác khoảng cách giữa hai centroid. Cắt dendrogram ở độ cao h tạo các nhóm theo những lần gộp đã xảy ra dưới h; có thể xây cây không biết k trước, nhưng vẫn cần tiêu chí chọn mức cắt để có phân hoạch cuối. Phân cấp xác suất trong sách đánh giá việc gộp bằng mô hình/hợp lý thống kê thay vì chỉ một linkage hình học, nhằm gắn cấu trúc cây với giả định sinh dữ liệu.
+
+Đối với silhouette, \(a(i)=\sum_{j\in C(i),j\ne i}d(i,j)/(|C(i)|-1)\): loại chính i khỏi mẫu số. \(b(i)\) là giá trị nhỏ nhất của khoảng cách trung bình từ i tới mọi điểm của từng cụm khác. Ví dụ cụm một chiều \{0,2\} và \{8,10\}, tại i=0 có a=2, hai khoảng cách tới cụm khác là 8 và 10 nên b=9, silhouette=7/9≈0.777778. Cụm singleton thường được gán silhouette bằng 0 theo quy ước phần mềm; công thức a với mẫu số 0 tự nó không xác định.
+
+Davies--Bouldin dùng độ phân tán trung bình \(s_j\) của cụm j quanh tâm và khoảng cách tâm \(M_{jl}\): \[DB=\frac1k\sum_j\max_{l\ne j}\frac{s_j+s_l}{M_{jl}}.\] Calinski--Harabasz dùng \(W=\sum_j\sum_{i\in C_j}\|x_i-\mu_j\|^2\) và \(B=\sum_j|C_j|\|\mu_j-\bar x\|^2\), rồi tính \(CH=[B/(k-1)]/[W/(n-k)]\) khi các mẫu số phù hợp. Với \{0,2\} và \{8,10\}, các tâm là 1,9, \(s_1=s_2=1\), nên DB=2/8=0.25; W=4, B=64, n=4, k=2 nên CH=32. Hai chỉ số thiên về cấu trúc gọn quanh tâm, cần thận trọng với cụm phi lồi.
+
+Đánh giá ngoại tại dùng nhãn đối chiếu, chẳng hạn ARI/NMI hoặc các đếm cặp điểm. Với bảng liên hợp giữa cụm và nhãn có ô \(n_{ab}\), tổng hàng \(n_{a+}\), cột \(n_{+b}\), đặt \(I=\sum_{ab}\binom{n_{ab}}2\), \(A=\sum_a\binom{n_{a+}}2\), \(B=\sum_b\binom{n_{+b}}2\), \(T=\binom n2\). Khi mẫu số khác 0, \[ARI=\frac{I-AB/T}{(A+B)/2-AB/T}.\] Đổi tên cụm không đổi các đếm này. Đánh giá tương đối so cấu hình/thuật toán/độ ổn định trên cùng thiết kế; nó không đồng nghĩa bắt buộc kiểm định giả thuyết. Nhãn đối chiếu cũng có thể đo một khía cạnh khác mục tiêu phân cụm nên phải giải thích quan hệ.
+
+\section{Kiểm tra xu hướng phân cụm và DENCLUE}\label{kiux1ec3m-tra-xu-hux1b0ux1edbng-phuxe2n-cux1ee5m-vuxe0-denclue}
+
+Một thuật toán như k-means vẫn trả k nhóm cho dữ liệu ngẫu nhiên đều; vì vậy cần kiểm tra xu hướng phân cụm trước khi đặt tên nghiệp vụ. Theo quy ước Hopkins gần cách trình bày trong giáo trình, lấy m điểm ngẫu nhiên trong miền tham chiếu và đo các khoảng cách u tới dữ liệu; lấy m điểm thật và đo khoảng cách w tới láng giềng khác chính nó. Đặt \(H_{book}=\sum w/(\sum u+\sum w)\). Dữ liệu gần đều thường cho giá trị quanh 0.5; dữ liệu có tụ nhóm có thể cho giá trị gần 0 theo quy ước này. Một số tài liệu/phần mềm dùng đại lượng bù \(1-H_{book}\) nên giá trị gần 1 mới chỉ tụ nhóm. Phải ghi miền tham chiếu, cách lấy mẫu và quy ước; nếu lấy cả hai loại điểm từ đúng các quan sát mà không tạo điểm tham chiếu thì đã đổi phép kiểm tra.
+
+DENCLUE ước lượng mật độ bằng các hàm ảnh hưởng, thường là kernel Gaussian. Dạng KDE một chiều là \(\hat f_h(x)=(nh)^{-1}\sum_iK[(x-x_i)/h]\), với K có tích phân 1 và h\textgreater0 là độ rộng làm trơn. Từ mỗi điểm, thuật toán đi theo hướng tăng mật độ để đến cực đại cục bộ gọi là density attractor; các cực đại dưới ngưỡng mật độ bị xem là nhiễu theo mô hình, còn các cực đại đủ cao nối được qua vùng mật độ đủ cao có thể cùng cụm. h quá nhỏ dễ tạo nhiều đỉnh cục bộ, quá lớn có thể gộp cấu trúc. Khác DBSCAN đếm lân cận theo eps, DENCLUE dùng bề mặt mật độ ước lượng; cả hai vẫn cần chọn biểu diễn và tham số.
+
 \chapter{Phân cụm nâng cao: mô hình, lưới và ràng buộc}\label{phuxe2n-cux1ee5m-nuxe2ng-cao-muxf4-huxecnh-lux1b0ux1edbi-vuxe0-ruxe0ng-buux1ed9c}
+
+\textbf{Ký hiệu trong chương.} K là số thành phần hỗn hợp, \(\pi_k\) là trọng số trộn không âm cộng bằng 1, \(\mu_k,\Sigma_k\) là trung bình và hiệp phương sai. \(r_{ik}\) là responsibility và \(N_k\) là tổng responsibility cột k. Trong fuzzy c-means, \(u_{ik}\) là mức thuộc, \(c_k\) là tâm và m\textgreater1 là số mũ làm mờ. p trong AIC/BIC là số tham số tự do; \(\ell\) là log-likelihood. Trong spectral, W là ma trận tương đồng, D là ma trận bậc chéo và I là ma trận đơn vị, khác tập dữ liệu D của chương khác.
 
 \section{GMM và thuật toán EM}\label{gmm-vuxe0-thuux1eadt-touxe1n-em}
 
@@ -930,7 +1236,28 @@ STING giữ thống kê ở nhiều độ phân giải lưới; CLIQUE tìm các
 
 Với must-link A--B, B--C và cannot-link A--C, không có nghiệm vì must-link buộc A,B,C cùng một thành phần. Ngược lại, cannot-link A--B và B--C không suy ra cannot-link A--C. Trước phân cụm có ràng buộc, kiểm tra tính nhất quán của các thành phần must-link giúp phát hiện trường hợp vô nghiệm từ dữ liệu ràng buộc.
 
+\section{Hoàn chỉnh công thức EM và cách đọc AIC/BIC}\label{houxe0n-chux1ec9nh-cuxf4ng-thux1ee9c-em-vuxe0-cuxe1ch-ux111ux1ecdc-aicbic}
+
+Với d chiều, \(\mathcal N(x\mid\mu,\Sigma)=(2\pi)^{-d/2}|\Sigma|^{-1/2}\exp[-(x-\mu)^T\Sigma^{-1}(x-\mu)/2]\) khi hiệp phương sai xác định dương. \(\pi_k\) là trọng số trộn, \(r_{ik}\) là xác suất hậu nghiệm điểm i thuộc thành phần k, \(N_k=\sum_i r_{ik}\) là cỡ mẫu mềm. Sau khi tính r ở bước E, bước M cập nhật \[\pi_k=N_k/n,\qquad \mu_k=\frac{\sum_i r_{ik}x_i}{N_k},\qquad
+\Sigma_k=\frac{\sum_i r_{ik}(x_i-\mu_k)(x_i-\mu_k)^T}{N_k}.\] Trung bình \(\mu_k\) trong công thức hiệp phương sai là \textbf{trung bình mới} của cùng bước M. Log-likelihood là \(\ell=\sum_i\ln[\sum_k\pi_k\mathcal N(x_i\mid\mu_k,\Sigma_k)]\). Tính tổng xác suất quá nhỏ nên dùng log-sum-exp; \(N_k=0\) hoặc ma trận suy biến cần xử lý chứ không tiếp tục chia.
+
+Trong AIC/BIC, p là \textbf{số tham số tự do}, không mặc định bằng số đặc trưng d.~GMM K thành phần với hiệp phương sai đầy đủ có \(p=(K-1)+Kd+K d(d+1)/2\); K−1 là số trọng số độc lập do tổng bằng 1. Ví dụ K=2,d=2 cho p=1+4+6=11. Nếu n=100 và \(\ell=-120\) thì AIC=262, BIC≈290.656872. Phải dùng cùng dữ liệu, cùng định nghĩa likelihood và mô hình ước lượng thích hợp khi so; covariance dạng diagonal/tied/spherical làm số tham số khác.
+
+Ở ví dụ EM một chiều trước, tổng responsibility của thành phần đầu là 2. Tổng có trọng số \(\sum_i r_{i1}x_i\approx-2.689649\) nên trung bình mới khoảng -1.344825; tổng bình phương lệch có trọng số khoảng 1.382893 nên phương sai mới khoảng 0.691447. Hiển thị đủ hai tổng này giúp kiểm tra vì sao không được lấy trung bình của riêng các điểm có nhãn cứng thuộc thành phần đầu.
+
+\section{Biclustering, spectral và các phép giảm chiều trong slide}\label{biclustering-spectral-vuxe0-cuxe1c-phuxe9p-giux1ea3m-chiux1ec1u-trong-slide}
+
+Bicluster tìm tập hàng I và tập cột J có cấu trúc chung, không nhất thiết giữ toàn bộ cột. Ví dụ các hàng (1,2,100), (2,3,-100), (50,70,0) có hai hàng đầu cùng tăng một đơn vị trên hai cột đầu nhưng khác mạnh ở cột ba. Một bicluster có thể là giá trị hằng, hằng theo hàng/cột, dịch chuyển/co giãn nhất quán hoặc cùng xu hướng. Với dữ liệu gene, I có thể là gene, J là điều kiện; tìm bằng tối ưu hoặc liệt kê có ràng buộc cần kiểm soát quy mô và kết quả tình cờ. Bicluster có thể chồng lấp, khác một phân hoạch cứng toàn bảng.
+
+Spectral clustering xây ma trận tương đồng đối xứng W, đặt đường chéo 0 theo cấu hình và \(D_{ii}=\sum_jW_{ij}\). Với các bậc dương, tạo \(L_{sym}=I-D^{-1/2}WD^{-1/2}\), lấy k vector riêng ứng với trị riêng nhỏ nhất làm cột, chuẩn hóa mỗi hàng về độ dài 1 rồi phân cụm các hàng trong không gian mới. Cách dùng các vector riêng lớn nhất của \(D^{-1/2}WD^{-1/2}\) là biểu diễn tương đương tương ứng. Nút bậc 0 cần quy tắc riêng. Kết quả phụ thuộc cách xây graph, scale tương đồng và k; ma trận toàn cặp có thể tốn O(n²) bộ nhớ.
+
+t-SNE ưu tiên bảo toàn cấu trúc láng giềng để trực quan hóa, nhạy seed/perplexity và không bảo đảm khoảng cách xa hoặc kích thước các đám trên hình phản ánh đúng dữ liệu gốc. UMAP xây quan hệ láng giềng và tối ưu biểu diễn thấp chiều, cũng phụ thuộc metric và siêu tham số. Autoencoder học bộ mã hóa--giải mã để giảm loss tái tạo; nút thắt tạo biểu diễn thấp chiều nhưng còn cần kiểm tra nhiệm vụ sau đó. Chạy k-means trên một hình nhúng 2D có thể khai thác méo do phép nhúng; cần đánh giá ở biểu diễn phù hợp và qua độ ổn định. Các mục này bổ sung nguyên lý theo slide, không phải xác nhận đã thực nghiệm cả ba trên notebook hiện có.
+
+Đồ thị có thể đo gần theo đường đi ngắn, tập láng giềng chung hoặc xác suất bước đi; nhóm theo cut hay modularity là các mục tiêu khác nhau. Ràng buộc còn có thể đặt trên kích thước/cân bằng cụm, vị trí tâm, thuộc tính và vật cản. Có ràng buộc chỉ ảnh hưởng mô hình, có ràng buộc cho phép tỉa tìm kiếm; phải kiểm tra tính khả thi và xem chúng là cứng hay có phạt mềm. Khoảng cách tránh vật cản cần mô hình hình học/đường đi, không chỉ thêm một cannot-link cho mọi cặp ở hai phía nếu thực tế vẫn có tuyến hợp lệ.
+
 \chapter{Phát hiện ngoại lệ}\label{phuxe1t-hiux1ec7n-ngoux1ea1i-lux1ec7}
+
+\textbf{Ký hiệu trong chương.} k là số láng giềng theo LOF, \(N_k(p)\) là tập láng giềng có quy tắc xử lý hòa, k-distance(o) đo tại chính o. reach là khoảng cách tiếp cận, lrd là mật độ tiếp cận cục bộ, LOF là tỷ số mật độ so láng giềng. Trong Isolation Forest, \(\psi\) là cỡ mẫu con, h là độ dài đường đi, c là hệ số chuẩn hóa theo cỡ mẫu, không phải mật độ copula. Ngưỡng, điểm liên tục và nhãn cảnh báo là ba đại lượng khác nhau.
 
 \section{Loại ngoại lệ và nguồn bằng chứng}\label{loux1ea1i-ngoux1ea1i-lux1ec7-vuxe0-nguux1ed3n-bux1eb1ng-chux1ee9ng}
 
@@ -946,7 +1273,7 @@ kNN distance lấy khoảng cách tới láng giềng thứ k hoặc trung bình
 
 \section{Isolation Forest và One-Class SVM}\label{isolation-forest-vuxe0-one-class-svm}
 
-Isolation Forest chia ngẫu nhiên đặc trưng và split value; điểm dễ cô lập có path ngắn. Điểm đánh giá chuẩn hóa theo chiều dài đường đi kỳ vọng trong cây ngẫu nhiên, không đo xác suất gian lận. Subsample giúp giảm chi phí và hiệu ứng che lấp lẫn nhau giữa các ngoại lệ (masking). \texttt{contamination} chọn ngưỡng theo giả định; đặt 5\% rồi thấy xấp xỉ 5\% flagged không là phát hiện một tỷ lệ bất thường thật.
+Isolation Forest chọn ngẫu nhiên đặc trưng và ngưỡng tách; điểm dễ cô lập có đường đi ngắn. Điểm bất thường được chuẩn hóa theo độ dài đường đi tham chiếu, không phải xác suất gian lận. Lấy mẫu con giúp giảm chi phí và hạn chế việc các ngoại lệ che lấp lẫn nhau (masking). \texttt{contamination} đặt ngưỡng theo giả định; chọn 5\% rồi thu được gần 5\% cảnh báo không chứng minh tỷ lệ bất thường thật bằng 5\%.
 
 One-Class SVM tìm miền bao phủ dữ liệu theo kernel, nu liên quan giới hạn tỷ lệ lỗi trên tập huấn luyện và support vectors theo điều kiện tối ưu, không đồng nhất chính xác với mọi tỷ lệ điểm ngoại lệ dự đoán. Thang đo/gamma quyết định hình dạng miền. Khi số chiều lớn, phép chiếu ngẫu nhiên hoặc phát hiện ngoại lệ trong không gian con có thể hữu ích, nhưng tạo thêm cơ hội chọn mẫu tình cờ; cần giải thích được đặc trưng nào tạo bất thường.
 
@@ -967,7 +1294,42 @@ Isolation Forest dùng điểm nguyên lý \(s(x)=2^{-E[h(x)]/c(\psi)}\), với 
 
 Ứng dụng cần ghi bối cảnh. Doanh thu 100 triệu có thể cực trị toàn cục nhưng bình thường với cửa hàng lớn; một chuỗi giao dịch mỗi lần nhỏ có thể tạo ngoại lệ tập thể khi lặp quá dày. Một quy trình phù hợp là tạo điểm cảnh báo, chọn ngưỡng theo ngân sách kiểm tra, xác minh mẫu cảnh báo, thu nhãn đáng tin cậy và đánh giá lại. Tự xóa mọi cảnh báo có thể làm mất chính sự kiện cần nghiên cứu.
 
+\section{Ví dụ LOF có đủ khoảng cách và mật độ trung gian}\label{vuxed-dux1ee5-lof-cuxf3-ux111ux1ee7-khoux1ea3ng-cuxe1ch-vuxe0-mux1eadt-ux111ux1ed9-trung-gian}
+
+Cho bốn điểm một chiều 0,1,2,10 và k=2; tìm hai láng giềng \textbf{khác chính điểm đang xét}. k-distance của một điểm là khoảng cách tới láng giềng thứ k, không phải khoảng cách tới điểm có giá trị k. Với tập không gây hòa ở ranh giới cần thêm láng giềng, kết quả là:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule\noalign{}
+Điểm p & Hai láng giềng & k-distance(p) & lrd(p) & LOF(p) \\
+\midrule\noalign{}
+
+0 & 1,2 & 2 & 2/3 & 0.875 \\
+1 & 0,2 & 1 & 1/2 & 4/3 \\
+2 & 1,0 & 2 & 2/3 & 0.875 \\
+10 & 2,1 & 9 & 2/17 & 119/24 \\
+
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+}
+
+Tại p=10, reachability tới 2 là \(\max\{k\text{-distance}(2),|10-2|\}=\max(2,8)=8\); tới 1 là \(\max(1,9)=9\). Trung bình bằng 8.5 nên lrd=1/8.5=2/17. Mật độ hai láng giềng là 2/3 và 1/2; LOF bằng \([(2/3)/(2/17)+(1/2)/(2/17)]/2=119/24\approx4.958333\). Điểm này thưa rõ so các láng giềng theo k đã chọn, nhưng nhãn ``sai dữ liệu'' vẫn cần xác minh ngoài thuật toán.
+
+Trong công thức Isolation Forest, \(h(x)\) là số bước tách để cô lập x, \(E[h(x)]\) là trung bình qua các cây, \(\psi\) là cỡ mẫu con. Chuẩn hóa tham chiếu là \(c(\psi)=2H_{\psi-1}-2(\psi-1)/\psi\) với \(H_m=\sum_{j=1}^m1/j\) và \(\psi\geq2\); đây là ký hiệu số điều hòa, khác entropy H. Các thư viện có thể xấp xỉ số điều hòa. Điểm s lớn theo công thức nguyên lý biểu thị đường đi ngắn hơn; không nhầm với chiều lớn/nhỏ của điểm mà API đã đổi dấu.
+
+\section{Đủ các họ phương pháp ngoại lệ trong slide và sách}\label{ux111ux1ee7-cuxe1c-hux1ecd-phux1b0ux1a1ng-phuxe1p-ngoux1ea1i-lux1ec7-trong-slide-vuxe0-suxe1ch}
+
+Ngoại lệ dựa trên cụm có ba hướng: điểm không thuộc cụm, điểm xa cụm gần nhất hoặc cả một cụm nhỏ/thưa khác các cụm lớn. Với hướng khoảng cách, có thể so \(d(x,\mu_C)\) với khoảng cách trung bình của các điểm trong cụm C để tránh dùng một ngưỡng chung cho mọi mật độ. Ví dụ khoảng cách 6 so mức trung bình 2 cho tỷ số 3. Nó là một điểm cảnh báo tương đối, không mặc nhiên có xác suất đuôi tương ứng quy tắc ba sigma. Nhóm khách ít người có thể là phân khúc hợp lệ; coi mọi cụm nhỏ là ngoại lệ cần giả định và kiểm chứng.
+
+Phương pháp thống kê tham số giả định dạng phân phối, còn phi tham số có thể dùng histogram hoặc KDE để ước lượng vùng mật độ thấp. Tham số độ rộng kernel hoặc bin ảnh hưởng mạnh số cảnh báo. Phương pháp khoảng cách có thể xác định ngoại lệ khi có quá ít láng giềng trong bán kính R; đếm theo vòng lặp lồng nhau tốn O(n²), các cấu trúc chỉ mục/lưới có thể giảm chi phí trong điều kiện phù hợp. Dùng phân cụm trước có thể nén việc so sánh nhưng chất lượng phụ thuộc chính thuật toán cụm.
+
+Phát hiện theo bối cảnh tách biến xác định bối cảnh, như mùa/vùng, khỏi biến hành vi, như nhiệt độ/doanh số, rồi đánh giá bất thường có điều kiện theo bối cảnh. Ngoại lệ tập thể cần mô hình liên hệ/thứ tự, chẳng hạn nhiều giao dịch nhỏ xuất hiện dồn dập; chấm từng số tiền riêng có thể bỏ sót. Trong số chiều lớn, có thể tìm điểm nổi bật theo không gian con hoặc theo góc/tổ hợp thuộc tính; phải kiểm soát việc thử nhiều không gian và giải thích vì sao tổ hợp được chọn có ý nghĩa. Các thuật toán đồng ý với nhau chỉ là bằng chứng ổn định theo mô hình, không thay nhãn xác minh.
+
 \chapter{Chuỗi, văn bản, đồ thị và dữ liệu phức tạp}\label{chuux1ed7i-vux103n-bux1ea3n-ux111ux1ed3-thux1ecb-vuxe0-dux1eef-liux1ec7u-phux1ee9c-tux1ea1p}
+
+\textbf{Ký hiệu trong chương.} \(y_t\) là quan sát tại thời điểm t, lag h dùng \(y_{t-h}\) đã sẵn có tại thời điểm dự báo. DF(t) trong TF-IDF đếm số văn bản có token t, không phải số lần token xuất hiện; n là số văn bản học từ vựng. Trong PageRank, \(r_i\) là điểm nút i, \(\alpha\) là xác suất tiếp tục theo liên kết và N là số nút. Trong Welford, M2 là tổng bình phương độ lệch đang được cập nhật, không phải phương sai đã chia mẫu số.
 
 \section{Chuỗi thời gian, dòng dữ liệu và sequential patterns}\label{chuux1ed7i-thux1eddi-gian-duxf2ng-dux1eef-liux1ec7u-vuxe0-sequential-patterns}
 
@@ -1017,6 +1379,49 @@ PageRank lặp việc phân phối điểm của một nút cho các cạnh đi 
 
 Lấy mẫu hồ chứa cỡ k giữ một mẫu đều khi chưa biết tổng độ dài luồng: giữ k phần tử đầu, ở bước t\textgreater k chọn một vị trí nguyên đều từ 1 đến t; nếu vị trí không vượt k thì thay phần tử tại đó bằng phần tử mới. Một phần tử bất kỳ có xác suất k/t nằm trong mẫu sau t bước. Thống kê Welford và lấy mẫu hồ chứa giải quyết hai nhu cầu khác nhau: tóm tắt số học và duy trì mẫu đại diện của luồng.
 
+\section{Các hướng khai phá dữ liệu phức tạp cần nhận diện}\label{cuxe1c-hux1b0ux1edbng-khai-phuxe1-dux1eef-liux1ec7u-phux1ee9c-tux1ea1p-cux1ea7n-nhux1eadn-diux1ec7n}
+
+Tìm chuỗi tương tự có thể dùng khoảng cách giữa các điểm cùng thời điểm khi đã căn chỉnh; dynamic time warping cho phép ghép các vị trí khác nhau theo đường đi có ràng buộc để so chuỗi lệch nhịp. Nó không tự chứng minh hai chuỗi có cùng cơ chế. Phân tích xu hướng, mùa vụ, motif và dự báo là các nhiệm vụ khác nhau; một chu kỳ rõ trên dữ liệu học cần được kiểm tra ở thời kỳ chưa dùng lựa chọn.
+
+Mẫu đồ thị con thường xuyên là cấu trúc cạnh/nút xuất hiện trong nhiều đồ thị hoặc theo định nghĩa tần suất đã chọn. So khớp cấu trúc và kiểm soát dư thừa khó hơn chỉ đếm item trong giỏ. Mạng xã hội còn có hướng, trọng số, loại quan hệ và thay đổi thời gian; cộng đồng hoặc trung tâm theo PageRank không tự là nhóm có quan hệ nhân quả. Truy xuất thông tin xếp hạng tài liệu theo truy vấn, còn khai phá văn bản tìm chủ đề, nhãn, mẫu hoặc ý kiến qua nhiều tài liệu. Từ đồng nghĩa, phủ định và ngữ cảnh là giới hạn của biểu diễn chỉ đếm từ.
+
+Trong gợi ý, lọc dựa trên nội dung dùng thuộc tính item/người dùng; lọc cộng tác khai thác ma trận tương tác giữa người dùng và item; hệ lai kết hợp hai hướng. Dữ liệu chưa tương tác không nhất thiết là không thích, vì người dùng có thể chưa được nhìn thấy item. Cần chia theo thời điểm/câu hỏi dự đoán, xét cold-start và đánh giá top-k, độ đa dạng, độ bao phủ cùng mục tiêu nghiệp vụ. Kết quả gợi ý tương quan không đủ chứng minh việc hiển thị item làm tăng mua.
+
+Phân tích sinh học dùng chuỗi ký hiệu, so khớp/alignment và ma trận biểu hiện gene; cần phân biệt motif xuất hiện nhiều với chức năng sinh học đã được xác nhận. Phân tích đa phương tiện dùng đặc trưng không gian, thời gian hoặc tần số để nối tín hiệu thô với ngữ nghĩa. Khai phá dữ liệu không gian--thời gian còn xét tính lân cận và phụ thuộc; hệ vật lý--số kết hợp cảm biến, quá trình vật lý và quyết định điều khiển. Tổng hợp thành bảng là bước biểu diễn có chủ đích, có thể làm mất thứ tự hoặc liên kết quan trọng.
+
+\section{Ứng dụng và các quan điểm nền tảng trong chương cuối giáo trình}\label{ux1ee9ng-dux1ee5ng-vuxe0-cuxe1c-quan-ux111iux1ec3m-nux1ec1n-tux1ea3ng-trong-chux1b0ux1a1ng-cuux1ed1i-giuxe1o-truxecnh}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Miền ứng dụng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Câu hỏi phân tích
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thiết kế đánh giá cần chú ý
+\end{minipage} \\
+\midrule\noalign{}
+
+Tài chính/ngân hàng & Rủi ro tín dụng, giao dịch bất thường & Thời điểm thông tin, nhãn đến muộn, chi phí lỗi và thay đổi phân phối \\
+Bán lẻ/marketing & Combo, phản hồi chiến dịch, phân khúc & Giỏ/khách đúng đơn vị; kiểm chứng can thiệp khi muốn kết luận tăng mua \\
+Viễn thông & Rời bỏ dịch vụ, tải mạng, hành vi sử dụng & Cửa sổ nhãn, dữ liệu khách lặp và giai đoạn tương lai \\
+Khoa học/kỹ thuật & Cấu trúc gene, cảm biến, kiểm soát chất lượng & Thiết kế đo, sai số thiết bị, batch và kiểm chứng ngoài mẫu \\
+Giám sát truy cập hệ thống & Cảnh báo hành vi khác mẫu bình thường & Nhóm sự kiện, mẫu hiếm, thay đổi hành vi và xác minh cảnh báo \\
+
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+}
+
+Đây là các dạng bài toán, không phải bằng chứng mọi ứng dụng đã có hiệu quả. Khai phá có thể hỗ trợ phát triển thuốc hoặc nghiên cứu khoa học, nhưng không cho phép bỏ các giai đoạn kiểm chứng cần thiết chỉ từ một ví dụ minh họa trong slide.
+
+Các quan điểm nền tảng trong sách nhìn khai phá như giảm dữ liệu, nén thông tin, suy luận xác suất/thống kê, tối ưu lợi ích theo mục tiêu kinh tế hoặc truy vấn trên tập mẫu trong cơ sở dữ liệu suy diễn. Chúng giải thích vì sao các phương pháp khác nhau cùng được gọi là khai phá mà tối ưu những tiêu chí khác nhau. Khai phá trực quan cho người dùng điều hướng quá trình và xem kết quả; khai phá bằng âm thanh mã hóa đặc trưng/mẫu thành tín hiệu nghe được. Xử lý phân tán, dữ liệu luồng, khai phá đa loại dữ liệu và tích hợp vào sản phẩm là các hướng phát triển; mỗi hướng có chi phí, sai số và giới hạn riêng.
+
 \chapter{Thực hành có trách nhiệm và báo cáo dự án}\label{thux1ef1c-huxe0nh-cuxf3-truxe1ch-nhiux1ec7m-vuxe0-buxe1o-cuxe1o-dux1ef1-uxe1n}
 
 \section{Giải thích mô hình và suy luận}\label{giux1ea3i-thuxedch-muxf4-huxecnh-vuxe0-suy-luux1eadn}
@@ -1046,6 +1451,22 @@ Một kết quả có thể được viết thành đoạn lập luận gồm b�
 Ví dụ một mô hình spam có recall cao hơn baseline nhưng precision thấp hơn chưa đủ để gọi là tốt hơn chung. Nếu bộ phận vận hành chỉ kiểm tra được một số cảnh báo mỗi ngày, cần so chất lượng ở mức ngân sách đó; nếu chi phí chặn nhầm tin quan trọng lớn, cần điều chỉnh ngưỡng và kiểm tra nhóm lỗi. Câu kết luận phải nối với chi phí quyết định, không chỉ lặp lại thứ hạng F1.
 
 Khả năng tái lập yêu cầu cả mã nguồn, cấu hình và mô tả dữ liệu. Khi dữ liệu không được chia sẻ, có thể lưu schema, quy tắc tạo biến, checksum được phép công bố và dữ liệu mô phỏng để minh họa. Khi công bố notebook, xóa thông tin riêng trong output và bảo đảm các bước chạy không phụ thuộc trạng thái ẩn của một phiên cũ. Đây là yêu cầu của quy trình nghiên cứu có thể kiểm tra.
+
+\section{Diễn giải các tiêu chí công bằng và drift bằng mẫu số rõ ràng}\label{diux1ec5n-giux1ea3i-cuxe1c-tiuxeau-chuxed-cuxf4ng-bux1eb1ng-vuxe0-drift-bux1eb1ng-mux1eabu-sux1ed1-ruxf5-ruxe0ng}
+
+Với nhóm g, selection rate là \(P(\hat Y=1\mid G=g)\); demographic parity so tỷ lệ này giữa nhóm. Equalized odds so cả \(P(\hat Y=1\mid Y=1,G=g)\) và \(P(\hat Y=1\mid Y=0,G=g)\), tương ứng TPR và FPR theo nhóm. Calibration hỏi trong các dự đoán xác suất p của mỗi nhóm, tỷ lệ dương thật có phù hợp p không. Mẫu số của ba tiêu chí khác nhau; một mô hình đạt một tiêu chí chưa tự đạt các tiêu chí còn lại hoặc được xem là công bằng theo mọi mục tiêu.
+
+Thống kê hai mẫu Kolmogorov--Smirnov là \(D_{n,m}=\sup_x|F_n(x)-G_m(x)|\), với \(F_n,G_m\) là hai CDF thực nghiệm và sup là giá trị chênh lệch lớn nhất trên miền. Nó đo thay đổi phân phối của một biến, không trực tiếp đo thay đổi \(P(Y\mid X)\) hay giảm hiệu quả mô hình. Cỡ mẫu, phụ thuộc thời gian, nhiều phép thử và lựa chọn cửa sổ ảnh hưởng diễn giải. Cần nối cảnh báo với kiểm tra dữ liệu, hiệu quả có nhãn và quyết định cập nhật cụ thể.
+
+\section{Quyền riêng tư, quy mô và việc khai phá được tích hợp trong sản phẩm}\label{quyux1ec1n-riuxeang-tux1b0-quy-muxf4-vuxe0-viux1ec7c-khai-phuxe1-ux111ux1b0ux1ee3c-tuxedch-hux1ee3p-trong-sux1ea3n-phux1ea9m}
+
+Khai phá phổ biến khắp nơi có thể được nhúng trong tìm kiếm, gợi ý, camera hoặc ứng dụng thường ngày, đôi khi người sử dụng không trực tiếp nhìn thấy bước khai phá. Vì vậy yêu cầu về quyền truy cập, mục đích sử dụng, tối thiểu hóa dữ liệu và kiểm tra tác động áp dụng cho toàn quy trình, không chỉ notebook. Làm ẩn tên không tự loại khả năng nhận diện từ các thuộc tính còn lại. Các kỹ thuật tổng hợp, kiểm soát truy cập và cơ chế bảo vệ quyền riêng tư cần được đánh giá theo mục tiêu cụ thể.
+
+Slide S01 nhắc bối cảnh pháp lý Việt Nam. Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP đều ghi ngày có hiệu lực 01/01/2026 trên Cổng thông tin Chính phủ \citep{vnlaw, vndecree}. Tài liệu này chỉ ghi nhận nguồn của nội dung học phần; khi thiết kế xử lý dữ liệu thật phải đối chiếu văn bản áp dụng cho hoạt động cụ thể, không suy quyền xử lý chỉ từ việc tệp đang công khai.
+
+Khả năng mở rộng cần xét thời gian, bộ nhớ, truyền dữ liệu, chi phí và năng lượng. Nếu một thao tác tạo toàn bộ ma trận cặp thì chia việc cho nhiều máy không làm mất số lượng phần tử O(n²). Thuật toán tăng dần có thể giảm nhu cầu giữ dữ liệu nhưng phải theo dõi thay đổi phân phối và trạng thái học. Quy trình nghiên cứu cần ghi cả giả định, phiên bản, thay đổi dữ liệu và lý do chọn mô hình, để người khác có thể chất vấn kết luận.
+
+Khi báo cáo nhóm theo các tiêu chí trong đề cương, cần có mục tiêu/bố cục rõ, dữ kiện hỗ trợ kết luận, hình và bảng dễ đọc, phân công có trách nhiệm và câu trả lời phản biện mạch lạc. Thuyết trình nên chọn kết quả chính, giải thích đơn vị/chỉ số và giới hạn trong thời lượng quy định; notebook và phụ lục cung cấp chi tiết để kiểm tra. Các biểu mẫu đánh giá chuẩn đầu ra/Bloom ở phụ lục đề cương là khung quản lý đào tạo, không phải thêm một thuật toán khai phá phải triển khai.
 
 \chapter{Đọc code, thư viện và quy trình thực hành}\label{ux111ux1ecdc-code-thux1b0-viux1ec7n-vuxe0-quy-truxecnh-thux1ef1c-huxe0nh}
 
@@ -1451,6 +1872,84 @@ Thiết kế mới bắt đầu bằng đơn vị quan sát là một giao dịc
 
 Trên phần train, tạo pipeline điền thiếu, mã hóa, scale khi mô hình cần và estimator; dùng các phần thẩm định tiến về phía trước để chọn siêu tham số theo MAE. So với baseline trung vị học từ train, rồi fit cấu hình được chọn trên toàn train. Test cuối chỉ dùng để đánh giá một quy trình đã cố định, đồng thời báo MAE, RMSE, cỡ mẫu, đơn vị tiền và lỗi theo nhóm giá/vùng. Kết luận phải giới hạn ở giai đoạn, khu vực và loại giao dịch có dữ liệu; dữ liệu nhà đã bán chưa tự đại diện toàn bộ nhà trên thị trường.
 
+\section{Kiểm tra nhanh theo slide giới thiệu}\label{kiux1ec3m-tra-nhanh-theo-slide-giux1edbi-thiux1ec7u}
+
+Bốn câu sau diễn đạt lại các điểm kiểm tra ở S01 trang 40. Chúng bổ sung việc đối chiếu trực tiếp với slide, cùng quy ước một đáp án đúng.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Câu 9.} Tác vụ nào thể hiện việc khám phá mẫu?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.} Đếm số đơn của hôm qua.
+\item
+  \textbf{B.} Tìm các tổ hợp mặt hàng tiềm ẩn chưa được liệt kê trước.
+\item
+  \textbf{C.} Liệt kê khách vượt một ngưỡng chi tiêu đã định.
+\item
+  \textbf{D.} In báo cáo tháng từ một khối dữ liệu.
+\end{itemize}
+
+\textbf{Đáp án B.} Thuật toán tìm trong không gian tổ hợp để phát hiện mẫu. A là đếm theo điều kiện sẵn, C là lọc/truy xuất, D là báo cáo/tổng hợp đã xác định. Một sản phẩm phần mềm có thể làm cả bốn; câu hỏi phân biệt tác vụ đang thực hiện.
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Câu 10.} Trong mô tả quy trình KDD của slide, nhóm công việc nào thường chiếm nhiều công sức chuẩn bị?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.} Chỉ chọn tên thuật toán.
+\item
+  \textbf{B.} Chỉ gọi lệnh fit.
+\item
+  \textbf{C.} Làm sạch, tích hợp và biến đổi dữ liệu.
+\item
+  \textbf{D.} Chỉ trình bày kết quả cuối.
+\end{itemize}
+
+\textbf{Đáp án C.} Đây là nhóm công việc chuẩn bị mà slide nhấn mạnh. A và B chỉ là một phần thiết kế/mô hình hóa; D là khâu trình bày. Nhận định không đưa ra một tỷ lệ thời gian cố định đúng cho mọi dự án, cũng không làm các khâu còn lại kém quan trọng.
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Câu 11.} Một luật có confidence=0.90 trong khi vế phải xuất hiện trong 92\% giỏ. Kết luận nào phù hợp?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.} Luật chắc chắn làm tăng doanh thu nên cần áp dụng ngay.
+\item
+  \textbf{B.} Lift nhỏ hơn 1, nên confidence này không cao hơn tỷ lệ nền.
+\item
+  \textbf{C.} Support luật bắt buộc bằng 0.90.
+\item
+  \textbf{D.} Confidence không thể lớn hơn tỷ lệ vế phải.
+\end{itemize}
+
+\textbf{Đáp án B.} Lift bằng \(0.90/0.92\approx0.978261<1\). A suy tác động nghiệp vụ khi chưa có bằng chứng; C nhầm xác suất có điều kiện với support; D sai vì confidence có thể lớn hơn tỷ lệ nền trong một nhóm phù hợp. Ở luật đang xét, confidence hơi thấp hơn tỷ lệ vế phải, không chứng minh quan hệ nhân quả âm.
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Câu 12.} Phân biệt nào đúng giữa hai tác vụ học thông dụng?
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.} Phân cụm là có giám sát, phân loại là không giám sát.
+\item
+  \textbf{B.} Cả hai đều có giám sát vì đều dùng dữ liệu.
+\item
+  \textbf{C.} Phân loại thông thường học từ nhãn; phân cụm cơ bản tìm nhóm chưa được gán nhãn trước.
+\item
+  \textbf{D.} Chúng chỉ khác cỡ dữ liệu.
+\end{itemize}
+
+\textbf{Đáp án C.} Nhãn và mục tiêu học tạo khác biệt cốt lõi trong so sánh này. A đảo hai vai trò, B nhầm có dữ liệu với có nhãn, D bỏ qua dạng đầu ra và nhiệm vụ. Các biến thể bán giám sát/có ràng buộc vẫn cần mô tả riêng.
+\end{minipage}\par\medskip
+\section{Vận dụng các câu hỏi mở trong slide}\label{vux1eadn-dux1ee5ng-cuxe1c-cuxe2u-hux1ecfi-mux1edf-trong-slide}
+
+Với yêu cầu ghép câu hỏi ở S01 trang 32, nhóm tỉnh có cơ cấu tiêu dùng giống nhau là phân cụm; dự báo người vay vỡ nợ là phân loại khi có nhãn; so khách rời đi và ở lại là so sánh lớp; chọn hóa đơn cần kiểm tra có thể là phát hiện ngoại lệ hoặc phân loại nếu có nhãn xác minh. Câu hỏi khách mua gì trong hai tuần sau đăng ký cần quy định thứ tự và cửa sổ quan sát: mô tả hành trình có thể dùng mẫu tuần tự, còn dự báo mặt hàng sắp mua cần thiết kế bài toán dự đoán. Cách diễn đạt câu hỏi chưa đủ thay thế định nghĩa dữ liệu.
+
+Một thiết kế KDD cho rời bỏ dịch vụ bắt đầu bằng tập khách đủ lịch sử tại ngày chốt và một định nghĩa như không quay lại trong 30 ngày sau đó. Dữ liệu cần mã khách ổn định, thời điểm giao dịch và lịch quan sát; phải làm sạch mã, thời gian và các bản ghi trùng thật. Các đặc trưng chỉ được tổng hợp đến ngày chốt, nhãn tạo từ cửa sổ sau đó, rồi chia các mốc theo thời gian. Học baseline và mô hình trong train, chọn ngưỡng trên validation, đánh giá ở giai đoạn sau với chỉ số phù hợp chi phí. Kết luận giới hạn ở những khách có thể quan sát đủ thời gian; thiếu giao dịch không được tự hiểu là chắc chắn rời bỏ nếu hệ thống không ghi nhận mọi kênh.
+
 \chapter{Bản đồ ôn tập, thuật ngữ và đối chiếu nguồn}\label{bux1ea3n-ux111ux1ed3-uxf4n-tux1eadp-thuux1eadt-ngux1eef-vuxe0-ux111ux1ed1i-chiux1ebfu-nguux1ed3n}
 
 \section{Chọn phương pháp từ câu hỏi}\label{chux1ecdn-phux1b0ux1a1ng-phuxe1p-tux1eeb-cuxe2u-hux1ecfi}
@@ -1501,11 +2000,41 @@ Không có phương pháp tốt nhất độc lập với dữ liệu và tiêu 
 
 \section{Cách đối chiếu với bản đầy đủ và notebook}\label{cuxe1ch-ux111ux1ed1i-chiux1ebfu-vux1edbi-bux1ea3n-ux111ux1ea7y-ux111ux1ee7-vuxe0-notebook}
 
-Bản này giữ toàn bộ 35 nhóm nội dung trong ma trận của tài liệu 109 trang. Những phần đã rút khỏi phần in là danh sách mã của 33 LAB, các bảng/hình đầu ra thực nghiệm dài và ba đề thi mẫu đầy đủ. Các chủ đề lý thuyết được giữ lại; bài tính và lời giải trong bản này được chọn để đọc độc lập. Chương 18 có bộ câu hỏi mới, còn ba đề cũ vẫn ở bản đầy đủ.
+Bản này giữ 35 nhóm nội dung tổng quát của tài liệu 109 trang và bổ sung các mục thiếu sau khi đối chiếu trực tiếp với slide/giáo trình. Những phần được dẫn sang bản đầy đủ hoặc notebook là mã của 33 LAB, các bảng/hình thực nghiệm dài và ba đề thi mẫu cũ. Các bài tính trong bản này được chọn để đọc độc lập; Chương 18 có thêm bộ câu hỏi và lời giải theo hình thức đánh giá.
 
 Các phương pháp lịch sử như MultiWay, Star-Cubing, CHAMELEON, STING, CLIQUE, CBA, CMAR và CPAR được trình bày về mục tiêu, cơ chế và giới hạn. Mức bao phủ này không có nghĩa notebook đã cài mọi thuật toán gốc. Khi cần mã đầy đủ, tìm LAB theo \texttt{coverage.csv} và chạy notebook tổng hợp; khi cần chứng minh hoặc chi tiết của biến thể, đọc tiếp đúng chương trong sách nguồn.
 
 Bảng sau dùng số chương của bản này. S01 là slide giới thiệu bổ sung; S02 là đề cương; S03--S07 là các slide Chương 1--5; S08 là sách Han, Kamber và Pei. Các vị trí trang là \textbf{trang PDF}, giữ cùng quy ước với bản đầy đủ. Dòng nguồn có nhiều khoảng trang được giữ nguyên trong tệp CSV đi kèm.
+
+\section{Kết quả đối chiếu và cách hiểu mức đầy đủ}\label{kux1ebft-quux1ea3-ux111ux1ed1i-chiux1ebfu-vuxe0-cuxe1ch-hiux1ec3u-mux1ee9c-ux111ux1ea7y-ux111ux1ee7}
+
+Lần rà soát này sử dụng toàn bộ sáu tệp slide, tổng cộng 276 trang PDF, đề cương S02 và mục lục 13 chương nội dung của sách S08. Tệp \texttt{slide\_page\_audit.csv} ánh xạ từng trang slide; \texttt{book\_section\_audit.csv} đối chiếu 70 mục lý thuyết chính của giáo trình; \texttt{syllabus\_audit.csv} đối chiếu 12 nhóm yêu cầu học phần. Ma trận 35 nhóm phía sau tiếp tục là bản tra nhanh, không phải bằng chứng duy nhất về độ bao phủ.
+
+Nội dung trọng tâm được trình bày bằng định nghĩa, cơ chế, công thức, điều kiện và các ví dụ tính tay có kiểm tra. Các phương pháp nâng cao hoặc lịch sử được ghi rõ mức nguyên lý/tổng quan, cùng hướng mở rộng; không đồng nghĩa tái hiện mọi chứng minh, mọi ví dụ và mọi bài tập trong sách 740 trang. Trang bìa, tham khảo, biểu mẫu hành chính và hướng dẫn nộp bài của nguồn được phân biệt với kiến thức cần ôn. Giữ ranh giới này giúp bản tổng ôn có thể kiểm tra phạm vi mà vẫn gọn hơn toàn bộ tài liệu gốc.
+
+\section{Các cách diễn đạt trong nguồn cần đọc có điều kiện}\label{cuxe1c-cuxe1ch-diux1ec5n-ux111ux1ea1t-trong-nguux1ed3n-cux1ea7n-ux111ux1ecdc-cuxf3-ux111iux1ec1u-kiux1ec7n}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Thiếu dưới 5\% thì xóa, trên 50\% thì bỏ cột:} đó là quy tắc minh họa trong slide, không bảo đảm không thiên lệch. Quyết định phải xét cơ chế thiếu, mục tiêu và thông tin còn lại.
+\item
+  \textbf{Winsorize/log để làm kiểm định chuẩn đẹp hơn:} phép đổi phải có lý do theo đại lượng và mô hình; không sửa dữ liệu chỉ để đạt p-value mong muốn. Mô hình dự đoán cũng không luôn yêu cầu từng cột đầu vào phân phối chuẩn.
+\item
+  \textbf{Naive Bayes giả định các thuộc tính độc lập:} điều kiện cần nêu là độc lập khi biết lớp. Tương quan giữa các cột trong toàn bảng không tự bác bỏ đúng giả định này.
+\item
+  \textbf{F1 là tốt nhất khi mất cân bằng:} không có chỉ số tốt nhất chung. F1 bỏ qua TN, phụ thuộc lớp dương và ngưỡng; các chi phí hoặc ngân sách khác có thể cần mục tiêu khác.
+\item
+  \textbf{Kurtosis chỉ đo độ nhọn, entropy cao là cạnh tranh hoàn hảo:} hai cách nói này bỏ điều kiện. Kurtosis liên quan moment bậc bốn/đuôi; entropy chỉ tóm tắt phân bố thị phần, không xác nhận cấu trúc cạnh tranh.
+\item
+  \textbf{Phân cụm lưới không phụ thuộc n, khoảng cách gần/xa bằng nhau ở chiều cao:} cần tính cả chi phí đưa n điểm vào lưới; tập trung khoảng cách phụ thuộc phân phối, số chiều và độ đo, không có nghĩa mọi khoảng cách bằng nhau tuyệt đối.
+\item
+  \textbf{DBSCAN loại bỏ hoàn toàn nhiễu, ngoại lệ luôn là dữ liệu đúng:} thuật toán gắn nhãn theo cấu trúc và tham số, không xác minh sự thật hoặc tự xóa dữ liệu. Một quan sát bất thường có thể là lỗi, sự kiện hiếm hợp lệ hoặc thay đổi quá trình.
+\item
+  \textbf{Đa thức là phi tuyến, wavelet luôn mất dữ liệu, kho đã nạp không thể sửa:} phải phân biệt phi tuyến theo x với theo tham số; giữ toàn bộ hệ số wavelet có thể khả nghịch; kho có thể sửa theo quy trình quản trị dù không được cập nhật như OLTP thông thường.
+\end{itemize}
+
+Khi làm bài theo slide, ghi rõ quy ước trước phép tính và diễn giải bằng phát biểu có điều kiện. Với câu trắc nghiệm cần chọn phương án đúng nhất theo dữ kiện, rồi giải thích vì sao các lựa chọn khác không phù hợp; với tự luận cần nêu dữ kiện, mô hình/công thức, bước tính, kết quả và giới hạn kết luận.
 \begin{longtable}{>{\raggedright\arraybackslash}p{.56\linewidth}>{\raggedright\arraybackslash}p{.10\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}}\toprule Chủ đề & Chương & Nguồn, trang PDF \\\midrule\endhead
 KDD, chức năng, loại dữ liệu, kiến trúc hệ khai phá & 1 & S01:1-44; S03:1-36; S08:38-75 \\
 Thang đo, thống kê mô tả, biểu đồ & 3 & S04:3-13; S08:76-101 \\
@@ -1558,6 +2087,8 @@ Python, NumPy/pandas, SciPy, đồ thị và API & 17 & repository:01-10 \\
 \bibitem[Matplotlib developers(n.d.)]{matplotlib} Matplotlib developers. (n.d.). \textit{Matplotlib documentation}. \url{https://matplotlib.org/stable/users/index.html}.
 \bibitem[seaborn developers(n.d.)]{seaborn} seaborn developers. (n.d.). \textit{Seaborn tutorial}. \url{https://seaborn.pydata.org/tutorial.html}.
 \bibitem[NetworkX developers(n.d.)]{networkx} NetworkX developers. (n.d.). \textit{NetworkX documentation}. \url{https://networkx.org/documentation/stable/}.
+\bibitem[Quốc hội(2025)]{vnlaw} Quốc hội. (2025). \textit{Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15}. Ngày hiệu lực ghi trên cổng văn bản: 01/01/2026. \url{https://chinhphu.vn/?docid=214590&pageid=27160&typegroupid=3}.
+\bibitem[Chính phủ(2025)]{vndecree} Chính phủ. (2025). \textit{Nghị định 356/2025/NĐ-CP quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân}. Ngày hiệu lực ghi trên cổng văn bản: 01/01/2026. \url{https://vanban.chinhphu.vn/?classid=1&docid=216387&pageid=27160}.
 \end{thebibliography}
 
 \end{document}

@@ -1,6 +1,6 @@
 # Hai bản tóm tắt bổ sung BMA4002 / EMA4002
 
-> Để ôn đầy đủ theo chủ đề, dùng [bản hợp nhất 59 trang](../condensed_guide/README.md). Hai bản trong thư mục này dành cho tra nhanh.
+> Để ôn đầy đủ theo chủ đề, dùng [bản hợp nhất 75 trang](../condensed_guide/README.md). Hai bản trong thư mục này dành cho tra nhanh.
 
 
 ## Chọn bản cần đọc
